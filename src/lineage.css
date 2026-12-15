@@ -1,0 +1,172 @@
+#panel.book[data-page='lineage'] {
+  width: 934px;
+}
+.pedigree {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ped-topic {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+}
+.pedigree .game-btn {
+  font-size: 23px;
+  min-height: 40px;
+  padding: 4px 9px 7px;
+  white-space: nowrap;
+}
+.ped-stage {
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px #bb775d;
+  background: #e4bb93;
+  background-image:
+    linear-gradient(45deg, #fff3cd42 25%, transparent 25% 75%, #fff3cd42 75%),
+    linear-gradient(45deg, #fff3cd42 25%, transparent 25% 75%, #fff3cd42 75%);
+  background-size: 24px 24px;
+  background-position:
+    0 0,
+    12px 12px;
+  height: clamp(236px, calc(100dvh - var(--floor) - 290px), 553px);
+  overflow: hidden;
+  touch-action: none;
+  position: relative;
+  cursor: default;
+  user-select: none;
+}
+.ped-stage.pannable {
+  cursor: grab;
+}
+.ped-stage.pannable:active {
+  cursor: grabbing;
+}
+.ped-stage svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  contain: layout paint;
+}
+.ped-stage g[data-point] {
+  cursor: pointer;
+}
+.ped-stage g.current-card > rect:first-child {
+  stroke: #e64d78;
+  stroke-width: 5px;
+}
+@media (hover: hover) {
+  .ped-stage g[data-point]:hover > rect:first-child {
+    stroke: #7b57cc;
+    stroke-width: 6px;
+  }
+}
+.ped-foot {
+  display: flex;
+  gap: 9px 18px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.ped-person,
+.ped-zoom {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+}
+.ped-zoom .game-btn,
+.ped-person .game-btn {
+  min-width: 42px;
+}
+.ped-person [data-id='next'] svg {
+  rotate: 180deg;
+}
+.ped-person .mint {
+  width: 184px;
+}
+.ped-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 0.94;
+}
+.ped-person .mint {
+  height: auto;
+}
+.pedigree p.book-note {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .ped-topic {
+    gap: 5px;
+  }
+  .pedigree .game-btn {
+    font-size: 20px;
+    min-height: 36px;
+    padding: 3px 3px 7px;
+  }
+  .ped-zoom .game-btn,
+  .ped-person .game-btn {
+    min-width: 36px;
+  }
+  .ped-person .mint {
+    width: 144px;
+  }
+  .ped-foot {
+    gap: 9px;
+  }
+  .ped-stage {
+    height: clamp(206px, calc(100dvh - var(--floor) - 308px), 436px);
+  }
+}
+@media (max-width: 569px) {
+  .pedigree {
+    gap: 10px;
+  }
+  .ped-topic {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 7px;
+  }
+  .pedigree .game-btn {
+    font-size: 19px;
+    min-height: 32px;
+  }
+  .ped-zoom .game-btn,
+  .ped-person .game-btn {
+    min-width: 32px;
+  }
+  .ped-person {
+    width: 100%;
+    order: -1;
+  }
+  .ped-person .mint {
+    width: calc(100% - 85px);
+  }
+  .ped-stage {
+    height: clamp(180px, calc(100dvh - var(--floor) - 367px), 386px);
+  }
+  .ped-zoom {
+    gap: 5px;
+  }
+  .ped-foot > .game-btn .charm {
+    display: none;
+  }
+  .pedigree p.book-note {
+    font-size: 13px;
+  }
+}
+@media (max-height: 495px) and (orientation: landscape) {
+  .pedigree {
+    gap: 8px;
+  }
+  .ped-stage {
+    height: 189px;
+  }
+  .pedigree .game-btn {
+    min-height: 32px;
+    font-size: 19px;
+  }
+  .ped-person .mint {
+    width: 138px;
+  }
+}

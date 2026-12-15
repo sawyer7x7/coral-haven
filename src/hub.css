@@ -1,0 +1,475 @@
+/* Captain Coral's pier stays on the left as the window gets narrower. */
+[data-page='home'] .book-content {
+  padding: 14px 18px 17px;
+}
+.jetty {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  aspect-ratio: 352/94;
+  min-height: 170px;
+  padding: 9px 14px 11px;
+  margin-bottom: 14px;
+  border: 3px solid var(--ink);
+  background: #31bbdb;
+  overflow: hidden;
+  box-shadow: 0 3px #eaa374;
+}
+.pier-scene {
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: left center;
+  image-rendering: pixelated;
+}
+.captain {
+  position: relative;
+  color: var(--ink);
+  background: var(--sheet);
+  border: 3px solid var(--ink);
+  border-radius: 4px;
+  width: 63%;
+  padding: 6px 13px 11px;
+  box-shadow:
+    inset 0 3px white,
+    inset 0 -4px #ffcf85,
+    0 4px #64355491;
+}
+.captain:before,
+.captain:after {
+  content: '';
+  position: absolute;
+  top: 47%;
+  left: -18px;
+  width: 0;
+  height: 0;
+  border: 15px solid transparent;
+  border-left: 0;
+  border-right-color: var(--ink);
+  translate: 0 -50%;
+}
+.captain:after {
+  left: -13px;
+  border-right-color: var(--sheet);
+}
+.book .captain h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  color: var(--berry);
+  font-size: 28px;
+}
+.captain h3 span {
+  font: 500 14px/1.15 var(--body);
+  color: var(--green);
+}
+.book .captain p {
+  font-size: 17px;
+  line-height: 1.17;
+  color: var(--midnight);
+  min-height: 2.34em;
+  margin: 2px 0 7px;
+}
+.captain-choice {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+.captain-choice .game-btn {
+  min-height: 35px;
+  flex: 1;
+  padding: 4px 7px 7px;
+  font-size: 23px;
+}
+.captain-choice .next-idea {
+  flex: 0.79;
+  --bg: #bde9ff;
+  --lip: #80b5ef;
+}
+.harbor .book-tabs {
+  margin-bottom: 13px;
+  gap: 9px;
+}
+.harbor-hall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.book .harbor-link {
+  --paper-shade: #ffe091;
+  --paper-light: #fff4c8;
+  --paper-edge: #ecaa61;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 93px;
+  gap: 2px;
+  border-radius: 4px;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  padding: 6px 3px 9px;
+  background: linear-gradient(
+    to bottom,
+    var(--paper-light),
+    var(--paper-shade) 65%,
+    var(--paper-light) 65%,
+    var(--paper-light) 69%,
+    var(--sheet) 69%
+  );
+  box-shadow:
+    0 2px var(--ink),
+    inset 0 -4px var(--paper-edge),
+    inset 0 3px #ffffffbd;
+}
+.harbor-link.berth-0,
+.harbor-link.berth-7 {
+  --paper-shade: #6dd7ff;
+  --paper-light: #cbf9ff;
+  --paper-edge: #6eaddf;
+}
+.harbor-link.berth-1,
+.harbor-link.berth-6 {
+  --paper-shade: #87ecb1;
+  --paper-light: #f0ffd3;
+  --paper-edge: #56bea9;
+}
+.harbor-link.berth-2,
+.harbor-link.berth-5 {
+  --paper-shade: #ff9eb5;
+  --paper-light: #ffdfd6;
+  --paper-edge: #e88196;
+}
+.harbor-link.berth-4 {
+  --paper-shade: #c2a2ff;
+  --paper-light: #f8daff;
+  --paper-edge: #a876d8;
+}
+.harbor-ill {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  min-height: 49px;
+  width: 100%;
+}
+.harbor-ill:before,
+.harbor-ill:after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  top: 24%;
+  left: 20%;
+  background: white;
+  box-shadow:
+    0 3px white,
+    0 -3px white,
+    3px 0 white,
+    -3px 0 white,
+    12px -6px #fffee7;
+}
+.harbor-ill:after {
+  left: auto;
+  right: 17%;
+  top: 47%;
+  transform: scale(0.66);
+}
+.harbor-ill > svg {
+  width: 60px;
+  height: 47px;
+  filter: drop-shadow(0 3px #63285f30);
+}
+.harbor-ill .portrait {
+  width: 64px;
+  max-height: 50px;
+}
+.harbor-ill .portrait.has-hat {
+  width: 53px;
+}
+.harbor-label {
+  font: 400 24px/1 var(--display);
+  min-width: 0;
+  position: relative;
+}
+.harbor-key {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  color: #342557bd;
+  font: 400 18px/1 var(--display);
+}
+.harbor-dot {
+  display: inline-block;
+  vertical-align: 60%;
+  margin-left: 4px;
+  width: 9px;
+  height: 9px;
+  background: #ff5654;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+@media (hover: hover) {
+  .harbor-link:is(:hover, :focus-visible) .harbor-ill > svg {
+    transform: translateY(-2px);
+  }
+}
+@media (max-height: 710px) and (min-width: 690px) {
+  .book .harbor-link {
+    min-height: 82px;
+    padding-top: 3px;
+  }
+  .harbor-ill {
+    min-height: 43px;
+  }
+  .harbor-ill > svg {
+    height: 43px;
+  }
+  .harbor-ill .portrait {
+    width: 54px;
+  }
+  .harbor .book-tabs {
+    margin-bottom: 11px;
+  }
+  .jetty {
+    min-height: 148px;
+    aspect-ratio: 352/81;
+    margin-bottom: 10px;
+    padding-block: 5px 9px;
+  }
+}
+@media (max-width: 759px) {
+  [data-page='home'] .book-content {
+    padding-inline: 12px;
+  }
+  .captain {
+    width: 62%;
+  }
+  .jetty {
+    aspect-ratio: auto;
+  }
+  .captain h3 span {
+    display: none;
+  }
+  .harbor .book-tabs,
+  .harbor-hall {
+    gap: 8px;
+  }
+  .harbor-label {
+    font-size: 22px;
+  }
+  .harbor-ill:before {
+    left: 12%;
+  }
+  .harbor-ill:after {
+    right: 13%;
+  }
+  .book .captain p {
+    font-size: 16px;
+  }
+  .captain-choice .game-btn {
+    font-size: 21px;
+  }
+}
+@media (max-width: 652px) {
+  .harbor-hall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .book .harbor-link {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    background: linear-gradient(90deg, var(--paper-light), var(--paper-shade) 30%, var(--sheet) 66%);
+    gap: 7px;
+    min-height: 62px;
+    padding: 4px 7px 8px;
+  }
+  .harbor-ill {
+    width: 49px;
+    flex: none;
+    min-height: 43px;
+  }
+  .harbor-ill > svg {
+    width: 47px;
+    height: 41px;
+  }
+  .harbor-ill .portrait {
+    width: 100%;
+  }
+  .harbor-ill:before,
+  .harbor-ill:after {
+    display: none;
+  }
+  .harbor-label {
+    flex: 1;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .captain {
+    width: 64%;
+    padding-inline: 9px;
+  }
+  .jetty {
+    padding-right: 9px;
+  }
+  .captain-choice {
+    gap: 7px;
+  }
+  .harbor-dot {
+    position: absolute;
+    top: -2px;
+    right: -1px;
+  }
+}
+@media (max-width: 538px) {
+  [data-page='home'] .book-head .family-jump span,
+  [data-page='home'] .book-head:has(.book-x:first-child) > .charm {
+    display: none;
+  }
+  [data-page='home'] .book-content {
+    padding-inline: 9px;
+  }
+  .jetty {
+    padding: 7px 8px 10px 0;
+  }
+  .captain {
+    width: 66%;
+  }
+  .book .captain h3 {
+    font-size: 25px;
+  }
+  .book .captain p {
+    font-size: 15px;
+  }
+  .captain-choice .game-btn {
+    font-size: 19px;
+    padding-inline: 4px;
+    gap: 1px;
+  }
+  .captain-choice .icon,
+  .harbor-key {
+    display: none;
+  }
+  .harbor .book-tabs {
+    gap: 4px;
+  }
+  .harbor-label {
+    font-size: 21px;
+  }
+  .book .harbor-link {
+    gap: 5px;
+    padding-inline: 4px;
+  }
+  .harbor-ill,
+  .harbor-ill > svg {
+    width: 42px;
+  }
+  .harbor-dot {
+    top: -8px;
+    right: -2px;
+  }
+}
+@media (max-width: 425px) {
+  [data-page='home'] .book-content {
+    padding-inline: 7px;
+  }
+  .jetty {
+    padding-right: 6px;
+  }
+  .book .captain p {
+    font-size: 14px;
+  }
+  .harbor-hall {
+    gap: 8px 6px;
+  }
+  .harbor-label {
+    font-size: 20px;
+  }
+  .harbor-ill,
+  .harbor-ill > svg {
+    width: 35px;
+  }
+  .book .harbor-link {
+    min-height: 57px;
+  }
+  .harbor .book-tabs button {
+    font-size: clamp(15px, 4.75vw, 19px);
+    padding-inline: 0;
+  }
+  .pier-scene {
+    object-position: 4% center;
+  }
+}
+@media (max-width: 384px) {
+  [data-page='home'] .book-head > .charm {
+    display: none;
+  }
+  [data-page='home'] .book-head h2 {
+    font-size: 23px;
+  }
+  .captain {
+    width: 67%;
+    padding-inline: 6px;
+  }
+  .captain-choice {
+    gap: 4px;
+  }
+  .captain-choice .game-btn {
+    font-size: 17px;
+    padding-inline: 1px;
+  }
+  .pier-scene {
+    object-position: 6% center;
+  }
+  .harbor-label {
+    font-size: 18px;
+  }
+  .harbor-ill,
+  .harbor-ill > svg {
+    width: 32px;
+  }
+}
+@media (max-width: 340px) {
+  [data-page='home'] .book-head {
+    gap: 4px;
+  }
+  [data-page='home'] .book-head h2 {
+    font-size: 22px;
+  }
+  .book .captain h3 {
+    font-size: 22px;
+  }
+  .book .captain p {
+    font-size: 13px;
+  }
+  .harbor-ill,
+  .harbor-ill > svg {
+    width: 27px;
+  }
+  .harbor-label {
+    font-size: 17px;
+  }
+  .harbor .book-tabs {
+    gap: 3px;
+  }
+}
+.harbor .tab.activity {
+  position: relative;
+}
+.harbor .tab.activity:after {
+  content: '';
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  width: 5px;
+  height: 5px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #ff5953;
+}

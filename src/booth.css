@@ -1,0 +1,270 @@
+#panel.book[data-page='booth'] {
+  width: 885px;
+}
+.camera-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(301px, 1fr);
+  gap: 17px;
+}
+.viewfinder,
+.camera-looks {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.viewfinder {
+  gap: 10px;
+  justify-content: center;
+}
+.camera-looks {
+  gap: 8px;
+  justify-content: center;
+}
+.shot-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  box-shadow:
+    0 3px #b88870,
+    inset 0 0 0 3px #525595;
+  background: repeating-conic-gradient(#343475 0 25%, #31306e 25% 50%) 0 0 /24px 24px;
+  min-height: 220px;
+  flex: 1;
+  padding: 11px;
+  position: relative;
+}
+#shot {
+  display: block;
+  position: absolute;
+  touch-action: none;
+  image-rendering: pixelated;
+  max-width: calc(100% - 16px);
+  max-height: calc(100% - 16px);
+  width: auto;
+  height: auto;
+  cursor: grab;
+  box-shadow:
+    0 0 0 3px var(--ink),
+    0 6px var(--ink);
+}
+#shot:active {
+  cursor: grabbing;
+}
+.on-air #shot {
+  cursor: default;
+}
+.shot-pad,
+.booth-options,
+.shot-actions,
+.clip-actions,
+.film-mode,
+.film-label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.shot-pad {
+  justify-content: center;
+  gap: 6px;
+  padding-top: 3px;
+}
+.shot-pad i {
+  width: 7px;
+}
+.pan-down svg {
+  rotate: -90deg;
+}
+.pan-right svg {
+  rotate: 180deg;
+}
+.pan-up svg {
+  rotate: 90deg;
+}
+.shot-pad .game-btn {
+  min-width: 32px;
+  min-height: 34px;
+  padding: 5px 8px 7px;
+  font-size: 21px;
+}
+.shot-pad [data-booth='fit'] {
+  min-width: 61px;
+}
+.shot-pad svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.camera-sheet .shot-tip,
+.camera-sheet .film-status {
+  font-size: 14px;
+  line-height: 1.2;
+}
+.shot-tip {
+  text-align: center;
+}
+.film-mode,
+.film-label {
+  justify-content: space-between;
+}
+.film-mode {
+  border-bottom: 2px solid var(--divider);
+  padding-bottom: 9px;
+}
+.film-mode .game-btn {
+  padding: 3px 10px 6px;
+  font-size: 22px;
+  min-height: 36px;
+}
+#shutter,
+.film-label {
+  font: 400 25px/1 var(--display);
+}
+#shutter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #145762;
+}
+#shutter:before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  background: #62eca8;
+  border: 2px solid var(--ink);
+}
+.frozen #shutter:before {
+  background: #8bc7fa;
+}
+.on-air #shutter:before {
+  background: #ff476f;
+}
+#inscription {
+  width: 100%;
+}
+#inscription:disabled {
+  background: #f7e4c2;
+  color: var(--coffee);
+  border-color: #c49582;
+  box-shadow: inset 0 2px #eac6a0;
+}
+.film-label {
+  margin-top: 3px;
+}
+.film-label small {
+  color: var(--pencil);
+  font-size: 19px;
+}
+.booth-options .game-btn {
+  font-size: 20px;
+  padding: 5px 3px 7px;
+  min-height: 36px;
+  flex: 1;
+}
+#panel.book .film-choice[aria-pressed='true'] {
+  --bg: #83caff;
+  --top: #cdfaff;
+  --lip: #659de6;
+}
+.shot-actions,
+.clip-actions {
+  gap: 9px;
+  margin: 2px 0;
+}
+.shot-actions .game-btn,
+.clip-actions .game-btn {
+  padding: 6px 5px 9px;
+  min-height: 42px;
+  font-size: 22px;
+  flex: 1;
+  gap: 5px;
+}
+.shot-actions .game-btn .charm {
+  width: 19px;
+  height: 19px;
+}
+.camera-sheet .film-status {
+  min-height: 34px;
+}
+@media (max-width: 792px) {
+  .camera-sheet {
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1fr);
+    gap: 11px;
+  }
+  .shot-pad {
+    gap: 5px;
+  }
+  .shot-pad .game-btn {
+    min-width: 29px;
+    padding-inline: 4px;
+  }
+  .shot-pad i {
+    width: 0;
+  }
+  .shot-pad [data-booth='fit'] {
+    min-width: 54px;
+  }
+  .booth-options .game-btn {
+    font-size: 19px;
+  }
+  .shot-actions .game-btn,
+  .clip-actions .game-btn {
+    font-size: 20px;
+  }
+}
+@media (max-width: 631px) {
+  #panel.book[data-page='booth'] {
+    width: 407px;
+  }
+  .camera-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .shot-stage {
+    min-height: clamp(161px, 26dvh, 290px);
+    padding: 6px;
+  }
+  .camera-looks {
+    gap: 6px;
+  }
+  .viewfinder {
+    gap: 7px;
+  }
+  .film-mode {
+    padding-bottom: 7px;
+  }
+  .film-status {
+    margin-top: 3px;
+  }
+  .camera-sheet .shot-tip {
+    font-size: 13px;
+  }
+}
+@media (max-width: 354px) {
+  .shot-pad {
+    gap: 4px;
+  }
+  .shot-pad .game-btn {
+    min-width: 26px;
+    padding-inline: 3px;
+  }
+  .shot-pad [data-booth='fit'] {
+    min-width: 50px;
+  }
+  .film-mode .game-btn {
+    font-size: 20px;
+  }
+  .booth-options {
+    gap: 5px;
+  }
+  .booth-options .game-btn {
+    font-size: 17px;
+  }
+  .shot-actions .game-btn,
+  .clip-actions .game-btn {
+    font-size: 19px;
+  }
+}

@@ -1,0 +1,367 @@
+#panel.book[data-page='planner'] {
+  width: 655px;
+}
+.book-tabs.wish-tabs {
+  margin-bottom: 11px;
+}
+.wish-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.wish-choices button.game-btn,
+.wish-filters .game-btn,
+.sample-title .game-btn {
+  min-height: 36px;
+  padding: 5px 6px 8px;
+  font-size: 22px;
+}
+.wish-filters {
+  gap: 9px;
+  margin-top: 13px;
+}
+.wish-filters .game-btn {
+  padding-inline: 12px;
+}
+.wish-filters .game-btn span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wish-filters .charm,
+.wish-choices .glow-star,
+.wish-filters .glow-star,
+.wish-title .glow-star {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.wish-title,
+.sample-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 400 26px/1 var(--display);
+  color: var(--coffee);
+}
+.wish-title {
+  margin: 17px 18px 7px 4px;
+}
+.wish-title > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.wish-results {
+  display: grid;
+  gap: 8px;
+}
+.wish-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  border: 2px solid var(--ink);
+  box-shadow:
+    0 2px var(--ink),
+    inset 0 -3px #f4cb9d;
+  border-radius: 3px;
+  min-height: 58px;
+  background: var(--sheet);
+  padding: 0 10px 0 0;
+  color: var(--ink);
+  min-width: 0;
+}
+.wish-row:active {
+  transform: translateY(2px);
+}
+.wish-row .wish-pair {
+  width: 123px;
+  min-height: 54px;
+  border-right: 2px solid var(--ink);
+  flex: none;
+  align-self: stretch;
+}
+.wish-pair .portrait {
+  width: 44%;
+}
+.wish-pair .portrait:first-child {
+  scale: -1 1;
+}
+.wish-names {
+  font: 400 24px/1 var(--display);
+  flex: 1;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 5px 0 7px;
+}
+.wish-names small,
+.samples small {
+  display: block;
+  font: 500 14px/1 var(--body);
+  color: var(--pencil);
+  margin-top: 3px;
+}
+.wish-row b {
+  font: 400 28px/1 var(--display);
+  color: var(--green);
+}
+.wish-row > svg {
+  flex: none;
+}
+.samples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.samples > span {
+  display: block;
+  background: var(--sheet);
+  border: 2px solid var(--line);
+  text-align: center;
+  font: 400 23px/1 var(--display);
+  padding-bottom: 7px;
+}
+.samples .tank-tile {
+  height: 68px;
+  margin-bottom: 6px;
+}
+.samples .portrait {
+  width: 76px;
+}
+.sample-title {
+  margin: 0 0 11px;
+}
+.sample-title .game-btn {
+  gap: 5px;
+}
+.sample-title .game-btn .charm {
+  height: 18px;
+  width: 18px;
+}
+@media (max-width: 600px) {
+  .wish-row {
+    gap: 8px;
+    padding-right: 5px;
+  }
+  .wish-row .wish-pair {
+    width: 93px;
+  }
+  .wish-names,
+  .wish-title {
+    font-size: 21px;
+  }
+  .wish-row b {
+    font-size: 23px;
+  }
+  .wish-filters {
+    gap: 7px;
+  }
+  .wish-choices,
+  .samples {
+    gap: 6px;
+  }
+  .book .wish-choices .game-btn,
+  .book .wish-filters .game-btn {
+    font-size: 19px;
+    padding-inline: 4px;
+  }
+  .wish-choices .swatch {
+    width: 12px;
+    height: 12px;
+  }
+  .wish-title {
+    margin-right: 8px;
+  }
+  .wish-choices .glow-star {
+    display: none;
+  }
+  .sample-title {
+    font-size: 23px;
+  }
+  .samples > span {
+    font-size: 20px;
+  }
+}
+@media (max-width: 450px) {
+  .wish-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .wish-row {
+    gap: 7px;
+  }
+  .wish-row .wish-pair {
+    width: 78px;
+  }
+  .wish-row > svg {
+    display: none;
+  }
+  .wish-row .wish-names small {
+    font-size: 12px;
+  }
+  .wish-names {
+    font-size: 19px;
+  }
+  .wish-title {
+    font-size: 20px;
+  }
+  .samples .tank-tile {
+    height: 54px;
+  }
+  .samples .portrait {
+    width: 64px;
+  }
+  .samples small {
+    font-size: 12px;
+  }
+  .wish-filters .game-btn span {
+    max-width: 132px;
+  }
+  .book[data-page='nursery'] .social [data-act='breed'] {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 359px) {
+  .wish-choices .swatch {
+    display: none;
+  }
+  .book .wish-choices .game-btn {
+    font-size: 18px;
+  }
+  .samples > span {
+    font-size: 18px;
+  }
+  .wish-row .wish-pair {
+    width: 66px;
+  }
+}
+@media (min-width: 650px) and (max-height: 765px) {
+  .wish-row {
+    min-height: 48px;
+  }
+  .wish-pair .portrait {
+    width: 42px;
+  }
+  .wish-row .wish-pair {
+    width: 108px;
+    min-height: 44px;
+  }
+  .wish-names {
+    padding: 2px 0 5px;
+    font-size: 22px;
+  }
+  .wish-names small {
+    font-size: 13px;
+  }
+  .wish-results {
+    gap: 6px;
+  }
+  .wish-title {
+    font-size: 23px;
+    margin-block: 12px 5px;
+  }
+  .wish-tabs.book-tabs {
+    margin-bottom: 9px;
+  }
+  .wish-filters {
+    margin-top: 10px;
+  }
+  [data-page='planner'] .book-note {
+    margin-top: 9px !important;
+  }
+}
+@media (min-width: 451px) {
+  .wish-choices:has(button:nth-child(5):last-child) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .wish-choices:has(button:nth-child(6):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.glow-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.glow-choice > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 400 23px/1.05 var(--display);
+  color: var(--coffee);
+}
+.glow-choice .glow-star {
+  width: 28px;
+  height: 28px;
+}
+.glow-choice .game-btn {
+  font-size: 22px;
+  padding: 6px 10px 8px;
+  min-height: 36px;
+}
+.wishes .glow-card small {
+  padding: 5px 8px;
+  font-size: 13px;
+  line-height: 1.17;
+  color: var(--coffee);
+  flex: 1;
+}
+.wishes .glow-card[aria-pressed='true'] {
+  background: #ffe18b;
+}
+.wishes .glow-card:not(:disabled) > span:last-child {
+  color: var(--green);
+}
+.wishes + .btn-row {
+  margin-top: 15px;
+}
+@media (max-width: 600px) {
+  .glow-choice > span {
+    font-size: 20px;
+  }
+  .glow-choice .game-btn {
+    font-size: 20px;
+    padding-inline: 5px;
+  }
+  .wishes .glow-card small {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 440px) {
+  .wishes.glow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .glow-choice {
+    justify-content: center;
+  }
+}
+
+@media (min-width: 650px) and (max-height: 820px) {
+  .wishes .glow-card .stardust {
+    height: 54px;
+  }
+  .wishes .glow-card .stardust > .charm {
+    width: 45px;
+    height: 45px;
+  }
+  .wishes .glow-card {
+    padding-bottom: 6px;
+  }
+  .wishes .glow-card small {
+    padding-block: 3px;
+  }
+  .wishes .glow-card > span:last-child {
+    margin-top: 1px;
+  }
+  .wishes.glow-grid {
+    gap: 11px;
+  }
+  .book[data-page='wishes'] .book-note {
+    margin-top: 10px;
+  }
+}

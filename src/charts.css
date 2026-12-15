@@ -1,0 +1,289 @@
+#panel.book[data-page='history'] {
+  width: 700px;
+}
+.observe-top,
+.reading,
+.chart-legend,
+.graph-key,
+.metrics button span,
+.chart-legend span,
+#sample-sky {
+  display: flex;
+  align-items: center;
+}
+.observe-top {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 11px;
+}
+.observe-top h3 {
+  color: var(--ocean);
+}
+.observe-top .book-tabs {
+  margin: 0;
+  flex: 1;
+  max-width: 346px;
+}
+.observe-top .tab {
+  font-size: 22px;
+  min-height: 36px;
+}
+.reading {
+  background: var(--ocean);
+  border: 3px solid var(--ink);
+  border-bottom: none;
+  color: var(--sheet);
+  gap: 11px;
+  padding: 7px 10px 9px;
+  font: 400 23px/1 var(--display);
+}
+#sample-sky {
+  gap: 6px;
+}
+#sample-sky svg {
+  width: 22px;
+  height: 22px;
+}
+#how-long {
+  margin-left: auto;
+  font: 400 20px/1 var(--display);
+  color: #ffdd8e;
+}
+.reading .game-btn {
+  font-size: 20px;
+  min-height: 28px;
+  padding: 3px 10px 6px;
+}
+.graph {
+  position: relative;
+  border: 3px solid var(--ink);
+  background: var(--ink);
+}
+#graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+#cursor-time {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: crosshair;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.graph:has(:focus-visible),
+.pad-mode .graph:has(:focus) {
+  outline: 3px solid #ff5692;
+  outline-offset: 2px;
+}
+.graph-key,
+.chart-legend {
+  justify-content: space-between;
+  color: var(--coffee);
+  font: 400 20px/1 var(--display);
+  margin: 5px 0 13px;
+}
+#bounds {
+  color: var(--ocean);
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.metrics .game-btn {
+  display: grid;
+  align-content: center;
+  text-align: center;
+  gap: 3px;
+  padding: 7px 2px 10px;
+  font-size: 21px;
+}
+.metrics button span {
+  gap: 5px;
+  justify-content: center;
+  color: var(--ocean);
+}
+.metrics strong {
+  font: 400 26px/1 var(--display);
+}
+.under-chart {
+  text-align: center;
+  margin-top: 16px !important;
+  min-height: 2.7em;
+}
+.chart-legend {
+  margin: 13px auto 2px;
+  gap: 9px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.chart-legend span {
+  gap: 4px;
+  font-size: 18px;
+}
+.chart-legend span:first-child {
+  margin-right: 10px;
+}
+.chart-legend i {
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--ink);
+  background: #ffac5f;
+}
+.chart-legend span:nth-child(2) i {
+  background: #ffda74;
+}
+.chart-legend span:nth-child(3) i {
+  background: #866bd0;
+}
+@media (max-width: 650px) {
+  .metrics .game-btn {
+    font-size: 20px;
+  }
+  .metrics button span svg {
+    display: none;
+  }
+  .reading,
+  .observe-top .tab {
+    font-size: 20px;
+  }
+  .observe-top .book-tabs {
+    max-width: 274px;
+  }
+  .observe-top h3 {
+    font-size: 28px;
+  }
+  .metrics strong {
+    font-size: 23px;
+  }
+  .graph-key,
+  .chart-legend span {
+    font-size: 18px;
+  }
+}
+@media (max-width: 540px) {
+  .observe-top {
+    gap: 6px;
+    margin-bottom: 11px;
+  }
+  .observe-top h3 {
+    text-align: center;
+    width: 100%;
+  }
+  .observe-top .book-tabs {
+    max-width: none;
+    width: 100%;
+  }
+  .reading {
+    gap: 4px;
+    font-size: 18px;
+    padding: 5px 5px 7px;
+  }
+  .reading .game-btn {
+    font-size: 17px;
+    min-height: 26px;
+    padding: 2px 6px 6px;
+  }
+  #sample-sky span {
+    display: none;
+  }
+  #sample-sky svg {
+    width: 18px;
+    height: 18px;
+  }
+  #how-long {
+    font-size: 17px;
+  }
+  #graph {
+    min-height: 92px;
+  }
+  .metrics {
+    gap: 8px;
+  }
+  .metrics .game-btn {
+    font-size: 18px;
+  }
+  .metrics strong {
+    font-size: 20px;
+  }
+  .chart-legend span:first-child {
+    margin-right: 0;
+  }
+  .chart-legend,
+  .chart-legend span {
+    font-size: 16px;
+  }
+  .chart-legend {
+    gap: 6px;
+  }
+}
+@media (max-width: 445px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics .game-btn {
+    font-size: 19px;
+  }
+  .metrics .game-btn span svg {
+    display: block;
+  }
+  .metrics strong {
+    font-size: 21px;
+  }
+  .graph-key,
+  #how-long {
+    font-size: 16px;
+  }
+  .chart-legend span:first-child {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media (max-height: 790px) and (min-width: 640px) {
+  #panel.book[data-page='history'] {
+    width: 643px;
+  }
+  .metrics button span {
+    font-size: 20px;
+  }
+  .metrics button strong {
+    font-size: 23px;
+  }
+  .metrics .game-btn {
+    padding-block: 4px 8px;
+  }
+  .under-chart {
+    font-size: 15px !important;
+    min-height: 0;
+    margin-top: 12px !important;
+  }
+  .chart-legend {
+    margin-top: 10px;
+  }
+  .graph-key {
+    margin-bottom: 9px;
+  }
+}
+#current-reading {
+  color: var(--berry);
+  font-size: 0.85em;
+}
+@media (min-width: 541px) {
+  .observe-top .book-tabs {
+    max-width: 48%;
+    min-width: 235px;
+  }
+}
+@media (min-width: 541px) and (max-width: 656px) {
+  .observe-top .tab {
+    font-size: 18px;
+  }
+  .observe-top h3 {
+    font-size: 25px;
+  }
+}

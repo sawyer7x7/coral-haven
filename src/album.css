@@ -1,0 +1,255 @@
+.filter-bar .sort-btn {
+  font-size: 21px;
+  min-height: 36px;
+  margin-left: auto;
+  padding: 6px 12px 8px;
+}
+.filter-bar .sort-btn:after {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 11px;
+  background: linear-gradient(
+    var(--ink) 0 24%,
+    transparent 24% 38%,
+    var(--ink) 38% 62%,
+    transparent 62% 76%,
+    var(--ink) 76%
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 75% 35%, 75% 70%, 50% 70%, 50% 100%, 0 100%);
+}
+.selected-card {
+  margin-top: 12px;
+}
+.selected-card .game-btn {
+  font-size: 21px;
+  min-height: 35px;
+}
+#panel.book[data-page='order'] {
+  width: 520px;
+}
+.order-list {
+  display: grid;
+  gap: 9px;
+}
+.order-list button {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  padding: 10px 14px 12px;
+}
+.order-list b,
+.card-table b,
+.trait-snack b,
+.index-progress b {
+  display: block;
+  font: 400 26px/1 var(--display);
+}
+.order-list small,
+.trait-snack small,
+.card-heading small {
+  font: 500 14px/1.2 var(--body);
+  color: var(--coffee);
+}
+.order-list .charm {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+.index-progress .charm {
+  width: 39px;
+  height: 39px;
+}
+.card-table,
+.try-on {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.card-table:has(button:nth-child(6):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mini-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  border: 2px solid var(--ink);
+  background: var(--sheet);
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 -4px #f7cb8d;
+  min-width: 0;
+  border-radius: 3px;
+  padding: 3px 3px 8px;
+  color: var(--ink);
+}
+.card-table .mini-card .tank-tile,
+.try-on .tank-tile {
+  height: clamp(70px, 10.75vh, 108px);
+}
+.mini-card .twilight {
+  --pa: #364581;
+  --pb: #615cad;
+  --pc: #454399;
+}
+.try-on .portrait,
+.mini-card .portrait {
+  height: 88%;
+  width: auto;
+}
+.mini-card .dish,
+.mini-card .glow-star {
+  height: 76%;
+  width: auto;
+}
+.mini-card .c-tick {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 19px;
+  height: 19px;
+}
+.mini-card small,
+.try-on small {
+  display: block;
+  font: 400 19px/1 var(--display);
+  color: var(--coffee);
+}
+.recorded small {
+  color: var(--green);
+}
+.card-heading,
+.trait-snack {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.card-heading .charm,
+.card-heading .swatch {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+.card-heading p {
+  margin-top: 5px;
+}
+.try-on > span,
+.trait-snack {
+  background: var(--sheet);
+  border: 2px solid var(--line);
+  padding-bottom: 6px;
+  border-radius: 4px;
+  text-align: center;
+  font: 400 22px/1 var(--display);
+}
+.try-on .tank-tile {
+  margin-bottom: 7px;
+}
+.trait-snack {
+  justify-content: center;
+  text-align: left;
+  padding: 10px;
+}
+.trait-snack .dish {
+  height: 96px;
+  width: auto;
+}
+@media (max-width: 700px) {
+  .card-table,
+  .try-on {
+    gap: 8px;
+  }
+  .mini-card b {
+    font-size: 21px;
+  }
+  .mini-card .c-tick {
+    width: 15px;
+    height: 15px;
+    top: 4px;
+    right: 4px;
+  }
+  .try-on > span {
+    font-size: 18px;
+  }
+  .card-heading .charm,
+  .card-heading .swatch {
+    width: 43px;
+    height: 43px;
+  }
+  .card-heading {
+    gap: 11px;
+  }
+  .book-head .index-jump span {
+    display: none;
+  }
+  .filter-bar .sort-btn {
+    min-height: 34px;
+    font-size: 19px;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+}
+@media (max-width: 520px) {
+  .card-table,
+  .try-on,
+  .card-table:has(button:nth-child(6):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card-table .mini-card .tank-tile,
+  .try-on .tank-tile {
+    height: 65px;
+  }
+  .card-table .mini-card {
+    gap: 3px;
+  }
+  .book-head .family-jump span {
+    display: none;
+  }
+  .filter-bar .sort-btn:after {
+    display: none;
+  }
+  .index-progress b {
+    font-size: 20px;
+  }
+  .book .index-progress span:not(.meter) {
+    font-size: 19px;
+  }
+  .index-progress .charm {
+    width: 26px;
+    height: 26px;
+  }
+  .order-list button {
+    padding: 8px 9px 10px;
+  }
+  .order-list b,
+  .trait-snack b {
+    font-size: 22px;
+  }
+  .order-list small,
+  .trait-snack small {
+    font-size: 13px;
+  }
+  .filter-bar .sort-btn {
+    font-size: 18px;
+    min-height: 38px;
+  }
+  .book[data-page='myfish'] .filter-bar input {
+    width: 108px;
+  }
+}
+@media (max-width: 370px) {
+  .book[data-page='myfish'] .book-head > .charm {
+    display: none;
+  }
+  .book[data-page='myfish'] .filter-bar {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .book[data-page='myfish'] .filter-bar input {
+    width: 100%;
+  }
+  .book[data-page='myfish'] .filter-bar > span {
+    flex: 1;
+  }
+}

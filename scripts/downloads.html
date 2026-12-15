@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c3940">
+<title>Download Coral Haven</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:30px 15px;background:linear-gradient(173deg,#879c92,#365e61 41%,#112734 91%);font:16px/1.45 system-ui,sans-serif;color:#18323b}
+main{width:min(570px,100%);background:#fcf1d5;box-shadow:0 6px 0 #12272c,0 15px 0 #0c202568,inset 0 -6px #debd81;border:4px solid;border-radius:7px}
+header{display:flex;align-items:center;gap:16px;padding:20px 6%;border-bottom:4px solid #18323b;background:#234749;color:white;box-shadow:inset 0 5px #93a98f,inset 0 -5px #152f37}
+header svg{width:58px;flex-shrink:0;filter:drop-shadow(0 3px #152f3755)}
+h1{font:900 clamp(24px,6vw,37px)/1.15 system-ui,sans-serif;letter-spacing:-1px;margin:0;color:#ffecbc;text-shadow:0 3px #18323b}
+header span{font-weight:650;font-size:14px}
+section{padding:20px 6% 24px}
+p{margin:0 0 16px}
+a{color:#194f56;text-underline-offset:3px;font-weight:650}
+a:focus-visible,button:focus-visible{outline:3px solid #994431;outline-offset:3px}
+.cta{color:#162a31;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 8px;padding:13px 16px 16px;border:3px solid #152f37;box-shadow:inset 0 4px #fff0c8,inset 0 -5px #c39459,0 3px #152f37;border-radius:5px;background:#efce8c;text-decoration:none;margin-bottom:9px;font-size:18px;font-weight:800}
+.cta:hover{filter:brightness(1.04)}
+.cta small{font-size:14px;font-weight:650}
+.explain{color:#465950;font-size:14px;margin:12px 0 18px}
+.row{display:flex;justify-content:space-between;align-items:center;text-decoration:none;border-top:1px solid #dcc495;padding:10px 1px;gap:10px}
+.row:hover{text-decoration:underline}
+.row span{font-size:13px;white-space:nowrap;font-weight:550;color:#465950}
+details{font-size:14px;margin:9px 0 0}
+summary{cursor:pointer;font-weight:650}
+details p{margin:8px 0}
+button{border-radius:4px;background:#bbd5af;color:#152f37;border:2px solid;font:inherit;font-weight:750;cursor:pointer;padding:8px 12px}
+button:disabled{opacity:.8}
+output{display:block;margin-top:6px}
+footer{margin-top:12px;padding-top:12px;border-top:2px solid #dbc18c;font-size:14px}
+@media(max-width:389px){.cta{font-size:16px;padding-inline:9px}body{font-size:15px}header svg{width:46px}}
+</style>
+<main>
+<header><!--EMBLEM--><div><h1>Coral Haven</h1><span>Take your aquarium offline</span></div></header>
+<section>
+<p>Download the game, unzip the folder and open <strong>Coral-Haven.html</strong> in your browser.</p>
+<a id="play" class="cta" href="data:application/zip;base64,INLINE_PACKAGE" download="Coral-Haven-Play.zip">Download game <small>ZIP · SMALL_LABEL</small></a>
+<p class="explain">Plant an empty pool, grow a family and build six aquariums. Includes the quick start guide.</p>
+<a class="row" href="/download/Coral-Haven-source.zip" download="Coral-Haven-source.zip">Editable project <span>ZIP · PROJECT_LABEL</span></a>
+<p class="explain" style="margin-top:-3px">Unzip, open the Coral Haven folder in Codex and launch <strong>index.html</strong>. The complete project runs offline.</p>
+<a class="row" href="/download/Coral-Haven-Desktop.zip" download="Coral-Haven-Desktop.zip">Desktop pack <span>ZIP · FULL_LABEL</span></a>
+<p class="explain" style="margin-top:-3px">The same game with 50 wallpapers and the soundtrack.</p>
+<a class="row" href="/download/Coral-Haven.html" download="Coral-Haven.html">Single HTML file <span>HTML_LABEL</span></a>
+
+<a class="row" href="/download/Quick-start.txt" download="Quick-start.txt">Quick start guide <span>TXT · HELP_LABEL</span></a>
+<details><summary>Having trouble downloading?</summary>
+<p>If the aquarium is already open, select <strong>Save offline</strong> on its opening screen or go to Settings → Save &amp; photos → Save offline game. This uses the copy in your browser.</p>
+<p>Open this page in your regular browser. You can also <a href="/download/Coral-Haven-Play.zip" download="Coral-Haven-Play.zip">save the small ZIP directly</a>.</p>
+<p>If a ZIP stalls, try copying it in small pieces. Your browser will assemble one ZIP.</p>
+<button id="project" type="button">Retry project</button>
+<button id="transfer" type="button">Retry desktop pack</button>
+<output id="status" aria-live="polite"></output>
+</details>
+<footer><a href="/">Play in this browser →</a> &nbsp; Press <b>O</b> for the reef menu.</footer>
+</section>
+</main>
+<script>
+const buttons=document.querySelectorAll('details button')
+const note=document.getElementById('status')
+const block=BLOCK_SIZE
+for(const button of buttons)button.addEventListener('click',async()=>{
+  for(const item of buttons)item.disabled=true
+  const source=button.id==='project'
+  const [total,hash,file,prefix,label]=source?
+    [PROJECT_SIZE,'PROJECT_DIGEST','Coral-Haven-source.zip','project','editable project']:
+    [FULL_SIZE,'FULL_DIGEST','Coral-Haven-Desktop.zip','part','desktop pack']
+  const previous=note.querySelector('a')
+  if(previous)URL.revokeObjectURL(previous.href)
+  note.textContent='Preparing '+label+'…'
+  const data=new Uint8Array(total)
+  let next=0,received=0
+  const abort=new AbortController()
+  async function part(){
+    while(next*block<total){
+      const i=next++,offset=i*block
+      const request=await fetch('/downloads/'+prefix+'/'+i,{signal:abort.signal})
+      if(!request.ok)throw Error()
+      const bytes=new Uint8Array(await request.arrayBuffer())
+      if(bytes.length!==Math.min(block,total-offset))throw Error()
+      data.set(bytes,offset)
+      received+=bytes.length
+      note.textContent='Transferring '+Math.floor(100*received/total)+'%'
+    }
+  }
+  try{
+    await Promise.all([part(),part(),part()])
+    if(window.crypto?.subtle){
+      const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',data))
+      if(Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('')!==hash)throw Error()
+    }
+    const a=document.createElement('a')
+    a.download=file
+    a.href=URL.createObjectURL(new Blob([data],{type:'application/zip'}))
+    a.textContent='Save '+label
+    note.replaceChildren(a)
+    a.click()
+  }catch{
+    abort.abort()
+    note.textContent='The transfer was interrupted. The yellow button above includes the playable game.'
+  }finally{
+    for(const item of buttons)item.disabled=false
+  }
+})
+</script>
+</html>

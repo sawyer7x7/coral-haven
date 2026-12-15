@@ -1,0 +1,327 @@
+import { chromium } from 'playwright-core'
+import { readFile } from 'node:fs/promises'
+import { strict as assert } from 'node:assert'
+const html = await readFile(new URL('../index.html', import.meta.url), 'utf8')
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
+  args: ['--disable-webgl', '--disable-dev-shm-usage']
+})
+try {
+  const p = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    hasTouch: true,
+    isMobile: true,
+    reducedMotion: 'reduce'
+  })
+  p.setDefaultTimeout(12000)
+  await p.context().setOffline(true)
+  await p.evaluate(() => {
+    location.hash = 'classic'
+    window.__testReef = true
+  })
+  const errors = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  p.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text().slice(0, 180))
+  })
+  await p.setContent(html)
+  const tap = (sel) => p.locator(sel).first().tap()
+  const open = (id) => tap(`.dock [data-open="${id}"]`)
+  const action = (key, id) => tap(`#panel [data-act="${key}"]${id == null ? '' : `[data-id="${id}"]`}`)
+  const close = () => tap('#panel [data-do=close]')
+  const read = (fn, arg) => p.evaluate(fn, arg)
+  const wait = (fn, arg) => p.waitForFunction(fn, arg, { polling: 100 })
+  const check = async () => {
+    const issues = await read(() => {
+      const panel = document.querySelector('#panel')
+      const results = []
+      for (const el of panel.querySelectorAll('.book-content,.panel-body,.filter-bar,.book-head')) {
+        if (el.clientWidth && el.scrollWidth > el.clientWidth + 3) results.push('width ' + el.className)
+      }
+      const r = panel.getBoundingClientRect()
+      if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1)
+        results.push('outside')
+      for (const b of panel.querySelectorAll('input,button')) {
+        const q = b.getBoundingClientRect()
+        if (q.width <= 0) continue
+        if (q.left < r.left - 1 || q.right > r.right + 1)
+          results.push('button clipped ' + b.innerText.slice(0, 25))
+      }
+      return results
+    })
+    assert.deepEqual(issues, [])
+    assert.deepEqual(errors, [])
+  }
+  const resize = async (width, height) => {
+    await p.setViewportSize({ width, height })
+    await wait(() => Math.abs(tank.aspect - innerWidth / innerHeight) < 0.001)
+    const blocked = await read(() =>
+      display.particles.friends
+        .filter((f) => {
+          const pt = display.view.projected(f)
+          return document.elementFromPoint(pt.x, pt.y)?.tagName !== 'CANVAS'
+        })
+        .map((f) => f.name)
+    )
+    assert.deepEqual(blocked, [])
+  }
+  await wait(() => window.tank && tank.time > 0.15)
+  await read(() => document.fonts.ready)
+  await tap('.dock [data-do=sound]')
+  await wait(() => ui.audio.active)
+  for (let i = 0; i < 3; i++) {
+    const f = await read((i) => display.view.projected(display.particles.friends[i]), i)
+    await p.touchscreen.tap(Math.round(f.x), Math.round(f.y))
+    await wait((i) => display.particles.friends[i].last > 0, i)
+  }
+  await tap('.dock [data-do=sound]')
+  await open('ecosystem')
+  await tap('#panel [data-open=guide]')
+  await tap('#panel [data-fish="5"]')
+  await tap('#panel [data-do=follow]')
+  await wait(() => display.view.zoom > 1.4)
+  await tap('.tracking')
+  await wait(() => display.view.zoom < 1.08)
+  await tap('.dock [data-do=feed]')
+  await wait(() => tank.eaten > 0)
+  console.log('PASS  Touch, 2× pixel ratio, sound, all three residents, guide, follow and feed')
+  await open('myfish')
+  await action('branch', 23)
+  await action('go', 'lineage')
+  await action('path-gene', 'color')
+  await action('path-side')
+  await check()
+  const stage = p.locator('.ped-stage')
+  const mapped = () => stage.locator('svg').getAttribute('viewBox')
+  const centered = await mapped()
+  const area = await stage.boundingBox()
+  const x = area.x + area.width / 2,
+    y = area.y + area.height / 2
+  const session = await p.context().newCDPSession(p)
+  const fingers = (type, distances) =>
+    session.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: distances.map((d, id) => ({ id, x: x + d, y }))
+    })
+  await fingers('touchStart', [-32, 32])
+  for (const d of [36, 49, 68, 83, 94]) await fingers('touchMove', [-d, d])
+  await fingers('touchEnd', [])
+  assert.notEqual(await mapped(), centered)
+  const closeup = await mapped()
+  await fingers('touchStart', [35])
+  await fingers('touchMove', [-32])
+  await fingers('touchEnd', [])
+  assert.notEqual(await mapped(), closeup)
+  await session.detach()
+  await action('map', 'fit')
+  assert.equal(await mapped(), centered)
+  await tap('.ped-stage g[data-point="6"]')
+  assert.equal(await p.locator('.ped-name').textContent(), 'Puddle')
+  await close()
+  console.log('PASS  Ancestry map, trait overlay, pinch, pan and relative selection')
+  await tap('.topbar [data-open=settings]')
+  await tap('#panel [data-open=files]')
+  await tap('#panel [data-open=booth]')
+  await tap('[data-booth=freeze]')
+  await tap('[data-booth=Moon]')
+  await check()
+  assert.equal(await read(() => ui.book.booth.shot.shape), 'Phone')
+  const image = p.locator('#shot')
+  await image.scrollIntoViewIfNeeded()
+  const screen = await image.boundingBox()
+  const session2 = await p.context().newCDPSession(p)
+  const pinch = (type, a) =>
+    session2.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: a.map((dx, id) => ({
+        id,
+        x: screen.x + screen.width / 2 + dx,
+        y: screen.y + screen.height / 2
+      }))
+    })
+  await pinch('touchStart', [-12, 12])
+  for (const n of [16, 22, 31, 37]) await pinch('touchMove', [-n, n])
+  await pinch('touchEnd', [])
+  await wait(() => ui.book.booth.shot.zoom > 2)
+  const originalCenter = await read(() => ui.book.booth.shot.u)
+  await pinch('touchStart', [-17])
+  await pinch('touchMove', [23])
+  await pinch('touchEnd', [])
+  assert((await read(() => ui.book.booth.shot.u)) < originalCenter)
+  await session2.detach()
+  await tap('[data-booth=fit]')
+  // Synthesised clicks can arrive on the next frame after touchend.
+  await wait(() => ui.book.booth.shot.zoom === 1)
+  assert.equal(await p.locator('[data-booth=fit]').innerText(), '1.0×')
+  await close()
+  console.log('PASS  Touch photo preview, portrait framing, crop gestures and reset')
+  for (const [width, height] of [
+    [844, 390],
+    [800, 600],
+    [1024, 768],
+    [320, 568]
+  ]) {
+    await resize(width, height)
+    await open('weather')
+    await tap('#panel [data-value=Storm]')
+    await check()
+    await close()
+    await open('light')
+    await tap('#panel [data-value="22"]')
+    await check()
+    await close()
+    await wait(() => tank.eco.sky === 'Storm' && tank.eco.night > 0.6)
+    await open('nursery')
+    await action('go', 'planner')
+    await action('pair-pin')
+    await action('plus-trait')
+    await check()
+    await action('best-pair', '0-1')
+    await action('go', 'odds')
+    await action('resample')
+    await check()
+    await close()
+    console.log('PASS  Weather, night lighting, planner and hatchling samples', width, height)
+  }
+  await open('shop')
+  await action('item', 'fish1')
+  await action('buy')
+  await action('edit')
+  await p.locator('#new-name').fill('WWWWWWWWWWWWWWWW')
+  await action('save-name')
+  await check()
+  await action('go', 'cafe')
+  await tap('#panel .baker [data-act=make]')
+  await check()
+  await action('serve')
+  await action('go', 'buddies')
+  await action('go', 'pal')
+  await check()
+  await p.locator('#search-fish').fill('Mochi')
+  await action('pick-buddy', 0)
+  await check()
+  assert.equal(await read(() => tank.roster[0].profile.buddy), 24)
+  await action('prints', 'Buddies')
+  await action('pose')
+  await check()
+  await close()
+  const groupSize = await read(() => tank.fish.length)
+  await open('myfish')
+  await action('go', 'schools')
+  await action('edit-school', 0)
+  await p.locator('#school-name').fill('Swim buddies')
+  await action('school-preset', 'Buddies')
+  await action('picked-only')
+  await check()
+  assert.equal(await p.locator('.school-candidate').count(), 2)
+  await action('save-school')
+  await action('show-school', 0)
+  assert.equal(await read(() => tank.fish.length), 2)
+  await open('myfish')
+  await action('go', 'schools')
+  await action('show-school', -1)
+  assert.equal(await read(() => tank.fish.length), groupSize)
+  console.log('PASS  Save and recall a buddy school on a 320px phone')
+  await open('ecosystem')
+  await tap('#panel [data-open=garden]')
+  for (let i = 0; i < 3; i++) {
+    await action('garden-plant', i)
+    await action('tend', i)
+  }
+  await action('gather')
+  await action('garden-tab', 'Workshop')
+  await action('plan', 0)
+  await action('craft')
+  await check()
+  await action('place')
+  await p.touchscreen.tap(154, 362)
+  const pos = await read(() => tank.keeper.cabinet.find((d) => d.index === 6))
+  assert(Math.abs(pos.u - 154 / 320) < 0.008 && Math.abs(pos.v - 362 / 568) < 0.008)
+  console.log('PASS  320 px shop, long name, café, buddies, photo, coral garden and placement')
+  await open('shop')
+  await action('category', 'Decor')
+  await action('arrange')
+  await tap('[data-arrange="larger"]')
+  await tap('[data-arrange="flip"]')
+  await p.touchscreen.tap(177, 331)
+  await tap('[data-arrange="undo"]')
+  await tap('[data-arrange="redo"]')
+  await tap('[data-arrange="save"]')
+  const placed = await read(() => tank.keeper.cabinet.find((d) => d.index === 6))
+  assert(Math.abs(placed.u * 320 - 177) < 1 && Math.abs(placed.v * 568 - 331) < 1)
+  assert(placed.scale === 1.2 && placed.flip)
+  console.log('PASS  320px arrange by touch, transform, undo and save')
+  await open('nursery')
+  await action('charm')
+  await action('go', 'wishes')
+  await check()
+  assert.equal(await p.locator('[data-act="wish-glow"]:disabled').count(), 6)
+  await action('beds')
+  await read(() => {
+    for (const plot of tank.keeper.garden.plots) plot.charge = 3
+    tank.keeper.version++
+    ui.refresh()
+  })
+  await action('gather')
+  const before = await read(() => tank.keeper.garden.pearls)
+  assert(before >= 8)
+  await action('back')
+  await action('wish-glow', 5)
+  await check()
+  await action('go', 'planner')
+  await action('wish-key', 'glow')
+  await action('wish-choice', 5)
+  await check()
+  await action('best-pair')
+  await action('go', 'odds')
+  await check()
+  assert.equal(await p.locator('.samples .tone-5').count(), 3)
+  assert.equal(await read(() => tank.keeper.garden.pearls), before)
+  await action('back')
+  await action('breed')
+  await check()
+  assert.equal(await read(() => tank.keeper.garden.pearls), before - 8)
+  assert.equal(await read(() => tank.keeper.egg.wish), 5)
+  await read(() => {
+    tank.advance(33)
+    ui.refresh()
+  })
+  await wait(() => document.querySelector('#panel').dataset.page === 'arrival')
+  assert.equal(await read(() => tank.roster[tank.keeper.newborn].profile.genes.glow[0]), 5)
+  await close()
+  await open('ecosystem')
+  await tap('#panel [data-open=history]')
+  await action('measure', 1)
+  await tap('#cursor-time')
+  await check()
+  await wait(() => document.querySelector('#how-long').innerText.includes('ago'))
+  await action('now')
+  await wait(() => !document.querySelector('#how-long').innerText)
+  await close()
+  await tap('.topbar [data-open=progress]')
+  await action('go', 'requests')
+  await action('favor', 0)
+  await action('stitch', 0)
+  await action('quilts')
+  await check()
+  await action('fabric', 1)
+  assert.equal(await read(() => document.querySelector('#quilt').naturalWidth), 1920)
+  await close()
+  console.log('PASS  Water history, fish requests, stitching and quilt preview at 320px')
+  console.log('PASS  Glow wish, garden, trait planner, price, samples and hatching at 320px')
+  await tap('.topbar [data-open=settings]')
+  await tap('#panel [data-open=desk]')
+  await tap('[data-choice=desk][data-value="24h"]')
+  await tap('[data-choice=timer][data-value="60"]')
+  await check()
+  await tap('[data-do=desk-start]')
+  await wait(() => ui.resting && ui.bedtime.armed)
+  assert(await p.locator('.desk-clock').isVisible())
+  await p.touchscreen.tap(140, 245)
+  await wait(() => !ui.resting && !ui.bedtime.armed && !ui.panel)
+  assert.deepEqual(errors, [])
+  console.log('PASS  Touch display clock, sleep timer and tap to wake')
+} finally {
+  await browser.close()
+}

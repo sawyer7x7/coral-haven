@@ -1,0 +1,281 @@
+#panel.book[data-page='cafe'] {
+  width: 698px;
+}
+[data-page='cafe'] .book-head {
+  background: repeating-linear-gradient(to right, #f0648b 0 34px, #fe809a 34px 68px);
+  box-shadow:
+    inset 0 4px #ffbfbc,
+    inset 0 -6px #c93a76,
+    0 3px #ffc989;
+}
+[data-page='cafe'] .book-head > .charm {
+  width: 40px;
+  height: 40px;
+}
+.baker,
+.counter,
+.plating,
+.cookbook,
+.rare-taste,
+.cookbook span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.baker {
+  gap: 14px;
+  margin: 0 0 11px;
+}
+.baker .portrait {
+  width: 78px;
+}
+.baker > div,
+.plating p,
+.counter > div {
+  flex: 1;
+  min-width: 0;
+}
+.baker p,
+.counter p {
+  color: var(--berry);
+  line-height: 1.2;
+}
+.baker button .charm,
+.cookbook .charm {
+  width: 24px;
+  height: 24px;
+}
+.pantry,
+.recipe-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.book .ingredient {
+  gap: 6px;
+  min-width: 0;
+  padding: 4px 4px 7px;
+  --bg: #fff7e3;
+}
+.flavor-art {
+  width: 39px;
+  height: 39px;
+}
+.counter {
+  background: linear-gradient(180deg, #ffe6bc 0 77%, #ffb181 77% 81%, #ffd196 81%);
+  margin: 15px 0 10px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 14px 8px;
+  box-shadow:
+    inset 0 3px #ffeec2,
+    inset 0 -4px #f7ae6b;
+  gap: 16px;
+}
+.counter .game-btn {
+  min-width: 104px;
+}
+.hero-dish {
+  width: 92px;
+  height: 92px;
+  animation: pop 0.26s steps(5);
+}
+.hero-dish.bag {
+  padding: 12px;
+}
+.cookbook {
+  justify-content: space-between;
+  color: var(--coffee);
+  font: 400 23px/1 var(--display);
+  margin: 13px 0 9px;
+}
+.cookbook span {
+  gap: 5px;
+}
+.recipe-row {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.book .recipe {
+  position: relative;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 2px 10px;
+  font-size: 19px;
+}
+.recipe .charm {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+}
+.sample-dish {
+  width: 53px;
+  height: 53px;
+}
+.plating {
+  margin-top: 15px;
+}
+.book .plating p {
+  font-size: 15px;
+  line-height: 1.23;
+}
+.plating .game-btn {
+  font-size: 21px;
+}
+.rare-taste {
+  margin-top: 12px;
+  padding: 7px 12px;
+  background: #ffe0bb;
+  color: var(--coffee);
+}
+.rare-taste .charm {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+@media (max-height: 750px) {
+  .baker .portrait {
+    width: 62px;
+  }
+  .baker {
+    margin-bottom: 9px;
+  }
+  .counter {
+    margin-top: 12px;
+    padding-block: 4px 6px;
+  }
+  .hero-dish {
+    width: 76px;
+    height: 76px;
+  }
+  .cookbook {
+    margin: 10px 0 6px;
+  }
+  .sample-dish {
+    width: 44px;
+    height: 44px;
+  }
+  .plating {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 680px) {
+  .book .ingredient {
+    font-size: 20px;
+    gap: 2px;
+  }
+  .recipe-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .book .recipe {
+    padding: 4px 1px 8px;
+    gap: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-height: 58px;
+    font-size: 19px;
+  }
+  .recipe .charm {
+    width: 14px;
+    height: 14px;
+    top: 2px;
+    right: 3px;
+  }
+  .sample-dish {
+    width: 42px;
+    height: 42px;
+  }
+  .counter,
+  .baker {
+    gap: 7px;
+  }
+}
+@media (max-width: 530px) {
+  .baker .portrait {
+    width: 51px;
+  }
+  .baker button .charm {
+    display: none;
+  }
+  .book .baker h3 {
+    font-size: 26px;
+  }
+  .baker p,
+  .counter p {
+    font-size: 14px;
+  }
+  .pantry {
+    gap: 7px;
+  }
+  .book .ingredient {
+    flex-direction: column;
+    font-size: 19px;
+  }
+  .flavor-art {
+    width: 33px;
+    height: 33px;
+  }
+  .hero-dish {
+    width: 64px;
+    height: 64px;
+  }
+  .hero-dish.bag {
+    padding: 8px;
+  }
+  .counter {
+    padding: 8px 7px;
+    background: #ffe3b1;
+  }
+  .book .counter h3 {
+    font-size: 25px;
+  }
+  .counter .game-btn {
+    min-width: 0;
+  }
+  .cookbook {
+    font-size: 20px;
+    gap: 4px;
+  }
+  .book .recipe {
+    flex-direction: column;
+    font-size: 18px;
+    gap: 2px;
+  }
+  .plating {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .book .plating p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 359px) {
+  .baker .portrait {
+    display: none;
+  }
+  .book .baker .game-btn,
+  .book .counter .game-btn,
+  .plating .game-btn {
+    font-size: 18px;
+    padding-inline: 6px;
+  }
+  .hero-dish {
+    width: 51px;
+    height: 51px;
+  }
+  .book .recipe,
+  .cookbook {
+    font-size: 17px;
+  }
+  .book .ingredient {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-dish {
+    animation: none;
+  }
+}

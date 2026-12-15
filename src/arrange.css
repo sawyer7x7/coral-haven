@@ -1,0 +1,329 @@
+.decorating :is(.topbar, .dock, #toast, .tracking, .camera-bar, #hover) {
+  visibility: hidden;
+}
+.workshop-link {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+#room {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  font: 400 23px/1 var(--display);
+}
+#arranging {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+#arranging i {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  outline: 2px dashed var(--gold);
+  box-shadow:
+    0 0 0 2px #2c2b72,
+    inset 0 0 0 2px #fff8dd99;
+}
+#arrange-tools {
+  --end: max(18px, env(safe-area-inset-bottom));
+  --start: max(16px, env(safe-area-inset-top));
+  position: absolute;
+  inset: auto 0 var(--end);
+  display: flex;
+  align-items: center;
+  flex-direction: column-reverse;
+  gap: 13px;
+  pointer-events: none;
+}
+#room.dock-up #arrange-tools {
+  inset: var(--start) 0 auto;
+  flex-direction: column;
+}
+#arrange-tools .glass {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 11px;
+  gap: 8px;
+}
+.arrange-dock {
+  flex-direction: column;
+}
+.arrange-head strong,
+.item-title strong {
+  font: 400 25px/1 var(--display);
+  text-shadow: 0 2px var(--ink);
+}
+.arrange-head strong {
+  margin: 0 12px 0 4px;
+}
+#arrange-tools button {
+  --lip: #69aaff;
+  background: #dffafa;
+  color: var(--ink);
+  font: 400 22px/1 var(--display);
+  min-height: 36px;
+  gap: 4px;
+  padding: 5px 13px 8px;
+  border-radius: 3px;
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 -4px var(--lip),
+    inset 0 3px #ffffffa1;
+  touch-action: manipulation;
+}
+#arrange-tools button:disabled {
+  opacity: 0.54;
+}
+#arrange-tools button.rose {
+  --lip: #e05976;
+  background: #ffb5b5;
+}
+#arrange-tools button.green {
+  --lip: #25b699;
+  background: #8ff7b7;
+}
+#arrange-tools button[aria-pressed='true'] {
+  --lip: #e18b3e;
+  background: #ffdf6b;
+}
+#arrange-tools button:focus-visible,
+#arrange-tools button:not(:disabled):hover {
+  outline: 2px solid var(--milk);
+  outline-offset: 2px;
+}
+#arrange-tools button:active {
+  translate: 0 2px;
+}
+#arrange-tools .charm {
+  width: 21px;
+  height: 21px;
+}
+#arrange-tools .square {
+  padding-inline: 10px;
+}
+.item-title,
+.edit-actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.item-title {
+  padding: 0 3px;
+}
+.item-title small {
+  color: #acefff;
+}
+.item-title strong {
+  margin-right: auto;
+}
+#arrange-tools [data-arrange='dock'] {
+  margin-left: 6px;
+  font-size: 19px;
+  padding: 3px 9px 7px;
+  min-height: 0;
+}
+.edit-actions {
+  padding-bottom: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.edit-actions > button:not(.square) {
+  flex: auto;
+}
+.item-strip {
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+  align-items: stretch;
+  justify-content: safe center;
+  padding: 5px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  touch-action: pan-x;
+}
+#arrange-tools .item-strip button {
+  flex: 0 0 auto;
+  min-width: 55px;
+  padding: 3px 6px 7px;
+  background-color: #99dcff;
+  position: relative;
+  touch-action: pan-x;
+}
+#arrange-tools .item-strip button.stored {
+  background-color: #b7bde3;
+  --lip: #7973c9;
+}
+#arrange-tools .item-strip button[aria-pressed='true'] {
+  background-color: #ffdf6b;
+  --lip: #dc8334;
+}
+#arrange-tools .item-strip button.set:after {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #72ff9c;
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.item-strip .figure {
+  height: 42px;
+  width: 42px;
+}
+.item-strip .stored .figure {
+  opacity: 0.65;
+}
+#arrange-tools .room-list {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: min(396px, calc(100% - 32px));
+  box-shadow:
+    0 0 0 100vmax #0715398c,
+    0 3px var(--ink),
+    inset 0 0 0 2px #6998d5;
+  z-index: 1;
+}
+.room-list > span {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 25px;
+  padding: 3px 0 7px;
+}
+#arrange-tools:has(.room-list) :is(.arrange-dock, .arrange-head) {
+  visibility: hidden;
+}
+#room.arrange-drag #arranging {
+  cursor: grabbing;
+}
+.arrange-drag #arrange-tools {
+  opacity: 0.16;
+  pointer-events: none;
+}
+@media (max-width: 700px), (max-height: 600px) {
+  #room {
+    font-size: 18px;
+  }
+  #arrange-tools {
+    gap: 10px;
+    --start: max(10px, env(safe-area-inset-top));
+    --end: max(12px, env(safe-area-inset-bottom));
+  }
+  #arrange-tools .glass {
+    padding: 8px;
+    gap: 5px;
+    max-width: calc(100% - 22px);
+  }
+  #arrange-tools button {
+    font-size: 19px;
+    padding: 5px 8px 8px;
+    min-height: 33px;
+  }
+  .arrange-head strong {
+    font-size: 20px;
+    margin-right: 4px;
+  }
+  .item-title,
+  .edit-actions {
+    gap: 6px;
+  }
+  .item-title strong {
+    font-size: 21px;
+  }
+  .item-strip {
+    gap: 6px;
+  }
+  #arrange-tools .item-strip button {
+    min-width: 43px;
+    padding-inline: 5px;
+  }
+  .item-strip .figure {
+    height: 33px;
+    width: 33px;
+  }
+}
+@media (max-width: 540px) {
+  .arrange-head strong {
+    display: none;
+  }
+  .arrange-dock {
+    width: calc(100% - 22px) !important;
+  }
+  #arrange-tools button {
+    font-size: 18px;
+    padding-inline: 6px;
+  }
+  .item-title small {
+    display: none;
+  }
+  #arrange-tools .arrange-head .charm {
+    display: none;
+  }
+  .edit-actions > button {
+    flex: 1 0 auto !important;
+  }
+  .edit-actions button.square {
+    min-width: 40px;
+  }
+}
+@media (max-width: 364px) {
+  .workshop-link .game-btn {
+    font-size: 18px;
+    padding-inline: 4px;
+  }
+  .workshop-link .charm {
+    display: none;
+  }
+  .arrange-head button {
+    padding-inline: 5px !important;
+  }
+  .item-title strong {
+    font-size: 18px;
+  }
+}
+@media (max-height: 419px) {
+  #arrange-tools .arrange-dock {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 2px;
+  }
+  .item-title {
+    grid-column: 1;
+  }
+  .item-title small,
+  .item-title strong {
+    display: none;
+  }
+  .item-strip {
+    grid-column: 2;
+    justify-self: center;
+  }
+  .edit-actions {
+    grid-column: span 2;
+  }
+  #arrange-tools .item-strip button {
+    min-width: 39px;
+    padding-block: 2px 5px;
+  }
+  #arrange-tools .item-strip .figure {
+    width: 25px;
+    height: 25px;
+  }
+  .room-list {
+    max-height: 90%;
+    overflow-y: auto;
+  }
+}

@@ -1,0 +1,424 @@
+#panel.book[data-page='atlas'] {
+  width: clamp(562px, calc(178dvh - 639px), 822px);
+}
+#panel.book[data-page='souvenir'] {
+  width: clamp(545px, calc(160dvh - 565px), 719px);
+}
+#panel.book[data-page='passport'] {
+  width: 687px;
+}
+#panel.book:is([data-page='atlas'], [data-page='passport'], [data-page='souvenir']) {
+  background: linear-gradient(#ffedb4, #fff8db 65%, #ffefc7);
+}
+#panel:is([data-page='atlas'], [data-page='passport'], [data-page='souvenir']) .book-head {
+  background: linear-gradient(180deg, #50dacf 0 5%, #139eaa 5% 88%, #118294 88%);
+}
+#panel[data-page='atlas'] .book-content {
+  padding: 13px 15px 12px;
+}
+.sea-chart {
+  position: relative;
+  isolation: isolate;
+  margin-inline: auto;
+  width: 100%;
+  border: 3px solid var(--ink);
+  box-shadow:
+    0 3px var(--divider),
+    0 -3px #fffdf0;
+  background: #42bae1;
+  image-rendering: pixelated;
+}
+.sea-chart canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 416/216;
+  position: static;
+  image-rendering: pixelated;
+}
+.sea-chart .islet {
+  position: absolute;
+  top: calc(var(--y) - 14.25%);
+  left: calc(var(--x) - 9.25%);
+  height: 28.5%;
+  width: 18.5%;
+  border-radius: 5%;
+  padding: 0;
+}
+@media (hover: hover) {
+  #panel.book .sea-chart .islet:hover:not(:disabled) {
+    filter: none;
+    outline: 2px dashed snow;
+    outline-offset: -2px;
+    background: #ffebb31a;
+  }
+}
+#panel .sea-chart button.islet:focus-visible,
+.pad-mode #panel .sea-chart button.islet:focus {
+  outline: 3px solid #321650;
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px #fffcad;
+}
+.port-sign,
+.guide-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0 11px;
+}
+.port-sign .game-btn {
+  margin-left: auto;
+  font-size: 22px;
+  min-height: 36px;
+  padding: 3px 11px 7px;
+}
+.port-sign .charm {
+  width: 23px;
+  height: 23px;
+}
+.port-tasks {
+  display: grid;
+  grid-template-columns: 1fr 40%;
+  gap: 15px;
+  align-items: stretch;
+}
+.trail-tasks {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.trail-tasks .trail-step {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  text-align: left;
+  min-height: 39px;
+  background: #fffbeb;
+  border: 2px solid var(--line);
+  border-radius: 2px;
+  padding: 5px 14px;
+  box-shadow: 0 2px var(--divider);
+  font: 400 23px/1 var(--display);
+  color: var(--pencil);
+}
+.trail-step span {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.trail-step b {
+  color: var(--berry);
+  font: 400 21px/1 var(--display);
+  white-space: nowrap;
+}
+.trail-step.yours {
+  color: #0e6559;
+  background: #e2fbd2;
+  border-color: #5ca88a;
+}
+.trail-step .charm {
+  width: 20px;
+  height: 20px;
+}
+.travel-hat {
+  height: 48px;
+  width: 48px;
+  flex: none;
+}
+.book .travel-prize {
+  --bg: #d8edff;
+  --lip: #85bacd;
+  --top: white;
+  font: 400 27px/0.95 var(--display);
+  padding: 4px 12px 8px;
+  gap: 7px;
+}
+.book .travel-prize.ready {
+  --bg: #ffdd69;
+  --lip: #ff964b;
+  --top: #fffbd0;
+}
+.book .travel-prize.stamped {
+  --bg: #a5f3cd;
+  --lip: #32b7a4;
+  --top: #edffd6;
+}
+.travel-prize .travel-hat {
+  width: 68px;
+  height: 64px;
+}
+.travel-prize span {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.travel-prize small {
+  display: block;
+  font: 400 21px/1 var(--display);
+  color: var(--ocean);
+  margin-top: 5px;
+}
+#panel[data-page='atlas'] .book-note {
+  margin: 11px auto 0 !important;
+}
+.guide-title {
+  justify-content: center;
+  gap: 4px 19px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+.guide-title b {
+  font: 400 24px/1 var(--display);
+  color: var(--berry);
+}
+.island-post {
+  display: block;
+  margin-inline: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8/5;
+  box-shadow: 3px 4px #d79766;
+}
+.book .guide-caption {
+  font: 400 23px/1.04 var(--display);
+  text-align: center;
+  margin: 13px auto;
+}
+.guide-buttons .travel-hat {
+  width: 27px;
+  height: 27px;
+}
+.guide-buttons .game-btn {
+  overflow-wrap: anywhere;
+}
+#panel[data-page='passport'] .goal-summary {
+  margin-top: 0;
+}
+.souvenir-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.souvenir-ticket {
+  border: 2px solid var(--ink);
+  background: #fffbe3;
+  box-shadow: 0 2px var(--line);
+  justify-content: start;
+  gap: 11px;
+  text-align: left;
+  font: 400 24px/1 var(--display);
+  padding: 6px 10px 6px 6px;
+}
+.stamp-box {
+  width: 68px;
+  height: 58px;
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(45deg, var(--pa, #d2ffff) 0 6px, var(--pb, #a2e4ff) 6px 12px);
+  border: 2px solid var(--ink);
+}
+.stamp-box .charm {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 21px;
+  height: 21px;
+}
+.souvenir-ticket small {
+  display: block;
+  color: var(--coffee);
+  font: 400 20px/1 var(--display);
+  margin-top: 3px;
+}
+.souvenir-ticket.done {
+  background: #e2ffd6;
+}
+.souvenir-ticket.waiting {
+  background: #ffe175;
+}
+@media (max-height: 785px) {
+  #panel[data-page='atlas'] .book-content {
+    padding-block: 9px;
+  }
+  .port-sign {
+    margin: 11px 0 9px;
+  }
+  .book .port-sign h3 {
+    font-size: 29px;
+  }
+  .trail-tasks .trail-step {
+    min-height: 36px;
+    font-size: 21px;
+    padding-block: 4px;
+  }
+  .book .travel-prize {
+    font-size: 23px;
+  }
+  .book .guide-caption {
+    font-size: 22px;
+    margin: 10px auto;
+  }
+}
+@media (max-width: 616px) {
+  #panel[data-page='atlas'] .book-content {
+    padding: 10px 7px;
+  }
+  .port-tasks {
+    gap: 9px;
+  }
+  .trail-tasks .trail-step {
+    font-size: 20px;
+    padding: 5px 8px;
+  }
+  .book .travel-prize {
+    font-size: 22px;
+    gap: 7px;
+    padding-inline: 8px;
+  }
+  .travel-prize .travel-hat {
+    width: 46px;
+    height: 46px;
+  }
+  .travel-prize small {
+    font-size: 18px;
+  }
+  .souvenir-ticket {
+    gap: 9px;
+    font-size: 21px;
+    padding: 4px;
+  }
+  .stamp-box {
+    width: 45px;
+    height: 46px;
+  }
+  .stamp-box .travel-hat {
+    width: 39px;
+    height: 39px;
+  }
+  .souvenir-ticket small {
+    font-size: 18px;
+  }
+  .port-sign .game-btn,
+  .port-sign .small-sq {
+    font-size: 20px;
+    min-height: 35px;
+    height: auto;
+  }
+  .port-sign .game-btn {
+    padding: 4px 6px 6px;
+  }
+  .book .port-sign h3 {
+    font-size: 25px;
+  }
+  .port-sign {
+    gap: 6px;
+  }
+  .port-sign .charm {
+    display: none;
+  }
+  .book-head .island-jump span {
+    display: none;
+  }
+  .book .guide-buttons .game-btn {
+    font-size: 21px;
+  }
+}
+@media (max-width: 501px) {
+  .port-tasks {
+    grid-template-columns: 1fr;
+  }
+  .travel-prize span {
+    flex: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .travel-prize small {
+    margin: 0;
+  }
+  .travel-prize .travel-hat {
+    height: 39px;
+    width: 39px;
+  }
+  .book .port-sign h3 {
+    font-size: 24px;
+  }
+  .book .port-sign .small-sq {
+    width: 32px;
+  }
+  .book .port-sign .game-btn {
+    font-size: 19px;
+    flex: none;
+  }
+  .book .guide-caption {
+    font-size: 21px;
+  }
+  .book .guide-title h3 {
+    font-size: 28px;
+  }
+  .guide-title b {
+    font-size: 21px;
+  }
+  .souvenir-row {
+    gap: 9px;
+  }
+  .souvenir-ticket {
+    font-size: 20px;
+    flex-direction: column;
+    text-align: center;
+    gap: 3px;
+  }
+  .souvenir-ticket .stamp-box {
+    width: 100%;
+    height: 42px;
+  }
+}
+@media (max-width: 369px) {
+  .book .port-sign h3 {
+    font-size: 20px;
+  }
+  .book .port-sign .small-sq {
+    width: 27px;
+    min-height: 31px;
+  }
+  .book .port-sign .game-btn {
+    font-size: 18px;
+    padding-inline: 4px;
+    min-height: 31px;
+  }
+  .book .port-sign {
+    gap: 5px;
+  }
+  .book .travel-prize {
+    gap: 4px;
+  }
+  .book .trail-tasks .trail-step {
+    font-size: 19px;
+    padding-inline: 5px;
+  }
+}
+.little-letter {
+  display: none;
+}
+.book-head [data-id='passport'] small {
+  font-size: 0.9em;
+}
+@media (max-width: 520px) {
+  .book p.little-letter {
+    display: block;
+    font: 500 14px/1.38 var(--body);
+    text-align: center;
+    margin: 14px auto 0;
+    max-width: 330px;
+  }
+  #panel[data-page='atlas'] .book-head [data-id='passport'] small {
+    font-size: 18px;
+  }
+}
+@media (max-width: 350px) {
+  #panel[data-page='atlas'] .book-head [data-id='passport'] small {
+    display: none;
+  }
+}

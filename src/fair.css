@@ -1,0 +1,468 @@
+.portrait .award-pin {
+  width: 23%;
+  height: auto;
+  position: absolute;
+  left: 57%;
+  top: 42%;
+  z-index: 2;
+}
+button .ticket {
+  width: 24px;
+  height: 28px;
+  flex: none;
+}
+.won-ribbons {
+  margin-block: 14px;
+}
+.won-ribbons span {
+  font: 400 24px/1 var(--display);
+}
+.won-ribbons .game-btn {
+  padding: 4px 10px 7px;
+}
+.fair-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 23px 12px 9px;
+  color: var(--midnight);
+  text-align: center;
+  border: 2px solid #996576;
+  background: linear-gradient(#ffb9a1, #ffe8a4 80%);
+  box-shadow: inset 0 -3px #ffc281;
+  margin-bottom: 14px;
+}
+.fair-banner strong {
+  font: 400 33px/0.92 var(--display);
+}
+.book .fair-banner p {
+  color: #704360;
+  font-size: 0.96em;
+  margin-top: 2px;
+}
+.fair-flags {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  gap: 6px;
+  justify-content: space-around;
+}
+.fair-flags i {
+  --flag: #fa6681;
+  --shade: #b83868;
+  display: block;
+  flex: 1;
+  height: 15px;
+  background: linear-gradient(var(--flag) 73%, var(--shade) 73%);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 30%,
+    85% 30%,
+    85% 55%,
+    70% 55%,
+    70% 80%,
+    56% 80%,
+    56% 100%,
+    44% 100%,
+    44% 80%,
+    30% 80%,
+    30% 55%,
+    15% 55%,
+    15% 30%,
+    0 30%
+  );
+}
+.fair-flags i:nth-child(2n) {
+  --flag: #38c6b1;
+  --shade: #238ca3;
+}
+.fair-flags i:nth-child(3n) {
+  --flag: #8f6cda;
+  --shade: #7851bd;
+}
+.fair-flags i:nth-child(4n) {
+  --flag: #ffe760;
+  --shade: #f49a44;
+}
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px 12px;
+}
+.book .medal {
+  display: grid;
+  text-align: left;
+  grid-template-columns: 59px minmax(0, 1fr);
+  min-height: 76px;
+  gap: 10px;
+  align-items: center;
+  background: var(--sheet);
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 -4px #f5ca91;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  white-space: normal;
+  padding: 0;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.book .medal.qualified {
+  background: #d4f8d3;
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 -4px #8ddcb5;
+}
+.book .medal.won {
+  background: #ffe288;
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 -4px #fca340;
+}
+.medal strong {
+  display: block;
+  font: 400 24px/1 var(--display);
+}
+.medal > span + span {
+  padding: 7px 6px 10px 0;
+  min-width: 0;
+}
+.medal small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  line-height: 1.1;
+  color: var(--coffee);
+  margin-top: 6px;
+}
+.medal .charm {
+  width: 17px;
+  height: 16px;
+  flex: none;
+}
+.sash {
+  border-right: 2px solid var(--midnight);
+  background: linear-gradient(var(--pa), var(--pb) 81%, var(--pc));
+  display: grid;
+  place-items: center;
+  height: 100%;
+  box-shadow: inset 0 -4px #2b174227;
+  min-width: 0;
+}
+.sash .ticket {
+  height: auto;
+  width: 78%;
+  filter: drop-shadow(0 3px #502d564d);
+}
+.medal .sash {
+  grid-template-columns: 100%;
+}
+.book .medal:is(:hover, :focus-visible) .ticket {
+  transform: scale(1.09) rotate(-7deg);
+}
+.award-lead,
+.nominee {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 18px;
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px var(--divider);
+  align-items: center;
+  text-align: left;
+}
+.award-lead > div + div,
+.nominee > div + div {
+  padding: 13px 10px 11px 0;
+}
+.award-lead .ticket {
+  width: 76px;
+}
+.award-lead .sash {
+  padding-block: 12px;
+}
+.book .award-lead p,
+.book .nominee p {
+  margin-top: 3px;
+}
+.prize,
+.plan-price,
+.fair-odds,
+.fair-odds > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.prize {
+  margin-top: 7px;
+}
+.prize b {
+  font: 400 22px/1 var(--display);
+  color: var(--green);
+}
+.book .fair-hint {
+  padding: 15px 3px;
+  color: var(--coffee);
+  text-align: center;
+}
+.show-wait,
+.fair-confirm {
+  padding: 16px;
+  text-align: center;
+  background: var(--sheet);
+  border: 2px dashed var(--line);
+}
+.show-wait .charm {
+  width: 58px;
+  height: 62px;
+  margin-bottom: 6px;
+}
+.show-choices,
+.nominee,
+.fair-confirm,
+.fair-options {
+  margin-top: 16px;
+}
+.nominee .tank-tile {
+  height: 100%;
+  border-right: 2px solid var(--ink);
+  min-height: 99px;
+}
+.nominee .portrait {
+  width: 91px;
+}
+.fair-confirm {
+  margin-bottom: 16px;
+}
+.fair-confirm h3 {
+  font-size: 27px;
+}
+.contest-eligible {
+  font: 400 27px/1 var(--display);
+  text-align: center;
+  margin-top: 5px;
+  color: var(--green);
+}
+.show-entrants {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.show-entrants .tank-tile {
+  height: 84px;
+}
+.show-entrants .portrait {
+  width: 92px;
+}
+.show-entrants .resident strong {
+  overflow-wrap: anywhere;
+}
+.show-entrants .subline {
+  display: block;
+  font-size: 14px;
+  line-height: 1.12;
+}
+.plan-price {
+  color: var(--coffee);
+  text-align: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-block: 14px;
+}
+.fair-odds {
+  justify-content: space-between;
+  margin-bottom: 13px;
+  padding: 5px 9px;
+  color: var(--coffee);
+  background: #ffdfa2;
+  border: 2px solid #c97e64;
+}
+.fair-odds > span {
+  font: 400 23px/1 var(--display);
+}
+.fair-odds .ticket {
+  width: 31px;
+  height: auto;
+  flex: none;
+}
+.fair-odds .game-btn {
+  font-size: 19px;
+  min-height: 31px;
+  padding: 5px 11px 7px;
+}
+#diploma {
+  display: block;
+  width: min(100%, 67dvh);
+  height: auto;
+  margin: 0 auto 14px;
+  image-rendering: pixelated;
+  box-shadow: 0 4px #bc846e;
+}
+.won-art .game-btn {
+  padding-inline: 11px;
+}
+@media (max-width: 730px) {
+  .showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .book .medal {
+    min-height: 68px;
+  }
+  .show-entrants {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .award-lead,
+  .nominee {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 11px;
+  }
+  .award-lead .ticket {
+    width: 62px;
+  }
+  .nominee .portrait {
+    width: 78px;
+  }
+}
+@media (max-width: 493px) {
+  .fair-flags {
+    gap: 2px;
+  }
+  .fair-flags i {
+    height: 12px;
+  }
+  .fair-banner {
+    padding: 19px 4px 9px;
+  }
+  .fair-banner strong {
+    font-size: 28px;
+  }
+  .book .medal {
+    grid-template-columns: 43px minmax(0, 1fr);
+    gap: 7px;
+    min-height: 69px;
+  }
+  .medal strong {
+    font-size: 21px;
+  }
+  .medal small {
+    font-size: 13px;
+    gap: 2px;
+  }
+  .medal .charm {
+    width: 13px;
+    height: 13px;
+  }
+  .showcase {
+    gap: 10px 8px;
+  }
+  .show-entrants {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .award-lead,
+  .nominee {
+    grid-template-columns: 71px minmax(0, 1fr);
+    gap: 11px;
+  }
+  .award-lead h3,
+  .nominee h3 {
+    font-size: 28px;
+  }
+  .award-lead .ticket {
+    width: 51px;
+  }
+  .fair-options,
+  .won-art .btn-row {
+    gap: 6px;
+  }
+  .fair-options .game-btn,
+  .won-art .game-btn {
+    font-size: 19px;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .won-art .game-btn :is(.charm, .ticket) {
+    width: 17px;
+    height: 18px;
+  }
+  .fair-odds > span {
+    font-size: 20px;
+    gap: 7px;
+  }
+  .fair-odds .ticket {
+    width: 26px;
+  }
+  .show-wait,
+  .fair-confirm {
+    padding: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .book .medal {
+    grid-template-columns: 37px minmax(0, 1fr);
+    gap: 5px;
+  }
+  .medal strong {
+    font-size: 18px;
+  }
+  .medal small {
+    font-size: 12px;
+  }
+  .medal .charm {
+    display: none;
+  }
+}
+
+.show-entrants:has(:only-child) {
+  grid-template-columns: minmax(0, 245px);
+  justify-content: center;
+}
+.show-entrants:has(:only-child) .resident {
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr);
+  align-items: center;
+  gap: 0 3px;
+  padding: 5px 7px 8px;
+  text-align: center;
+}
+.show-entrants:has(:only-child) .tank-tile {
+  grid-row: 1/3;
+  width: 100%;
+  height: 76px;
+}
+.show-entrants:has(:only-child) .resident strong {
+  align-self: end;
+  margin: 3px 2px;
+}
+.show-entrants:has(:only-child) .subline {
+  align-self: start;
+}
+.show-entrants:has(> :nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 164px));
+  justify-content: center;
+}
+@media (min-width: 494px) {
+  .show-entrants:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 164px));
+    justify-content: center;
+  }
+}
+
+.show-tour {
+  margin-top: 6px;
+  margin-bottom: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.show-tour .game-btn {
+  font-size: 21px;
+  min-height: 32px;
+  padding: 4px 10px 6px;
+}
+.show-tour span {
+  color: var(--coffee);
+  font-size: 0.91em;
+}

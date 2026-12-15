@@ -1,0 +1,213 @@
+/* A chalkboard sign, a picture and a pair of guest cards. */
+#panel.book[data-page='party'] {
+  width: 636px;
+  background: linear-gradient(#fff0bf, #fff6de);
+}
+#panel[data-page='party'] .book-head {
+  background: linear-gradient(#f9719b 0 4px, #df547d 4px 82%, #c63b6e 82% 100%);
+  box-shadow:
+    inset 5px 0 #ffbfbc,
+    inset -5px 0 #a52c63;
+}
+#panel[data-page='party'] .book-content {
+  text-align: center;
+  padding-top: 12px;
+}
+.party-head,
+.party-date,
+.party-names,
+.party-picks,
+.party-flavors,
+.photo-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.party-head {
+  margin-bottom: 10px;
+  gap: 4px 15px;
+}
+.book .party-head h3 {
+  color: var(--berry);
+}
+.party-head b {
+  font: 400 27px/1 var(--display);
+}
+.cake-view {
+  display: block;
+  width: 100%;
+  margin-inline: auto;
+  padding: 3px;
+  border: 3px solid var(--ink);
+  border-radius: 2px;
+  background: #fffdf9;
+  box-shadow: 3px 3px #dd9869;
+}
+.cake-view canvas {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  aspect-ratio: 360/174;
+}
+.book p.party-info {
+  font: 400 23px/1.02 var(--display);
+  margin: 13px 0 10px;
+}
+.party-picks,
+.party-flavors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.party-picks .game-btn,
+.party-date .game-btn,
+.party-flavors .game-btn {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  padding: 5px 10px 8px;
+  min-height: 38px;
+  font-size: 22px;
+}
+.party-picks .game-btn {
+  --bg: #e8fcf8;
+  --lip: #76cfcd;
+  --top: #f7fffe;
+  gap: 10px;
+}
+.party-picks .portrait {
+  width: 38px;
+}
+.party-picks .charm {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+}
+.party-flavors {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 10px;
+}
+.party-date > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 400 23px/1 var(--display);
+}
+.party-date .charm,
+.party-flavors .charm {
+  width: 27px;
+  height: 27px;
+}
+.party-row {
+  margin-top: 15px;
+}
+.photo-steps {
+  font: 400 23px/1 var(--display);
+  gap: 15px;
+  margin-right: auto;
+}
+.book .party-row + p.book-note {
+  margin: 11px 0 1px !important;
+}
+@media (max-height: 830px) and (min-width: 640px) {
+  #panel.book[data-page='party'] {
+    width: 582px;
+  }
+  #panel[data-page='party'] .book-content {
+    padding-block: 7px 10px;
+  }
+  .party-head {
+    margin-bottom: 6px;
+  }
+  .book .party-head h3 {
+    font-size: 29px;
+  }
+  .party-head b,
+  .party-date > span {
+    font-size: 23px;
+  }
+  .book p.party-info {
+    font-size: 21px;
+    margin: 10px 0 8px;
+  }
+  .cake-view {
+    max-width: clamp(340px, calc(192dvh - 933px), 100%);
+  }
+  .party-row,
+  .party-flavors {
+    margin-top: 10px;
+  }
+  .party-picks .game-btn,
+  .party-date .game-btn,
+  .party-flavors .game-btn {
+    min-height: 34px;
+    font-size: 21px;
+    padding-block: 3px 7px;
+  }
+  .party-picks .portrait {
+    width: 32px;
+  }
+  .party-flavors .charm {
+    width: 22px;
+    height: 22px;
+  }
+  .book .party-row + p.book-note {
+    margin-top: 9px !important;
+    font-size: 14px !important;
+  }
+}
+@media (max-width: 570px) {
+  .party-picks,
+  .party-flavors,
+  .party-names {
+    gap: 7px;
+  }
+  .party-picks .game-btn,
+  .party-date .game-btn,
+  .party-flavors .game-btn {
+    gap: 5px;
+    padding-inline: 5px;
+    font-size: 20px;
+  }
+  .party-head b {
+    font-size: 24px;
+  }
+  .party-flavors .game-btn {
+    flex-direction: column;
+  }
+  .party-row {
+    gap: 12px;
+  }
+  .photo-steps {
+    flex-basis: 100%;
+    margin-right: 0;
+  }
+  .party-picks .portrait {
+    width: 30px;
+  }
+  .party-picks .charm {
+    width: 14px;
+    height: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .party-picks .charm {
+    display: none;
+  }
+  .party-flavors .game-btn,
+  .party-picks .game-btn {
+    font-size: 18px;
+  }
+  .party-picks .game-btn {
+    flex-direction: column;
+  }
+  .party-picks .portrait {
+    width: 42px;
+  }
+  .book .party-row .game-btn {
+    font-size: 20px;
+    padding-inline: 9px;
+  }
+}

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+# Keep the standalone game identical to the build, including on Windows.
+index.html -text -diff linguist-generated=true

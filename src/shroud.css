@@ -1,0 +1,787 @@
+/* Lakeside controls sit at the edges of the glass. The narrow strip
+   above the water stays visible between the wordmark and instruments. */
+#place-heading {
+  display: none;
+}
+body.waterside {
+  --edge: clamp(16px, 2vw, 46px);
+  --top-gap: clamp(12px, 2.7vh, 35px);
+  --bottom-gap: clamp(16px, 3.5vh, 42px);
+  --dock-h: clamp(48px, 6.7vh, 68px);
+  --wood: #192f34;
+  --slate: #162b36;
+  --dawn: #ffedce;
+  --sage: #c5ddb2;
+  --pewter: #94ae96;
+  --glint: #ffd08b;
+  --deep: #15282f;
+  --ink: #222f36;
+}
+.waterside .brand {
+  gap: 0;
+  filter: drop-shadow(0 2px 0 #12293480);
+}
+.waterside .brand .pet,
+.waterside .brand .reef-name {
+  display: none;
+}
+.waterside #place-heading {
+  display: block;
+  max-width: clamp(250px, 26vw, 500px);
+  white-space: nowrap;
+  color: #fff1cc;
+  font: 400 clamp(34px, 3vw, 64px) / 0.83 var(--display);
+  -webkit-text-stroke: 4px #122731;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #172531;
+}
+.waterside .identity {
+  gap: 4px;
+  align-items: center;
+}
+.waterside .brand .subtitle {
+  font: 400 clamp(17px, 1.4vw, 27px) / 1 var(--display);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  gap: 6px;
+  padding: 0 0 0 1px;
+  color: #f4f4d6;
+  -webkit-text-stroke: 3px #1a3038;
+  text-shadow: 0 2px #1a3038;
+}
+.waterside #health {
+  color: #cde6b4;
+}
+.waterside .subtitle .art-heart {
+  display: none;
+}
+.waterside #day:after {
+  content: ' ·';
+  color: var(--glint);
+}
+.waterside .instruments,
+.waterside .topbar .tank-hud,
+.waterside .dock {
+  filter: none;
+}
+.waterside .hud::before,
+.waterside .hud::after,
+.waterside .dock button::before,
+.waterside .dock button::after {
+  content: none;
+}
+.waterside .topbar .hud,
+.waterside .dock.hud {
+  color: var(--dawn);
+  background: #142b32ed;
+  border: 2px solid #172932;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 1px #9fba9c,
+    inset 0 -3px 0 #10232a,
+    0 3px 0 #10212a73;
+}
+.waterside .topbar .hud {
+  height: clamp(38px, 5.1vh, 52px);
+  font: 400 clamp(21px, 1.64vw, 32px) / 1 var(--display);
+  padding: 0 9px;
+  gap: 4px;
+}
+.waterside .topbar .tank-hud {
+  margin: 0 7px 0 auto;
+  padding: 0 12px;
+  gap: 7px;
+}
+.waterside .topbar .tank-hud .charm {
+  width: 28px;
+  height: 28px;
+}
+.waterside .tank-number {
+  color: var(--sage);
+  font-size: 0.94em;
+  padding-left: 7px;
+  border-color: #9caf8e80;
+  border-width: 1px;
+}
+.waterside .topbar .instruments {
+  gap: 7px;
+  margin-top: 0;
+}
+.waterside .topbar .instruments button:not(.round) {
+  font: inherit;
+  color: inherit;
+  gap: 6px;
+  min-height: auto;
+  padding: 0 5px;
+  position: relative;
+  bottom: auto;
+}
+.waterside .topbar .hud i {
+  background: #a9b89280;
+  margin: 0 3px;
+  width: 1px;
+  height: 20px;
+}
+.waterside .topbar .hud :is(.item-art, .charm) {
+  width: 25px;
+  height: 25px;
+  filter: saturate(0.62);
+}
+.waterside .topbar .hud button:hover,
+.waterside .topbar button.hud:hover {
+  color: var(--glint);
+}
+.waterside .hud .exp {
+  width: 41px;
+  height: 8px;
+  background: #556d6b;
+  border: 1px solid #0c2129;
+  box-shadow: none;
+}
+.waterside .hud .exp em {
+  background: #b8d98e;
+}
+.waterside .topbar #sun svg {
+  width: 23px;
+  height: 23px;
+  filter: saturate(0.67);
+}
+.waterside .topbar .i-Thermometer {
+  height: 21px;
+  width: 13px;
+}
+.waterside .instruments button.round {
+  width: clamp(38px, 5.1vh, 52px);
+  padding: 0;
+}
+.waterside .instruments .round svg {
+  width: 22px;
+  height: 22px;
+}
+.waterside .topbar .tank-hud.upgrade-now {
+  color: var(--glint);
+  box-shadow:
+    inset 0 0 0 2px #eaba73,
+    0 2px 0 #10212a73;
+}
+.waterside #upgrade-dot,
+.waterside #first-steps .charm,
+.waterside.growing #goals-ready {
+  display: none;
+}
+.waterside #first-steps {
+  display: flex;
+  top: calc(100% + 8px);
+  left: 0;
+  height: 30px;
+  min-height: 0;
+  padding: 0 7px 0 9px;
+  border-width: 1px;
+  border-radius: 2px;
+  box-shadow: 0 2px #1227338a;
+  color: #ffdda4;
+  font-size: clamp(17px, 1.35vw, 26px);
+  background: #142d34db;
+  filter: none;
+  gap: 5px;
+}
+.waterside #first-steps:hover {
+  color: #fff7dc;
+  background: #263f42;
+}
+.waterside .dock.hud {
+  gap: 3px;
+  height: var(--dock-h);
+  max-width: calc(100% - 14px);
+  padding: 6px;
+  bottom: var(--bottom-gap);
+  align-items: stretch;
+}
+.waterside .dock button {
+  flex: 1 0 auto;
+  color: var(--dawn);
+  height: auto;
+  min-width: 0;
+  font: 400 clamp(21px, 1.65vw, 34px) / 1 var(--display);
+  padding: 1px clamp(8px, 1.03vw, 24px);
+  gap: 7px;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  border-radius: 2px;
+}
+.waterside .dock button:is(:hover, [aria-expanded='true']) {
+  background: #405d5a;
+  color: #ffe9be;
+  translate: none;
+}
+.waterside .dock button:active {
+  translate: 0 1px;
+}
+.waterside .dock button .charm,
+.waterside .dock button .item-art {
+  width: clamp(23px, 2vw, 36px);
+  height: clamp(23px, 2vw, 36px);
+  filter: saturate(0.63) sepia(0.15);
+}
+.waterside .dock .feed {
+  padding-inline: clamp(12px, 1.32vw, 26px);
+  background: #f3cb86;
+  color: #27353a;
+  box-shadow:
+    inset 0 -3px #b17c4c,
+    inset 0 2px #ffe5a2;
+}
+.waterside .dock .feed:hover {
+  background: #ffe09d;
+  color: #293232;
+}
+.waterside .dock i {
+  display: block;
+  height: 71%;
+  width: 1px;
+  background: #79937d;
+  margin: 0 4px;
+  align-self: center;
+}
+.waterside .dock .round {
+  position: relative;
+  inset: auto;
+  margin: 0;
+  width: auto;
+  padding: 0 9px;
+  align-self: stretch;
+}
+.waterside .dock .round svg,
+.waterside .dock .round:last-child svg {
+  width: 21px;
+  height: 21px;
+}
+.waterside .clock-message,
+.waterside #toast,
+.waterside #hover,
+.waterside .tracking,
+.waterside .camera-bar {
+  color: #ffefd3;
+  background: #172e36e8;
+  border: 2px solid #25353d;
+  box-shadow:
+    inset 0 0 0 1px #aac4a3,
+    0 3px 0 #15202b67;
+}
+.waterside #toast {
+  font-size: 21px;
+}
+.waterside :is(.hud, .dock, .topbar) .icon {
+  filter: sepia(0.19) saturate(0.65);
+}
+.waterside :is(.dock button, .instruments button):focus-visible {
+  outline-color: var(--glint);
+}
+/* A weathered field notebook. Maintain dark ink on paper for long text. */
+.waterside #panel.book {
+  --paper: #f5ecd3;
+  --sheet: #fffae9;
+  --divider: #d3c6a5;
+  --pencil: #52615e;
+  --line: #7c8672;
+  --green: #2f6750;
+  --midnight: #1c3337;
+  --ocean: #365b62;
+  --coffee: #755638;
+  --berry: #964e43;
+  box-shadow:
+    0 0 0 2px #c0b28a,
+    0 0 0 5px #142432,
+    0 8px 0 #1023308c,
+    inset 0 -5px #ceb88b;
+  border-color: #1c333b;
+  border-width: 3px;
+  border-radius: 2px;
+}
+.waterside #panel.book .book-head {
+  background: #244349;
+  color: #fff0ca;
+  border-bottom: 3px solid #142f3c;
+  box-shadow:
+    inset 0 -3px #345b58,
+    0 2px #cdb689;
+  min-height: 59px;
+  padding-block: 9px 10px;
+}
+.waterside .book .book-head:is(.merchant)::before,
+.waterside .book .book-head:is(.merchant)::after {
+  display: none;
+}
+.waterside .book .book-head h2 {
+  text-shadow: 0 2px #152930;
+  color: #fff2d4;
+}
+.waterside .book :is(.charm, .mascot, .trade-art, .item-art) {
+  filter: saturate(0.59) sepia(0.16);
+}
+.waterside .book .fish-art {
+  image-rendering: pixelated;
+  object-fit: contain;
+  filter: saturate(0.86);
+}
+.waterside .book .tank-tile:not(.nest) {
+  background: linear-gradient(#a4c9bf, #80a9a5);
+  box-shadow:
+    inset 0 -3px #6a9493,
+    inset 0 2px #c7ddc8;
+  border-color: #39585b;
+}
+.waterside .book :is(.book-x, .game-btn, .balance, .book-tabs button, .filter) {
+  --bg: #fffae8;
+  --lip: #cdbf98;
+  --top: #fffef0;
+  box-shadow:
+    0 2px var(--ink),
+    inset 0 -3px var(--lip),
+    inset 0 2px var(--top);
+  border-radius: 2px;
+}
+.waterside .book .game-btn.mint {
+  --bg: #bdd8aa;
+  --top: #e5f0c5;
+  --lip: #96b482;
+}
+.waterside .book .game-btn.gold {
+  --bg: #f4cc85;
+  --top: #ffe3ad;
+  --lip: #c89661;
+}
+.waterside .book .game-btn.pink {
+  --bg: #ecb8a1;
+  --top: #fae0c5;
+  --lip: #c68e7a;
+}
+.waterside #panel.book button[aria-pressed='true']:not(.tiny) {
+  background: #b8d4aa;
+  color: #15372f;
+  box-shadow:
+    0 2px #2b3938,
+    inset 0 -3px #8bac77,
+    inset 0 2px #e5f0c5;
+}
+.waterside #panel.book button:not(:disabled):hover {
+  outline-color: #338075;
+}
+.waterside #panel.book .book-head button:not(:disabled):hover {
+  outline-color: var(--glint);
+}
+.waterside .book .book-content::-webkit-scrollbar-thumb {
+  background: #849883;
+}
+.waterside .book .book-content::-webkit-scrollbar-track {
+  background: #e9dfc2;
+}
+
+.waterside .dock .round .icon,
+.waterside .topbar .round .icon {
+  filter: brightness(0) invert(1) sepia(0.32);
+  opacity: 0.94;
+}
+@media (min-width: 1071px) and (max-width: 1260px) {
+  .waterside .dock button {
+    padding-inline: 7px;
+    gap: 5px;
+  }
+}
+@media (max-width: 1070px) {
+  body.waterside {
+    --dock-h: 69px;
+  }
+  .waterside .topbar .hud {
+    font-size: 20px;
+    padding: 0 5px;
+    gap: 4px;
+  }
+  .waterside .topbar .hud .charm {
+    width: 21px;
+    height: 21px;
+  }
+  .waterside .topbar .instruments button:not(.round) {
+    gap: 4px;
+    padding-inline: 2px;
+  }
+  .waterside .dock button {
+    flex-flow: column;
+    gap: 0;
+    font-size: 20px;
+    padding: 1px 8px;
+    justify-content: center;
+  }
+  .waterside .dock button :is(.item-art, .charm) {
+    width: 26px;
+    height: 26px;
+  }
+  .waterside .dock button.feed {
+    width: auto;
+    font-size: 20px;
+    padding-inline: 10px;
+  }
+  .waterside .dock button.round {
+    padding-inline: 8px;
+  }
+  .waterside .dock .round:nth-last-of-type(2) {
+    margin-left: 0;
+  }
+}
+@media (max-width: 865px) {
+  .waterside .topbar .purse .exp,
+  .waterside .topbar .tank-hud .icon {
+    display: none;
+  }
+  .waterside .topbar .tank-hud {
+    padding-inline: 6px;
+  }
+  .waterside .topbar .tank-label {
+    display: none;
+  }
+  .waterside .dock button,
+  .waterside .dock button.feed {
+    font-size: 18px;
+    padding-inline: 4px;
+  }
+  .waterside .dock .round {
+    width: 32px;
+    padding: 0;
+  }
+  .waterside .dock i {
+    margin-inline: 2px;
+  }
+  .waterside .dock.hud {
+    gap: 1px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1040px) {
+  .waterside .dock.hud button[data-open]:not(.round) {
+    flex: 1 0 auto;
+  }
+}
+@media (max-width: 720px) {
+  body.waterside {
+    --edge: 12px;
+    --top-gap: 12px;
+    --bottom-gap: 14px;
+    --dock-h: 61px;
+  }
+  .waterside .topbar .hud {
+    font-size: 19px;
+  }
+  .waterside #place-heading {
+    font-size: 30px;
+  }
+  .waterside .topbar .readings {
+    position: absolute;
+    top: 43px;
+    right: 0;
+    flex-direction: row;
+    width: auto;
+    height: 33px;
+  }
+  .waterside .topbar #sun .icon,
+  .waterside .topbar #sun svg {
+    width: 19px;
+    height: 19px;
+  }
+  .waterside .topbar .readings .i-Thermometer {
+    height: 19px;
+  }
+  .waterside .dock.hud {
+    width: calc(100% - 20px);
+    padding: 5px;
+  }
+  .waterside .dock button,
+  .waterside .dock button.feed {
+    flex: 1 1 auto;
+    font-size: 17px;
+    padding: 1px 2px;
+  }
+  .waterside .dock .round {
+    display: flex;
+    position: fixed;
+    width: 34px;
+    height: 34px;
+    bottom: calc(var(--dock-h) + 6px);
+    right: 0;
+    background: #162c32ed;
+    border: 1px solid var(--pewter);
+  }
+  .waterside .dock .round:nth-last-of-type(2) {
+    right: 40px;
+  }
+  .waterside .dock i {
+    display: none;
+  }
+  .waterside #first-steps {
+    font-size: 16px;
+    max-width: calc(100vw - 186px);
+    top: calc(100% + 8px);
+  }
+  .waterside #first-steps span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 545px) {
+  .waterside #place-heading {
+    font-size: 27px;
+  }
+  .waterside .topbar .hud .charm {
+    width: 18px;
+    height: 18px;
+  }
+  .waterside .topbar .tank-hud .charm {
+    width: 20px;
+    height: 20px;
+  }
+  .waterside .topbar .tank-hud {
+    margin-right: 4px;
+    min-width: 41px;
+  }
+  .waterside .topbar .instruments {
+    flex-flow: row;
+    gap: 4px;
+    align-items: flex-start;
+  }
+  .waterside .topbar .hud {
+    font-size: 18px;
+    padding: 0 5px;
+    height: 34px;
+  }
+  .waterside .topbar .hud i {
+    height: 14px;
+    margin: 0 1px;
+  }
+  .waterside .topbar .hud .tank-number {
+    display: inline;
+    padding: 0;
+    border: 0;
+    font-size: 18px;
+  }
+  .waterside .topbar .instruments button:not(.round) {
+    gap: 2px;
+  }
+  .waterside .topbar .instruments button.round {
+    width: 34px;
+  }
+  .waterside .topbar .instruments .round svg {
+    width: 19px;
+    height: 19px;
+  }
+  .waterside .topbar .readings {
+    position: absolute;
+    top: 39px;
+    right: 0;
+    gap: 3px;
+  }
+  .waterside .topbar .readings button {
+    padding: 0 2px;
+    height: 100%;
+  }
+  .waterside .dock.hud {
+    width: calc(100% - 10px);
+    max-width: none;
+  }
+  .waterside .dock button,
+  .waterside .dock button.feed {
+    font-size: 16px;
+    flex: 1 1 auto;
+    padding: 1px;
+  }
+  .waterside .dock button :is(.item-art, .charm) {
+    width: 24px;
+    height: 24px;
+  }
+  .waterside .dock button[data-open='light'] {
+    display: none;
+  }
+  .waterside .dock .round:nth-last-of-type(2) {
+    right: 39px;
+  }
+  .waterside .brand .subtitle {
+    font-size: 15px;
+  }
+  .waterside #first-steps {
+    left: -2px;
+    max-width: calc(100vw - 137px);
+    font-size: 17px;
+  }
+  .waterside .topbar .purse {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    inset: auto;
+    position: relative;
+    gap: 3px;
+  }
+  .waterside .topbar .purse .rank,
+  .waterside .topbar .purse .wallet {
+    font-size: 17px;
+  }
+}
+@media (max-width: 392px) {
+  .waterside .topbar .purse .charm:first-child:not(.c-shell) {
+    display: none;
+  }
+  .waterside #place-heading {
+    font-size: 25px;
+    max-width: 30vw;
+  }
+  .waterside .dock button,
+  .waterside .dock button.feed {
+    font-size: 14px;
+  }
+  .waterside .topbar .tank-hud {
+    padding: 0 4px;
+    gap: 2px;
+  }
+  .waterside .topbar .hud {
+    gap: 2px;
+  }
+}
+@media (max-height: 540px) {
+  body.waterside {
+    --top-gap: 9px;
+    --bottom-gap: 9px;
+    --dock-h: 44px;
+  }
+  .waterside #place-heading {
+    font-size: 26px;
+  }
+  .waterside .topbar .hud {
+    height: 31px;
+  }
+  .waterside .topbar .instruments button.round {
+    width: 31px;
+    min-height: 0;
+  }
+  .waterside #first-steps {
+    display: none;
+  }
+  .waterside .dock button :is(.item-art, .charm) {
+    width: 20px;
+    height: 20px;
+  }
+  .waterside .dock button,
+  .waterside .dock button.feed {
+    font-size: 18px;
+    flex-direction: row;
+    padding-inline: 6px;
+    gap: 3px;
+  }
+}
+@media (max-height: 540px) and (max-width: 910px) {
+  .waterside .dock button:not(.round) :is(.item-art, .charm) {
+    display: none;
+  }
+  .waterside .dock button,
+  .waterside .dock button.feed {
+    padding-inline: 4px;
+    gap: 0;
+  }
+}
+@media (max-height: 540px) and (max-width: 600px) {
+  .waterside .dock button,
+  .waterside .dock button.feed {
+    font-size: 15px;
+    padding-inline: 1px;
+  }
+}
+@media (max-width: 344px) {
+  .waterside .topbar .brand .subtitle {
+    gap: 3px;
+    font-size: 13px;
+  }
+  .waterside .topbar .hud .charm {
+    display: none;
+  }
+  .waterside #place-heading {
+    font-size: 22px;
+  }
+  .waterside .dock [data-open='weather'] {
+    display: none;
+  }
+}
+
+.waterside .topbar .tank-hud {
+  position: relative;
+  inset: auto;
+  width: auto;
+}
+.waterside .topbar .brand {
+  min-width: 0;
+}
+.waterside .topbar .hud.tank-hud .icon {
+  color: inherit;
+}
+.waterside .topbar .hud.tank-hud .tank-number {
+  display: block;
+}
+.waterside #first-steps .icon {
+  color: var(--glint);
+}
+@media (max-width: 758px) {
+  .waterside .topbar .instruments {
+    position: static;
+  }
+  .waterside .topbar .instruments .purse {
+    position: relative;
+    inset: auto;
+  }
+  .waterside .topbar .tank-hud {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 454px) {
+  .waterside .topbar .tank-hud {
+    padding-inline: 5px;
+    gap: 1px;
+  }
+  .waterside #place-heading {
+    font-size: clamp(21px, 6.5vw, 27px);
+  }
+  .waterside .topbar .brand .subtitle {
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 720px) {
+  .waterside .dock.hud button[data-open]:not(.round),
+  .waterside .dock.hud button.feed:not(.round) {
+    width: auto;
+    flex: 1 1 auto;
+    padding: 1px;
+    min-width: 0;
+  }
+  .waterside .dock.hud button span {
+    white-space: nowrap;
+  }
+  .waterside #first-steps {
+    max-width: calc(100vw - 170px);
+  }
+}
+@media (max-width: 370px) {
+  .waterside .dock.hud button[data-open]:not(.round),
+  .waterside .dock.hud button.feed:not(.round) {
+    font-size: 14px;
+  }
+  .waterside .topbar .readings button:not(.round) {
+    font-size: 16px;
+    gap: 2px;
+  }
+  .waterside .topbar .readings span {
+    font-size: 16px;
+  }
+  .waterside .topbar .readings .temp {
+    font-size: 16px;
+  }
+  .waterside #first-steps {
+    font-size: 16px;
+    top: calc(100% + 6px);
+  }
+}

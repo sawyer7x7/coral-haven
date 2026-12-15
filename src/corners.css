@@ -1,0 +1,118 @@
+.card-table.spots {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.spots .mini-card {
+  display: flex;
+  flex-direction: column;
+}
+.spots .mini-card b,
+.spots .mini-card small {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.spots .mini-card b {
+  font-size: 22px;
+}
+.spots .mini-card small {
+  margin-top: auto;
+}
+.spots .spot-art {
+  height: 85%;
+  width: auto;
+}
+.spots .unowned .spot-art {
+  opacity: 0.64;
+  filter: saturate(0.55);
+}
+.spots .tank-tile .charm {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+}
+.spot-stage {
+  height: 176px;
+  gap: 4%;
+  border: 3px solid var(--ink);
+}
+.spot-stage > .portrait {
+  height: 63%;
+  width: auto;
+  scale: -1 1;
+}
+.spot-stage > .spot-art {
+  height: 82%;
+  max-width: 42%;
+}
+.corner-copy {
+  margin: 11px 0;
+  text-align: center;
+}
+.moment-page {
+  background: var(--sheet);
+  border: 2px solid var(--line);
+  padding: 14px 19px;
+  margin-block: 14px;
+}
+.moment-page > div {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--coffee);
+  font: 400 23px/1 var(--display);
+  margin-bottom: 9px;
+}
+.moment-page .charm {
+  width: 22px;
+  height: 22px;
+}
+.moment-page .game-btn {
+  font-size: 21px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+#panel.book[data-page='spot'] {
+  width: 564px;
+}
+@media (max-width: 710px) {
+  .card-table.spots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .spots .mini-card b {
+    font-size: 19px;
+  }
+  .spot-stage {
+    height: 140px;
+  }
+}
+@media (max-width: 422px) {
+  .card-table.spots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .moments-link .game-btn {
+    font-size: 18px;
+  }
+  .spot-stage {
+    height: 116px;
+  }
+  .moment-page {
+    padding: 10px;
+  }
+  .moment-page > div {
+    font-size: 20px;
+  }
+}
+
+#panel[data-page='spots'] .goal-summary > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#panel[data-page='spots'] .goal-summary .game-btn {
+  flex: none;
+}
+@media (max-width: 440px) {
+  #panel[data-page='spots'] .goal-summary {
+    flex-wrap: wrap;
+  }
+}

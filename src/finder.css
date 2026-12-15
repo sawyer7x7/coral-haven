@@ -1,0 +1,204 @@
+.finder {
+  min-width: 0;
+}
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 13px;
+}
+.search-box svg {
+  left: 11px;
+  position: absolute;
+  pointer-events: none;
+  color: var(--ocean);
+}
+.book .search-box input {
+  width: 100%;
+  min-width: 0;
+  font-size: 18px;
+  padding: 7px 12px 7px 39px;
+  min-height: 44px;
+}
+.finder .book-tabs {
+  margin: 0;
+  gap: 9px;
+}
+.find-summary,
+.find-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.find-pages .game-btn {
+  min-height: 29px;
+  padding: 3px 11px 6px;
+  font-size: 19px;
+}
+.find-pages b {
+  font-size: 15px;
+  font-weight: 500;
+}
+.find-summary {
+  margin: 10px 0 9px;
+  justify-content: space-between;
+  min-height: 33px;
+  color: var(--pencil);
+}
+.find-summary span {
+  font: 400 23px/0.98 var(--display);
+}
+.find-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.find-list .found {
+  display: grid;
+  grid-template-columns: 57px minmax(0, 1fr) 16px;
+  gap: 11px;
+  align-self: stretch;
+  border: 2px solid var(--ink);
+  padding: 0 10px 0 0;
+  box-shadow:
+    0 2px var(--ink),
+    inset 0 -4px #f4c287;
+  border-radius: 3px;
+  text-align: left;
+  white-space: normal;
+  min-height: 63px;
+  color: var(--ink);
+  background: var(--sheet);
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.found strong,
+.found small {
+  display: block;
+}
+.found strong {
+  font: 400 25px/0.96 var(--display);
+  margin-top: 3px;
+}
+.found small {
+  font-size: 14px;
+  line-height: 1.19;
+  margin: 3px 0 7px;
+  color: var(--pencil);
+}
+.find-pic {
+  background: linear-gradient(var(--pa) 10%, var(--pb) 85%, var(--pc));
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-right: 2px solid var(--ink);
+  box-shadow: inset 0 -4px #5c314131;
+}
+.find-pic .portrait {
+  width: 54px;
+  max-width: 98%;
+}
+.find-pic .trade-art,
+.find-pic .charm {
+  width: 37px;
+  height: 37px;
+  filter: drop-shadow(0 2px #19244b3d);
+}
+.find-pic .postcard {
+  width: 50px;
+  height: 42px;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+}
+.finder .empty-search,
+.finder .find-tip {
+  text-align: center;
+}
+.finder .empty-search {
+  margin-block: 25px;
+}
+.finder .find-tip {
+  margin-top: 14px;
+  font-size: 0.91em;
+  color: var(--coffee);
+}
+@media (max-width: 703px) {
+  .find-list .found {
+    grid-template-columns: 43px minmax(0, 1fr) 13px;
+    gap: 8px;
+    padding-right: 6px;
+  }
+  .found strong {
+    font-size: 23px;
+  }
+  .found small {
+    font-size: 13px;
+  }
+  .find-pic .postcard,
+  .find-pic .portrait {
+    width: 40px;
+  }
+}
+@media (max-width: 530px) {
+  .find-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .find-list .found {
+    grid-template-columns: 51px minmax(0, 1fr) 16px;
+    gap: 10px;
+    min-height: 56px;
+    padding-right: 9px;
+  }
+  .find-pic .postcard,
+  .find-pic .portrait {
+    width: 48px;
+  }
+  .found small {
+    font-size: 14px;
+  }
+  .finder .book-tabs {
+    gap: 6px;
+  }
+  .finder .book-tabs button {
+    font-size: 20px;
+  }
+  .find-summary {
+    flex-wrap: wrap;
+  }
+  .find-pages .game-btn {
+    padding-inline: 7px;
+  }
+  .find-pages b {
+    font-size: 13px;
+  }
+  .find-summary span {
+    font-size: 20px;
+  }
+}
+
+/* Keep the field still as the number of matches changes. */
+#panel.book[data-page='find'] {
+  --find-scale: 1;
+  transform: translateX(-50%);
+  top: max(20px, env(safe-area-inset-top), calc((100dvh - var(--floor)) / (2 * var(--find-scale)) - 360px));
+  max-height: min(
+    716px,
+    calc((100dvh - var(--floor) - max(24px, env(safe-area-inset-top))) / var(--find-scale))
+  );
+}
+@media (min-width: 1510px) and (min-height: 950px) {
+  #panel.book[data-page='find'] {
+    --find-scale: 1.12;
+  }
+}
+@media (min-width: 2400px) and (min-height: 1300px) {
+  #panel.book[data-page='find'] {
+    --find-scale: 1.5;
+  }
+}
+@media (max-height: 560px) {
+  #panel.book[data-page='find'] {
+    top: 12px;
+    max-height: calc(100dvh - 24px);
+  }
+}

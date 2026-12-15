@@ -1,0 +1,341 @@
+/* Fish songs use eight rows and one focusable button per beat. */
+.music-paper {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.melody-top,
+.singer,
+.solo,
+.song-actions,
+.music-lines,
+.sound-options,
+.sound-set,
+.music-tools,
+.listen-kin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+}
+.melody-top {
+  gap: 18px;
+}
+.singer,
+.solo,
+.music-lines button,
+.sound-set {
+  flex: 1;
+}
+.solo .portrait {
+  width: 66px;
+}
+.solo h3 {
+  font-size: 29px;
+}
+.solo small {
+  color: var(--pencil);
+  line-height: 1.15;
+  display: block;
+}
+.singer-arrow {
+  width: 37px;
+  flex: none;
+  padding-inline: 0;
+}
+.singer-arrow:first-child svg {
+  transform: rotate(180deg);
+}
+.music-lines .game-btn {
+  font-size: 22px;
+  position: relative;
+  min-height: 34px;
+  padding: 5px 5px 8px;
+}
+.music-lines .sounding:before {
+  content: '';
+  display: block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: #ff8daf;
+  box-shadow:
+    0 2px #6d2952,
+    0 -2px #6d2952,
+    2px 0 #6d2952,
+    -2px 0 #6d2952;
+}
+.playing .solo .portrait {
+  animation: drift 2s steps(4) infinite;
+}
+.roll {
+  display: grid;
+  grid-template-columns: 34px repeat(16, minmax(0, 1fr));
+  height: clamp(167px, 23dvh, 211px);
+  border: 3px solid var(--midnight);
+  border-radius: 3px;
+  box-shadow:
+    0 3px #c58474,
+    inset 0 3px #161340;
+  background: #232351;
+  color: #fff;
+  isolation: isolate;
+}
+.clef,
+.book .note-strip {
+  display: grid;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  justify-content: stretch;
+  align-items: stretch;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.clef b {
+  font: 400 17px/1 var(--display);
+  display: grid;
+  place-items: center;
+  color: #bdeafa;
+}
+.note-strip {
+  background: #364483;
+}
+.note-strip:nth-child(odd) {
+  background: #404c94;
+}
+.note-strip i {
+  background: linear-gradient(#1b1a5400, #16134624);
+  border-left: 1px solid #1d2057;
+  border-top: 1px solid #222556;
+  position: relative;
+}
+.note-strip i:nth-child(even) {
+  background: #fff2bc09;
+}
+.note-strip:nth-child(4n + 2) i {
+  border-left: 2px solid #a2bdfa92;
+}
+.note-strip i:first-child {
+  border-top: 0;
+}
+.note-strip .key-on:before {
+  content: '';
+  position: absolute;
+  inset: 2px 3px 3px;
+  background: var(--pip, #ffabbd);
+  box-shadow:
+    0 2px #100c44,
+    0 -1px #2c2659,
+    inset 0 3px #fff8cc99,
+    inset 0 -3px #cd3a7047;
+}
+.note-strip i:nth-child(2n) {
+  --pip: #ffce66;
+}
+.note-strip i:nth-child(3n) {
+  --pip: #78fbd9;
+}
+.note-strip i:nth-child(7) {
+  --pip: #bc9bff;
+}
+.note-strip i:nth-child(8) {
+  --pip: #78caff;
+}
+.note-strip.on-beat {
+  background: #7b64c0;
+  box-shadow: 0 0 0 2px #fff779;
+  z-index: 1;
+}
+.note-strip.on-beat .key-on:before {
+  background: #ffffff;
+}
+#panel.book button.note-strip:is(:focus, :hover) {
+  z-index: 2;
+  outline-color: #ff95b1;
+  outline-offset: -1px;
+  translate: none;
+}
+@media (hover: hover) {
+  .note-strip i:hover {
+    background: #e7d5f552;
+  }
+}
+.sound-options {
+  margin-top: 4px;
+  gap: 16px;
+}
+.sound-set {
+  gap: 6px;
+}
+.sound-set strong {
+  font: 400 22px/1 var(--display);
+  color: var(--coffee);
+  margin-right: 2px;
+}
+.sound-set .game-btn {
+  flex: 1;
+  font-size: 21px;
+  padding: 5px 5px 8px;
+  min-height: 35px;
+}
+.music-tools,
+.listen-kin {
+  flex-wrap: wrap;
+}
+.tune-status:empty,
+.listen-kin:empty {
+  display: none;
+}
+.book :is(.tip-tune, .tune-status) {
+  text-align: center;
+  font-size: 0.89em;
+}
+.book .tune-status {
+  color: var(--green);
+}
+.song-story {
+  background: var(--sheet);
+  border: 2px solid var(--divider);
+  padding: 8px 13px;
+  text-align: center;
+}
+.cue-heading {
+  font: 400 23px/0.95 var(--display);
+  color: var(--berry);
+}
+.book .song-genes {
+  font-size: 0.9em;
+  margin-top: 3px;
+}
+.listen-kin {
+  margin: 10px 0 5px;
+}
+.listen-kin .game-btn {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 695px) {
+  .melody-top,
+  .sound-options {
+    flex-direction: column;
+    gap: 9px;
+  }
+  .singer,
+  .sound-set,
+  .song-actions {
+    width: 100%;
+  }
+  .sound-set {
+    display: grid;
+    grid-template-columns: 48px repeat(3, 1fr);
+  }
+  .song-actions button {
+    flex: 1;
+  }
+  .solo .portrait {
+    width: 53px;
+  }
+  .singer-arrow {
+    min-height: 36px;
+  }
+  .music-tools {
+    gap: 6px;
+  }
+  .music-tools .game-btn {
+    font-size: 19px;
+    padding-inline: 8px;
+  }
+  .roll {
+    grid-template-columns: 26px repeat(16, minmax(0, 1fr));
+  }
+  .note-strip .key-on:before {
+    inset-inline: 1px;
+  }
+}
+@media (max-width: 440px) {
+  .music-lines .game-btn {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .music-paper .game-btn {
+    padding-inline: 5px;
+    min-height: 35px;
+  }
+  .music-tools .game-btn {
+    font-size: 18px;
+  }
+  .music-tools .game-btn .charm {
+    display: none;
+  }
+  .singer {
+    gap: 5px;
+  }
+  .singer-arrow {
+    width: 29px;
+  }
+  .solo h3 {
+    font-size: 25px;
+  }
+  .music-lines .sounding:before {
+    width: 5px;
+    height: 5px;
+  }
+  .music-paper {
+    gap: 10px;
+  }
+}
+@media (max-width: 345px) {
+  .music-lines .game-btn {
+    font-size: 16px;
+    padding-inline: 2px;
+  }
+  .music-tools .game-btn {
+    font-size: 16px;
+  }
+  .song-actions button {
+    font-size: 19px;
+  }
+}
+
+.measure {
+  display: contents;
+}
+.measure + .measure .clef {
+  display: none;
+}
+@media (min-width: 696px) and (max-height: 779px) {
+  .music-paper {
+    gap: 9px;
+  }
+  .song-story {
+    padding-block: 6px;
+  }
+  .solo .portrait {
+    width: 57px;
+  }
+  .roll {
+    height: 158px;
+  }
+}
+@media (max-width: 580px) {
+  .roll {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .measure {
+    height: clamp(167px, 24dvh, 210px);
+    display: grid;
+    grid-template-columns: 26px repeat(8, minmax(0, 1fr));
+  }
+  .measure + .measure .clef {
+    display: grid;
+  }
+  .note-strip .key-on:before {
+    inset-inline: 3px;
+  }
+}

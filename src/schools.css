@@ -1,0 +1,521 @@
+/* Groups reuse album portraits, including the fish's own tail and hat. */
+.schools-jump {
+  font-size: 21px;
+  padding: 5px 10px 8px;
+  min-height: 36px;
+  gap: 4px;
+}
+.filter-bar .schools-jump {
+  margin-left: auto;
+}
+.filter-bar .schools-jump + .sort-btn {
+  margin-left: 0;
+}
+.schools-jump .charm {
+  width: 20px;
+  height: 20px;
+}
+.school-actions {
+  margin: 2px 0 15px;
+}
+.groups-blank,
+.school-policy {
+  border: 2px solid var(--line);
+  padding: 14px 16px;
+  text-align: center;
+  background: var(--sheet);
+}
+.groups-blank .tank-tile {
+  height: 81px;
+  margin-bottom: 16px;
+}
+.groups-blank .tank-tile .portrait {
+  width: 17%;
+  max-width: 98px;
+  max-height: 69px;
+}
+.groups-blank p,
+.school-policy p {
+  margin: 6px auto 0;
+  max-width: 490px;
+}
+.school-policy {
+  padding-block: 11px;
+  margin-top: 17px;
+}
+.school-policy strong {
+  font: 400 25px/1 var(--display);
+}
+.school-policy .book-tabs {
+  max-width: 375px;
+  margin: 7px auto 10px;
+}
+.group-list {
+  display: grid;
+  gap: 12px;
+}
+.group-tile {
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  border: 2px solid var(--ink);
+  padding: 6px 9px 7px 6px;
+  background: var(--sheet);
+  box-shadow:
+    0 2px var(--ink),
+    inset 0 -3px #f8d593;
+}
+.group-tile strong {
+  display: block;
+  font: 400 26px/1 var(--display);
+  overflow-wrap: anywhere;
+}
+.group-tile small {
+  display: block;
+  font: 400 19px/1.08 var(--display);
+  margin-top: 3px;
+  color: var(--pencil);
+}
+.group-tile .game-btn {
+  font-size: 22px;
+  min-height: 38px;
+  padding-inline: 9px;
+}
+.school-picture {
+  height: 65px;
+  align-items: center;
+  display: flex;
+  padding-inline: 6px;
+}
+.school-picture .portrait {
+  width: 27%;
+  height: 45px;
+}
+.school-picture .portrait + .portrait {
+  margin-left: -8%;
+}
+.school-picture .portrait:nth-child(2n) {
+  align-self: flex-end;
+  margin-bottom: 4px;
+}
+.school-picture .portrait:nth-child(2n + 1) {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.school-picture .portrait:only-child {
+  width: 47%;
+  height: 79%;
+  align-self: center;
+}
+.school-picture b {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  color: var(--sheet);
+  background: var(--navy);
+  font: 400 18px/1 var(--display);
+  padding: 1px 5px;
+}
+#panel[data-page='swimmers'] .book-content {
+  padding-top: 0;
+  scroll-padding-top: 66px;
+}
+.group-tools,
+.group-search,
+.group-edit,
+.school-name,
+.pick-presets {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.group-tools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding-block: 12px;
+  background: var(--paper);
+  border-bottom: 2px solid var(--divider);
+  margin-bottom: 15px;
+}
+.group-tools b {
+  font: 400 28px/1 var(--display);
+  color: var(--ocean);
+  margin-right: auto;
+}
+.school-name {
+  flex: 1;
+  font: 400 22px/1 var(--display);
+  min-width: 0;
+}
+.school-name input {
+  width: 50%;
+  min-width: 0;
+  flex: 1;
+}
+.group-edit .game-btn,
+.group-search .game-btn,
+.pick-presets .filter {
+  font-size: 21px;
+  min-height: 37px;
+  padding: 5px 10px 8px;
+}
+.pick-presets {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 11px;
+}
+.group-search {
+  margin-bottom: 12px;
+}
+.group-search input {
+  flex: 1;
+  min-width: 0;
+}
+.school-candidates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.school-candidate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-self: stretch;
+  align-content: start;
+  border: 2px solid var(--ink);
+  background: var(--sheet);
+  border-radius: 3px;
+  box-shadow:
+    0 2px var(--ink),
+    inset 0 -3px #f8d593;
+  padding: 4px 4px 9px;
+  gap: 3px;
+  color: var(--ink);
+}
+.school-candidate strong {
+  font: 400 23px/1 var(--display);
+  overflow-wrap: anywhere;
+}
+.school-candidate small {
+  font: 400 18px/1 var(--display);
+  color: var(--coffee);
+}
+.school-candidate .tank-tile {
+  height: 62px;
+  margin-bottom: 3px;
+}
+.school-candidate .portrait {
+  max-height: 55px;
+  width: 71px;
+  max-width: 73%;
+}
+.school-candidate .charm {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 23px;
+  height: 23px;
+  z-index: 2;
+}
+@media (max-width: 730px) {
+  .school-candidates {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .group-tile {
+    gap: 7px;
+  }
+  .group-tile strong {
+    font-size: 23px;
+  }
+  .group-tile .game-btn,
+  .pick-presets .filter {
+    font-size: 19px;
+    padding-inline: 3px;
+  }
+  .group-tile .btn-row {
+    gap: 6px;
+  }
+  .group-edit .game-btn,
+  .group-search .game-btn {
+    font-size: 20px;
+  }
+  .school-name {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .school-picture .portrait {
+    height: 37px;
+  }
+  .filter-bar .schools-jump {
+    font-size: 19px;
+    min-height: 35px;
+    padding: 4px 6px 7px;
+  }
+  .filter-bar .schools-jump .charm {
+    display: none;
+  }
+}
+@media (max-width: 625px) {
+  .book[data-page='myfish'] .filter-bar {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .book[data-page='myfish'] .filter-bar > span {
+    flex: 1;
+  }
+  .book[data-page='myfish'] .filter-bar input {
+    width: 100%;
+  }
+  .group-tile {
+    grid-template-columns: 44% minmax(0, 1fr);
+    gap: 8px;
+    padding-inline: 6px;
+  }
+  .group-tile .btn-row {
+    grid-column: 1/-1;
+  }
+  .group-tile .btn-row .game-btn {
+    flex: 1;
+  }
+  .group-tile .charm {
+    height: 20px;
+    width: 20px;
+  }
+  .school-picture {
+    height: 57px;
+  }
+  .group-edit {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .school-name {
+    gap: 10px;
+  }
+  .pick-presets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pick-presets .filter {
+    font-size: 20px;
+  }
+  .group-tools {
+    gap: 6px;
+    min-height: 54px;
+    padding-block: 8px;
+    margin-bottom: 10px;
+  }
+  .group-tools b {
+    font-size: 23px;
+  }
+  .group-tools .game-btn {
+    font-size: 21px;
+    padding-inline: 10px;
+  }
+  #panel[data-page='swimmers'] .book-content {
+    scroll-padding-top: 57px;
+  }
+}
+@media (max-width: 480px) {
+  .school-candidates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .group-tools b {
+    font-size: 21px;
+  }
+  .group-tools .game-btn,
+  .group-search .game-btn {
+    font-size: 19px;
+    min-height: 36px;
+    padding-inline: 6px;
+  }
+  .group-search {
+    gap: 5px;
+  }
+  .group-search input,
+  .school-name input {
+    font-size: 16px;
+  }
+  .groups-blank,
+  .school-policy {
+    padding: 10px;
+  }
+  .groups-blank .tank-tile {
+    height: 59px;
+  }
+  .groups-blank .tank-tile .portrait {
+    height: 36px;
+    width: 24%;
+  }
+  .group-tile strong {
+    font-size: 21px;
+  }
+  .group-tile small {
+    font-size: 17px;
+  }
+  .school-candidate strong {
+    font-size: 21px;
+  }
+  .school-candidate .charm {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.parade .book-tabs {
+  margin-bottom: 0;
+}
+.parade p {
+  margin: 13px auto;
+  text-align: center;
+}
+.parade .book-note {
+  margin-bottom: 2px;
+}
+.parade .btn-row {
+  margin-top: 16px;
+}
+.parade .group-list {
+  margin-top: 18px;
+  gap: 9px;
+}
+.parade .group-tile {
+  gap: 10px;
+  grid-template-columns: 29% minmax(0, 1fr) auto;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+}
+.parade .group-tile[aria-pressed='true'] {
+  background: #ddffd2;
+}
+.parade .group-tile[aria-pressed='false'] .school-picture {
+  opacity: 0.7;
+}
+.parade .group-tile i {
+  border: 2px solid var(--pencil);
+  width: 22px;
+  height: 22px;
+  background: var(--sheet);
+}
+.parade .group-tile .charm {
+  width: 25px;
+  height: 25px;
+}
+.parade-card,
+.parade-empty {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 15px;
+  align-items: center;
+  background: #e2fff5;
+  box-shadow:
+    inset 0 -4px #99e6d5,
+    0 3px var(--ink);
+  border: 2px solid var(--ink);
+  padding: 9px 12px 12px 9px;
+  margin: 12px 0 19px;
+}
+.parade-empty {
+  grid-template-columns: 40px 1fr;
+  gap: 7px;
+}
+.parade-empty .charm {
+  width: 100%;
+  height: 40px;
+}
+.parade-empty p {
+  text-align: left;
+  margin: 4px auto 6px;
+}
+.parade-card small,
+.parade-card strong,
+.parade-card div > span {
+  display: block;
+  overflow-wrap: anywhere;
+  font: 400 22px/1 var(--display);
+  color: var(--pencil);
+}
+.parade-card .school-picture {
+  height: 82px;
+}
+.parade-card .school-picture .portrait {
+  height: 49px;
+}
+.parade-card strong {
+  font-size: 30px;
+  margin: 3px 0 4px;
+  color: var(--ink);
+}
+.parade-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 12px 0;
+}
+.parade-row .book-tabs {
+  flex: 1;
+}
+.parade-row strong {
+  min-width: 102px;
+  font: 400 23px/1 var(--display);
+}
+.parade .school-policy .btn-row {
+  margin-top: 6px;
+}
+@media (max-width: 625px) {
+  .parade-card {
+    grid-template-columns: 34% minmax(0, 1fr);
+    gap: 9px;
+    padding: 7px 7px 11px;
+  }
+  .parade-card .school-picture {
+    height: 64px;
+  }
+  .parade-card .school-picture .portrait {
+    height: 36px;
+  }
+  .parade-card small,
+  .parade-card div > span {
+    font-size: 18px;
+  }
+  .parade-card strong {
+    font-size: 25px;
+  }
+  .parade-row {
+    gap: 8px;
+  }
+  .parade-row strong {
+    font-size: 20px;
+    min-width: 75px;
+  }
+  .parade-row .book-tabs {
+    gap: 5px;
+  }
+}
+@media (max-width: 440px) {
+  .parade-card small,
+  .parade-card div > span {
+    font-size: 17px;
+  }
+  .parade-card strong {
+    font-size: 23px;
+  }
+  .parade .group-tile {
+    grid-template-columns: 32% minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  .parade-row .tab {
+    font-size: 18px;
+    padding-inline: 0;
+  }
+  .parade-row strong {
+    font-size: 18px;
+    min-width: 62px;
+  }
+  .parade .btn-row .game-btn {
+    font-size: 20px;
+    padding-inline: 6px;
+  }
+}

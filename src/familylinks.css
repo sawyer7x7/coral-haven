@@ -1,0 +1,282 @@
+#panel.book:is([data-page='trace'], [data-page='compare']) {
+  width: 612px;
+}
+#panel.book[data-page='kin'] {
+  width: 790px;
+}
+.family-head,
+.trace-subject {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px 14px;
+  margin-bottom: 9px;
+}
+.family-head button {
+  font-size: 22px;
+}
+.family-head h3 {
+  max-width: 100%;
+}
+.kin-pair,
+.trace-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.kin-pair {
+  margin-bottom: 15px;
+}
+.kin-description,
+.book .trace-notice {
+  margin: 0 auto 16px;
+  text-align: center;
+  padding: 10px 14px;
+  border: 2px solid var(--divider);
+  background: #ffe7a6;
+  color: #493c6e;
+}
+.kin-description strong {
+  display: block;
+  font: 400 31px/1 var(--display);
+  margin-bottom: 4px;
+}
+.kin-description p {
+  color: #493c6e;
+}
+.kin-pager {
+  margin-bottom: 12px;
+}
+.kin-list {
+  --pad: 73px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.kin-row,
+.kin-pick {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 4px;
+  border: 2px solid var(--ink);
+  background: var(--sheet);
+  box-shadow:
+    0 2px var(--ink),
+    inset 0 -3px #f7cb8d;
+  font: 400 26px/1 var(--display);
+  color: var(--ink);
+  border-radius: 3px;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.kin-row {
+  min-height: 61px;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.kin-row.marked {
+  background: #ffdc66;
+  box-shadow:
+    0 2px var(--ink),
+    inset 0 -3px #ff903e;
+}
+.kin-list:not(.heirs) .kin-row + .kin-row:before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 10px;
+  bottom: 100%;
+  background: #805286;
+  left: calc(var(--pad) * 0.5 + 3px);
+  margin-bottom: 2px;
+}
+.kin-row .tank-tile {
+  min-width: 0;
+  width: var(--pad);
+  height: 49px;
+  flex: none;
+}
+.kin-row .portrait {
+  height: 43px;
+  width: 54px;
+}
+.kin-row .kin-name {
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+}
+.kin-row small,
+.kin-pick small {
+  display: block;
+  font: 400 18px/1 var(--display);
+  margin-top: 2px;
+  color: #524277;
+}
+.kin-row .kin-side {
+  max-width: 37%;
+  min-width: 0;
+  text-align: right;
+  font-size: 23px;
+  color: #873055;
+}
+.kin-row > .icon {
+  flex: none;
+  margin-right: 7px;
+}
+.kin-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  gap: 1px;
+  padding: 8px;
+}
+.kin-pick span {
+  max-width: 100%;
+}
+.kin-pick .portrait {
+  width: 94px;
+}
+.trace-jump {
+  margin: -6px auto 16px;
+}
+.trace-jump .game-btn {
+  font-size: 22px;
+}
+.trace-subject {
+  font: 400 28px/1 var(--display);
+  text-align: center;
+  margin: 11px 0;
+  overflow-wrap: anywhere;
+}
+.trace-subject strong {
+  font-weight: 400;
+  max-width: 100%;
+}
+.trace-subject .portrait {
+  width: 60px;
+}
+#panel .trace-cards button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  justify-items: center;
+  color: var(--ink);
+  padding: 7px 3px 10px;
+}
+.trace-cards small {
+  color: #743655;
+  font-size: 20px;
+}
+.trace-cards .gene-name {
+  display: inline-flex;
+  font-size: 25px;
+  justify-content: center;
+}
+.book .trace-notice {
+  font-size: 15px;
+  margin-bottom: 13px;
+}
+.book-tabs.direction {
+  margin-bottom: 11px;
+}
+.book-tabs.path-genes {
+  margin-bottom: 9px;
+}
+@media (max-width: 590px) {
+  .kin-list {
+    --pad: 53px;
+  }
+  .kin-row {
+    gap: 7px;
+    font-size: 22px;
+  }
+  .kin-row .kin-side,
+  .kin-row .kin-side small {
+    font-size: 19px;
+  }
+  .kin-row .kin-side small,
+  .kin-row small {
+    font-size: 16px;
+  }
+  .kin-row > .icon {
+    margin-right: 2px;
+  }
+  .kin-row .tank-tile {
+    height: 44px;
+  }
+  .kin-row .portrait {
+    height: 37px;
+    width: 48px;
+  }
+  .kin-description {
+    padding: 9px;
+  }
+  .kin-description strong {
+    font-size: 26px;
+  }
+  .kin-list .kin-name {
+    font-size: 21px;
+  }
+  .trace-subject {
+    font-size: 25px;
+  }
+  .family-head .game-btn {
+    font-size: 20px;
+  }
+  .book .trace-notice {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .kin-pick {
+    font-size: 23px;
+  }
+}
+@media (max-width: 410px) {
+  #panel .path-genes button {
+    font-size: 18px;
+    padding-inline: 0;
+  }
+  .kin-list {
+    --pad: 42px;
+  }
+  .kin-row {
+    gap: 5px;
+    padding: 4px 3px 6px;
+  }
+  .kin-row .kin-side {
+    font-size: 17px;
+    max-width: 35%;
+  }
+  .kin-row .kin-side small,
+  .kin-row small {
+    font-size: 15px;
+  }
+  .kin-row > .icon {
+    width: 13px;
+    margin: 0;
+  }
+  .kin-row .tank-tile {
+    height: 38px;
+  }
+  .kin-row .portrait {
+    width: 38px;
+    height: 31px;
+  }
+  .trace-cards .gene-name {
+    font-size: 21px;
+  }
+  .trace-cards .gene-name .charm {
+    width: 20px;
+    height: 20px;
+  }
+  .kin-pair {
+    gap: 7px;
+  }
+  .kin-description p {
+    font-size: 14px;
+  }
+}

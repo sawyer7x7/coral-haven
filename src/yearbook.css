@@ -1,0 +1,243 @@
+#panel.book[data-page='seasons'] {
+  width: 690px;
+}
+.season-open {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.season-open .shore-card div {
+  aspect-ratio: 16/8;
+}
+.month-text b {
+  display: block;
+  font: 400 23px/1.1 var(--display);
+  color: var(--berry);
+  margin: 2px 0 10px;
+}
+.season-settings h4 {
+  font: 400 24px/1 var(--display);
+  margin: 15px 0 7px;
+}
+.year-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.year-options .game-btn {
+  padding-inline: 4px;
+}
+.season-samples {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+.season-samples button.merch {
+  font: 400 23px/1 var(--display);
+  padding-block-end: 8px;
+  gap: 6px;
+}
+.season-samples button[aria-pressed='true'] {
+  background: #ffe583;
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 -4px #f9a150;
+}
+.season-samples .postcard {
+  height: auto;
+  aspect-ratio: 16/9;
+  object-position: 70% 50%;
+}
+.book .season-settings p,
+.book .season-preview p {
+  margin: 11px 0 0;
+  font-size: 14px;
+  color: var(--pencil);
+}
+.year-actions {
+  margin-top: 14px;
+}
+.season-preview {
+  width: 100%;
+  max-width: 492px;
+}
+.season-preview .season-samples {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+.season-preview .season-samples .postcard {
+  height: clamp(70px, 16dvh, 132px);
+}
+.season-preview .season-samples button {
+  padding: 2px 2px 4px;
+  position: relative;
+}
+.season-preview .season-samples span {
+  position: absolute;
+  bottom: 4px;
+  left: 2px;
+  background: #313377ed;
+  color: #fff7e1;
+  font-size: 20px;
+  padding: 4px 10px;
+}
+.season-strip {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  background: var(--ink);
+}
+.scenic .merch[data-id='scene9'] {
+  grid-column: 1/-1;
+}
+.scenic .merch[data-id='scene9'] .tank-tile {
+  aspect-ratio: 6.4;
+}
+.season-strip .postcard {
+  object-position: 69% 52%;
+}
+@media (max-width: 590px) {
+  .season-open {
+    gap: 12px;
+  }
+  .season-samples,
+  .year-options {
+    gap: 7px;
+  }
+  .year-options .game-btn,
+  .season-samples button.merch {
+    font-size: 20px;
+    padding-inline: 3px;
+  }
+  .month-text b {
+    font-size: 19px;
+    margin: 3px 0 7px;
+  }
+  .season-open .shore-card figcaption {
+    font-size: 17px;
+    padding: 5px;
+  }
+  .book .season-settings p,
+  .book .season-preview p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 480px) {
+  .scenic .merch[data-id='scene9'] {
+    grid-column: auto;
+  }
+  .scenic .merch[data-id='scene9'] .tank-tile {
+    aspect-ratio: 16/9;
+  }
+  .season-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .season-label {
+    display: none;
+  }
+  .season-open {
+    grid-template-columns: 40% 1fr;
+  }
+  .season-open .shore-card div {
+    aspect-ratio: 1.62;
+  }
+  .season-open .shore-card figcaption {
+    justify-content: center;
+  }
+  .season-open .shore-card figcaption span + span {
+    display: none;
+  }
+  .season-open .month-text h3 {
+    font-size: 24px;
+  }
+  .season-open .month-text p {
+    font-size: 13px;
+  }
+  .season-settings h4 {
+    font-size: 21px;
+  }
+  .season-samples,
+  .year-options {
+    gap: 6px;
+  }
+  .year-actions .game-btn {
+    font-size: 20px;
+    padding-inline: 9px;
+  }
+  .season-samples button.merch,
+  .year-options .game-btn {
+    font-size: clamp(16px, 5.2vw, 20px);
+    padding-inline: 1px;
+  }
+  .season-preview .season-samples {
+    gap: 11px 9px;
+  }
+  .season-preview .season-samples .postcard {
+    height: auto;
+  }
+  .season-preview .season-samples span {
+    font-size: 18px;
+    padding: 2px 7px;
+  }
+}
+
+@media (min-width: 481px) and (max-height: 825px) {
+  .scenery:has(.season-preview) {
+    gap: 8px;
+    padding: 0;
+  }
+  .season-preview {
+    max-width: 425px;
+  }
+  .season-preview .season-samples .postcard {
+    height: clamp(63px, calc((100dvh - 551px) / 2), 114px);
+    object-position: 67% 54%;
+  }
+  .season-preview .season-samples {
+    gap: 8px 11px;
+  }
+  .season-preview .season-samples span {
+    font-size: 18px;
+    padding: 3px 6px;
+  }
+  .scenery:has(.season-preview) .btn-row {
+    margin-top: 1px;
+  }
+  .season-open {
+    grid-template-columns: 40% 1fr;
+    gap: 16px;
+  }
+  .season-open .shore-card div {
+    aspect-ratio: 2.25;
+  }
+  .season-open .shore-card figcaption {
+    font-size: 19px;
+    padding: 4px 9px;
+  }
+  .month-text b {
+    margin-bottom: 5px;
+  }
+  .book .season-settings p {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .season-settings h4 {
+    font-size: 21px;
+    margin-block: 9px 5px;
+  }
+  .season-settings .season-samples button.merch {
+    gap: 4px;
+    padding-block-end: 6px;
+    font-size: 21px;
+  }
+  .season-settings .season-samples .postcard {
+    height: clamp(48px, calc(100dvh - 678px), 84px);
+  }
+  .year-actions {
+    margin-top: 9px;
+  }
+}

@@ -1,0 +1,372 @@
+CORAL HAVEN
+A pixel-art lake for a second screen
+
+START HERE
+
+Already have Coral Haven open? Select Save offline on the opening screen,
+or Settings > Save & photos > Save offline game. Your browser can save
+the whole game to one HTML file without another internet connection.
+Choose Download backup separately to keep your own fish.
+
+Unzip the whole folder, then open Coral-Haven.html in your browser.
+The editable project calls this file index.html. Both run offline.
+To edit the project, open the folder containing package.json in Codex.
+See README.md in the project for the build instructions.
+If you just want to watch, choose Just watch on the opening screen.
+On first launch, Watch aquarium.html takes you straight to this sample
+tour. It leaves your save slots empty. Press E to see all six homes,
+1 to 6 to choose one, T to pause the tour, M for sound and Esc to leave.
+If you already have a game, Watch opens it with the controls hidden.
+
+FROM AN EMPTY POOL TO SIX TANKS
+
+Choose Seagrass for pearls, Shell bank for shells or Glow garden for XP.
+Pick a clownfish, blue tang or koi, name it and release it into Pebble Pool.
+You start with one fish, four places, no supplies and no shells.
+
+Follow the suggestion under the tank name or try these steps.
+
+1. Feed with F. Press G to plant your first free coral.
+2. Press E, choose a guide and select Explore. The first trip to each
+   corner earns 8 shells and 8 XP and speeds up its growth by 50%.
+3. Open N to find a mate in the shop. You can also buy other species
+   with S. Shells come from care, milestones, wildlife and time.
+4. Pick two unrelated adults of the same species. Breed starts one egg.
+   Let them nest keeps your pair together and raises one egg at a time
+   until the next tank's population goal. It pauses there until you
+   expand. Stop nesting keeps an egg already in the nursery.
+5. Check K to see what's left for Fern Hollow. Save 150 shells, reach
+   level 2 and raise or adopt three fish. You also need one milestone
+   or one wildlife discovery. Choose a resident to start the new home.
+
+Keep growing through Pearl Garden, Lantern Lake, Sky Terrace and Moon
+Palace. Each new home adds its own spaces. Press E and open Tank room.
+Choose a count under a picture to move residents. Leave one in each home.
+For full tanks or a last resident, select Swap, pick the second fish,
+check their new addresses and confirm Swap homes. Use B to find a fish
+and select Home in its profile to jump straight to that resident.
+You can house 90 fish across the six tanks and up to 1,000 in the album
+with the Reserve. The final automatic nesting target is 30 fish.
+
+K > Equipment upgrades every tank on this save. A shell basket increases
+income. Nest lamps shorten egg and rest times. Pearl wheels help your
+coral garden grow pearls faster.
+
+EXPLORING AND BUILDING
+
+E > Habitat lets you steer the current. Meadow, Shore and Lantern double
+growth at one spot. Wander helps all three. Settle every corner to attract
+a rare visitor in the open water. Your other homes keep growing too.
+
+In E > Wildlife, pick a visitor you have seen and select Photograph.
+Tap the animal, or aim with the arrows and press Space. There is no time
+limit. The first portrait earns shells and XP. Retake it at sunset or
+save a print for your desktop. Photograph all four species in one home
+to meet its heron.
+
+Restore each shoreline by hand. The Pier house earns extra shells.
+Restoring the Root bridge shortens the wait between broods. The Wind
+pump helps the other tanks grow. The Observatory lights up the night.
+In a restored home choose Plan exhibit. Open Pebble arch with a parent
+and child. The last exhibit, Moon gate, takes three generations from one
+family line. Your exhibits keep their bonuses if you move those fish.
+
+For Thriving sanctuary, finish six buildings, discover 24 visitors and
+leave at least 2, 3, 4, 5, 6 and 7 residents in the six homes in order.
+Add all six exhibits for Grand aquarium. The lake keeps running after that.
+
+WHEN YOU STEP AWAY
+
+Fish and wildlife grow and eggs hatch while you are away. Shell, XP and
+pearl income runs at a quarter of the usual rate. Nobody dies and the
+game never spends your savings. E > Keeper log shows what changed.
+Time away and Gather automatically can be switched off independently.
+The latter collects milestones, guest gifts and ripe pearls. Lakeside
+artwork switches the six tanks between the new and older art styles.
+
+Use A for six independent saves. To try the new opening while keeping
+an old game, select Start fresh in an empty slot. Lantern Cove.html and
+Willow Pond.html have their own furnished slots. Select Start small.html
+to come back to a progression save. Export a backup in Settings > Save &
+photos before changing browsers or moving the game.
+
+Press O for Captain Coral's menu. Choose Next idea for a suggestion.
+Try Play for toys, cake and friendship, Family for traits and breeding,
+Grow for plants and goals, Explore for islands, or Watch for the Sunroom
+and music. Press / to search for any fish, activity or shop item.
+
+A SECOND SCREEN
+
+Try E > Tank room > Watch all tanks. Pick Second screen to put all your
+homes in a separate window. Click a tank or press 1 to 6 to get closer.
+Press T to tour the tanks for 45 seconds each. Press Space to hold a shot,
+use the arrows to step through homes or press E to mirror your main view.
+
+Open Settings with the gear. Choose Open display window, move the new
+window to your second screen and double-click inside it for full screen.
+Keep the main aquarium open. You can care for the fish there while the
+second window shows the water. Press Z in that window to change the fit.
+If your browser blocks pop-ups, move the main window to that screen and
+press Enter, then H. The aquarium starts quiet. M switches sound on or off.
+
+Press W to sit in the Sunroom or start from Sunroom.html. Tap the cat
+to wake it. Tap the glass to make ripples or hold to feed the fish. C
+saves the whole room as a PNG with 3,840 pixels on the long edge.
+Tap the desk or press H to play.
+To switch back to plain water, press W while the room is visible.
+
+In Settings, open Room, clock & sleep timer to pick one of four cats.
+For a tiny working clock on the desk, choose 12 hr or 24 hr and Table.
+It shows the time on your computer. The lighthouse outside follows the
+reef's time and weather.
+
+Open Shop > Decor > Desk treasures to place a free picture frame. Choose
+any fish, then tap the frame in the Sunroom to send them a heart while
+they swim. Your fish's song also plays a few notes on the otter music
+box when you tap it with sound effects on. Earn eight treasures through
+play or buy three with shells. You can put each item away and reuse it.
+
+In Settings, try the local clock, sleep timer, scanlines and music box.
+Camera tour & music has optional names, stories and a switch to play
+each fish's own song. During a tour, Space holds the current shot and
+the right arrow moves along. Tap to bring the main controls back.
+For longer sessions, Eco uses fewer frames. The sleep timer fades the sound
+and darkens the aquarium. Your computer's power settings stay the same.
+
+In the shell shop, choose Scenes to look around with your own fish.
+You can preview every scene for free. Try Snowbell station, Pinwheel
+port, Lantern fair and Clover mill. A new Lantern Cove has all ten.
+Press V to rotate through your favorite scenes automatically.
+
+Open Weather > Seasons to change the Sunroom and Clover mill. Each
+season lasts two reef days. Follow your local calendar with Northern or
+Southern, or tap any season to hold it. The water warms in summer and
+holds more oxygen in winter. Spring and autumn bring fresh plankton.
+
+Try Shop > Scenes > Clover mill and tap any painting for a free swim.
+Unlock all four colors at level 11 or adopt two different pond species
+to unlock the purchase early. To visit in Willow Pond, press L and
+choose Mill holiday. A new Willow Pond already owns the mill.
+
+SCHOOL PARADE
+
+With the controls showing, press X to set up a parade. Try Everyone
+to give even the smallest lagoon fish their turn in the tank. Families
+brings both parents and their young together. For a changing backdrop,
+open Willow Pond and choose Saved. Select the schools you'd like to see.
+Each one brings along its own scenery. Choose Start parade.
+
+Press X while watching to move to the next group. The display window
+has the same shortcut. A meal or a close-up you've held gets to finish.
+Press H, then X to bring back the controls and change the timer or end
+the parade. Return home brings back the original fish and scenery, even
+after a reload. Keep this group leaves the original under L > Previous.
+
+PLAY IN THE WATER
+
+Press Y or open Shop > Decor > Toys. The beach ball is free. Choose Play
+together to invite one swimmer, or Let it float to watch them take turns.
+Tap the toy in the water or drag it and let go. Press Y to put it away.
+
+Try the beach ball with a playful fish. A fish's personality determines its favorite
+toy. The first turn with each toy earns friendship and XP. To unlock more
+toys, invite new swimmers or level up. Turn on sound and effects to hear
+the star bell. Your toy box and the toy in the water stay with your reef.
+
+A FIRST LITTLE FAMILY
+
+Tap a swimmer to meet them. Try a pat, a hat or a game of star toss.
+Feed with F. Drag a finger or the mouse across the water to stir a
+current. When zoomed in, dragging moves the camera. Choose the star
+at the top to see your goals.
+Spend shells at the shop. All purchases use currency earned in the reef.
+
+An egg takes about 32 seconds before upgrades. The hatchling grows
+up in three minutes. Try a star charm for a guaranteed glow mutation.
+After the egg hatches, give the baby a name, look at its family tree or
+choose My song to hear what it inherited. Save a favorite tune as a WAV.
+Choose Family swim from the hatch screen or the child's family tree.
+Watch the baby wave to both parents. The gold camera button freezes a
+picture for you to frame and save. If the family needed its own school,
+press L and choose Previous to bring the original group back.
+
+Tap a fish and open Scrapbook. Choose a milestone, add a personal note
+and use Save page to keep an illustrated PNG. Tap a name in the story
+to visit a parent, child or swim buddy. Older aquariums can show their
+recorded hatch dates and prizes, and add new memories from now on.
+
+Choose Celebrate from a scrapbook or Hatch party on the welcome screen.
+Invite two other fish, choose a cake and tap the candle to make a wish.
+The free party earns friendship points. Every eight reef days the fish
+has a birthday. Use Save photo for a PNG. Search for birthday with /
+to browse everyone’s parties and look at past celebrations.
+
+Open the Reef show from the Nursery to earn a ribbon. Fish you hatch
+can enter at any age. You can print an award portrait with both parents.
+
+COLLECT POSTCARDS
+
+Press D to open the reef map. At Home reef, feed the school and give a
+fish a pat. Pick a traveler and stamp the island in your passport. Your
+fish brings back a postcard, 12 XP and a little red crab that can ride
+on anyone's head. You can save the card or the entire map as a PNG.
+
+Every island has two activities. You can work on them in any order and
+everything you've already done counts. Each stamp unlocks a new hat and
+lets you buy its scene early if you don't already own it.
+
+MEET THE POND FRIENDS
+
+Five freshwater friends live in Shop > Fish > Pond. Open any card for a
+way to unlock it before reaching levels 11 to 15. Plant one coral for the
+koi, adopt a helper for the panda cory, bake two different recipes for the
+fantail, hatch two babies for the betta or watch three different habits
+up close for the axolotl. In real life these animals need different homes.
+
+In Willow Pond, open Blossom's family tree to see how the heart markings
+passed down from Matcha. Pick Ancestry map > Markings to follow the cards.
+Press L and choose Pillow fort to see Snowdrop and both axolotl parents.
+
+SKETCH A DREAM FISH
+
+Open Nursery > Dream fish, or press / and search for Dream fish. Tap the
+species name to try any of the nineteen species. Choose up to five traits.
+Pin a sketch with two or more traits to celebrate a matching hatch and
+earn the Sweet dreams goal. Each aquarium holds eight pins.
+
+See plan checks visible and hidden cards, including fish in the lagoon.
+A one-egg estimate is for the traits to show. A longer plan first looks
+for cards in either slot. Open the baby's Traits to check the result.
+Review a pair in the nursery before pressing Breed. Special orders in
+the shop let you change one hidden card for 25 extra shells. Glows come
+from eggs. Try Lantern Cove to meet Mallow, a mint clownfish with hearts.
+
+COLLECT CONSTELLATIONS
+
+Open the keeper journal with P. Choose Glows > Constellations, or use /
+and search for Stars. A fish with two different glow cards has a little
+star friend at night. Try the Moon bunny in a fresh Willow Pond. Blossom
+shows Sakura and carries Moonbeam. Follow at 10 PM sets the clock.
+Resume the cycle in Lighting. Save sky makes a 4K picture.
+
+Choose any of the 15 patterns and tap Find pairs. With no matching glow,
+start by hatching a baby with one of the two lights. When it grows up,
+try pairing it with an unrelated adult. The three options show your odds
+of getting both glows in one fish. A charm always adds a glow missing
+from the parents, so if they already have both lights, try Natural.
+Choose a pair to review it. Only Breed spends charms or pearls.
+
+Every first match earns a star charm, eight pearls and 15 XP. Claim the
+gift in the collection. Save poster prints your discoveries and the
+cards you still need.
+
+WATCH A MOON BLOOM
+
+Open Lighting or Weather and choose Moon & tides. Full moon at 10 PM
+holds the clock there. Choose Watch to see coral release gold and pink
+bundles of food. The smaller fish follow them through the water. W shows
+the moon outside the window. Start cycle resumes the day and the automatic
+moon. One lunar month lasts eight reef days.
+
+WATCH A LITTLE HABIT
+
+Open Ecosystem > Fish guide > Field notes. Choose a picture to watch a
+fish show you a favorite spot or look for food. Your first close-up of
+each species earns five shells. The notebook also records first sightings
+on its own. You can start a visit with Watch habit on a fish's profile.
+
+Use Print in an entry to save an illustrated card. Poster in the gallery
+makes a wide or tall 4K picture. An illustrated pair made in Lantern Cove
+is included in Wallpapers.
+
+MAKE FRIENDS WITH THE HELPERS
+
+Press G and open Helpers. You can welcome Button, Panko and Puff with
+pearls from the coral garden. Open Leaf picnic, Panko’s spa or Bubble
+lift under a helper, choose a swimmer and select Watch together.
+
+Fish also visit on their own. Every new species earns 3 XP for that
+helper. After five species, choose a third color for your new friend.
+The little log below the colors keeps the first fish to visit from
+each species. Tap their picture to open their profile.
+
+GROW A SEA GARDEN
+
+Press G and choose Sea garden. Plant all three free cuttings to get
+started. When the plants mature, pollen drifts between them. Tap a plant
+in the aquarium to tend all three beds or just let them grow. Tap any
+locked variety in the garden to learn which parents it needs. Try growing
+Peach fans, Dew pearls and Dusk stars together after your first crosses.
+Stored cuttings keep their size and previously mixed pollen.
+
+USEFUL KEYS
+
+W       Sunroom                        F        Feed the fish
+H       Hide or show the controls      Enter    Full screen
+T       Tour the aquarium              V        Scene rotation
+X       School parade or next group    R        Next scene in the display
+C       Quick photo                    Shift+C  Photo booth
+D       Reef map                       N        Nursery
+Y       Toy box                        M        Sound
+B       My fish                        L        Schools
+P       Keeper journal                 Q        Fish requests
+G       Coral garden                   J        Reef history
+S       Shell shop                     A        My aquariums
+K       Tanks and equipment            U        Sunroom views
+E       Habitats and wildlife
+I       Keeper handbook                ?        Controls and shortcuts
+/       Find a menu, item or resident  O        Reef menu
+Esc     Go back                        0        Reset the camera
+
+KEEP YOUR REEFS
+
+Saves stay in the browser where you play. Keep this file in one place.
+Before moving, replacing or renaming it, use Settings > Save & photos
+to make a backup. A single aquarium uses one JSON file. Back up all
+creates a ZIP. Choose Open backup file to select a reef from a ZIP or
+open an individual JSON file. Review the name and fish count. If a slot
+is free, you can bring it in separately and keep the current reef.
+A session-only storage warning means you should export before closing.
+Private windows can lose their saves when closed.
+
+If direct file storage is limited, an optional local server is included.
+With a current version of Node.js installed, open a terminal in this folder
+and run the following command.
+
+    node scripts/server.mjs --local
+
+Open http://127.0.0.1:8765/ in a browser. Bookmark it with #watch at the
+end for quiet startup. Use Ctrl+C in the terminal to stop the server.
+The local address has its own save storage. Bring a JSON backup along.
+
+OPTIONAL DESKTOP APP
+
+For a separate app window on a desktop browser such as Chrome or Edge,
+you can set up an offline copy with Node.js. Use the same unpacked
+folder as above. Stop the local server first if it's already running.
+
+    node scripts/server.mjs --app
+
+Open the address printed in the terminal. The default address is
+http://127.0.0.1:8765/coral-haven/?setup
+
+Open Settings and wait for "Ready offline". Choose Install Coral Haven
+if offered, or use the install option in your browser's menu. You can
+also bookmark http://127.0.0.1:8765/coral-haven/ in the same browser.
+After the offline copy is ready, you can stop the server with Ctrl+C.
+The app shares saves with the local server at the same address and port.
+A game you open as a file has separate storage. Import your JSON backup
+to bring that reef along.
+
+Keep a copy of the desktop kit. Clearing browser data can remove both
+the offline copy and its saves. To update, make a backup, close the game
+and repeat setup with the new folder and the same browser and port.
+
+EXTRAS IN THE DESKTOP PACK
+
+Wallpapers has 24 pictures, each in landscape and portrait sizes.
+The last six feature the lakeside collection.
+Look for the four seasons at Clover mill, three Sunroom views and
+an illustrated fish guide. Two extra desktop pictures show Blossom's
+Moon bunny and all 15 constellation recipes. The three original tracks
+are in Soundtrack.

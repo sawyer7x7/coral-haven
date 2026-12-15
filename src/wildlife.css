@@ -1,0 +1,124 @@
+.wild-state {
+  flex-wrap: wrap;
+}
+.wild-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.wild-list .leaf {
+  gap: 3px;
+  padding-bottom: 13px;
+}
+.wild-list .leaf .charm {
+  height: 22px;
+  width: 22px;
+}
+.wild-hint {
+  color: var(--pencil);
+  font-size: 15px;
+}
+.wild-art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5%;
+  overflow: hidden;
+  height: clamp(70px, 11.6vh, 110px);
+  margin-bottom: 4px;
+  isolation: isolate;
+  position: relative;
+  background: linear-gradient(#4858c7, #242567);
+}
+.wild-art:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(
+    118deg,
+    transparent 0 13%,
+    #d5ffff16 13% 14%,
+    transparent 14% 17%,
+    #a6ffff16 17% 21%,
+    transparent 21% 24%
+  );
+}
+.wild-art.coast-1 {
+  background: linear-gradient(#14bfcf, #1859be);
+}
+.wild-art.coast-2 {
+  background: linear-gradient(#66add7, #295792);
+}
+.wild-art.coast-3 {
+  background: linear-gradient(#226ca1, #17135b);
+}
+.wild-art svg {
+  height: auto;
+  width: 25%;
+  max-height: 90%;
+  filter: drop-shadow(0 3px #19348a88);
+}
+.wild-art svg:first-child {
+  width: 14%;
+  margin-top: 5%;
+  opacity: 0.8;
+}
+.wild-art svg:last-child {
+  width: 18%;
+  margin-bottom: 6%;
+  opacity: 0.87;
+}
+.coast-3 svg:nth-child(2) {
+  width: 18%;
+}
+.coast-3 svg:nth-child(3) {
+  width: 10%;
+}
+.coast-3 svg:first-child {
+  width: 8%;
+}
+@media (max-width: 580px) {
+  .wild-list {
+    gap: 10px;
+  }
+  .wild-list .leaf strong {
+    gap: 3px;
+    font-size: 22px;
+  }
+  .wild-list .leaf .charm {
+    width: 17px;
+    height: 17px;
+    display: block;
+  }
+  .wild-list .wild-art {
+    height: 62px;
+  }
+  .wild-hint {
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  .wild-list .leaf strong {
+    font-size: 20px;
+  }
+  .wild-list .leaf:has(.charm) strong {
+    font-size: 18px;
+  }
+  .wild-list .wild-art {
+    height: 52px;
+  }
+  .wild-state {
+    justify-content: center;
+    gap: 5px 15px;
+  }
+}
+
+@media (max-width: 520px) {
+  .book-head .watch-wild .charm {
+    display: none;
+  }
+  #panel[data-page='wildlife'] .book-head .watch-wild {
+    padding-inline: 9px;
+  }
+}

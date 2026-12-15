@@ -1,0 +1,233 @@
+.animal-card p.lens-note {
+  margin: 8px auto 0;
+  color: var(--pencil);
+  line-height: 1.2;
+  font-size: 13px;
+}
+.wild-bank .stamp-window {
+  position: relative;
+}
+.stamp-window > .icon {
+  position: absolute;
+  right: 1px;
+  bottom: 2px;
+  padding: 2px;
+  background: #faf0ce;
+  color: #25444a;
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 1px #384d54;
+}
+.negative {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.negative p {
+  margin: 0.55em 0.3em;
+  font-size: 15px;
+  color: var(--pencil);
+}
+.negative .btn-row {
+  margin: 0 0 5px;
+}
+.negative b {
+  color: #805533;
+}
+.negative .field-print {
+  display: block;
+  max-width: 100%;
+  width: min(100%, calc((100dvh - 345px) * 1.33333));
+  min-width: min(240px, 100%);
+  height: auto;
+  box-shadow:
+    0 3px #c7b489,
+    0 5px 12px #3226264a;
+}
+.field-camera {
+  isolation: isolate;
+  font-family: var(--display);
+  font-size: clamp(19px, 2vw, 42px);
+  --matte: #152936e6;
+  --lens: #fff3ce;
+  --rim: clamp(12px, 1.5vw, 32px);
+}
+#panel.book .field-camera .lens {
+  touch-action: none;
+  display: block;
+  position: absolute;
+  inset: 0;
+  cursor: none;
+  overflow: hidden;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  outline: 0;
+  transform: none;
+  translate: none;
+  filter: none;
+  width: 100%;
+  height: 100%;
+  font: inherit;
+  animation: none;
+}
+.field-camera.has-target {
+  --lens: #ffdb87;
+}
+.field-camera .lens canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.field-camera .finder-edges {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 14vw #11213182;
+  background: linear-gradient(to bottom, #11273755, transparent 21%, transparent 77%, #11213175);
+}
+.field-camera .finder-aim {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 0 #112233aa);
+  color: var(--lens);
+}
+.finder-aim i {
+  position: absolute;
+  width: 21%;
+  height: 23%;
+  border: 0 solid currentColor;
+  display: block;
+}
+.finder-aim i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 3px 0 0 3px;
+}
+.finder-aim i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 3px 3px 0 0;
+}
+.finder-aim i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 3px 3px;
+}
+.finder-aim i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-width: 0 3px 3px 0;
+}
+.finder-aim b {
+  position: absolute;
+  display: block;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  background: currentColor;
+}
+.has-target .finder-aim b {
+  opacity: 0;
+}
+.field-camera .finder-tip,
+.field-camera .finder-stats,
+#panel .field-camera .return-wall {
+  color: #ffefcb;
+  background: var(--matte);
+  font: inherit;
+  line-height: 1;
+  position: absolute;
+  box-shadow:
+    inset 0 0 0 1px #aab499,
+    0 0 0 2px #122631,
+    0 3px 0 2px #1226314c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.33em 0.57em;
+  gap: 0.3em;
+}
+.field-camera .finder-stats,
+.field-camera .finder-tip {
+  pointer-events: none;
+}
+#panel .field-camera .return-wall {
+  top: var(--rim);
+  left: var(--rim);
+}
+#panel .field-camera .return-wall:is(:hover, :focus-visible) {
+  outline: 2px solid #ffe494;
+  outline-offset: 2px;
+  background: #30595a;
+}
+.field-camera .finder-stats {
+  right: var(--rim);
+  top: var(--rim);
+}
+.field-camera .finder-stats i {
+  height: 0.78em;
+  border-left: 1px solid #b7b399;
+  margin-inline: 0.15em;
+}
+.field-camera .finder-stats .icon,
+.field-camera .return-wall svg {
+  filter: brightness(0) invert(1) sepia(0.39);
+}
+.field-camera .finder-tip {
+  left: 50%;
+  bottom: var(--rim);
+  transform: translateX(-50%);
+  flex-direction: column;
+  max-width: 96%;
+  gap: 0.16em;
+  min-width: min(29ch, 90%);
+  width: max-content;
+  text-align: center;
+}
+.field-camera .finder-tip strong {
+  font-weight: 400;
+  color: var(--lens);
+}
+.field-camera .finder-tip span {
+  font-size: 0.8em;
+  color: #d0ddbc;
+}
+@media (max-width: 540px) {
+  .field-camera .finder-stats .icon {
+    display: none;
+  }
+  .field-camera .finder-tip {
+    gap: 4px;
+    bottom: calc(var(--rim) + env(safe-area-inset-bottom));
+  }
+  .field-camera .finder-tip span {
+    font-size: 17px;
+  }
+}
+@media (max-height: 490px) {
+  .field-camera {
+    --rim: 8px;
+    font-size: 17px;
+  }
+  .field-camera .finder-tip {
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 359px) {
+  .field-camera {
+    --rim: 8px;
+    font-size: 17px;
+  }
+}

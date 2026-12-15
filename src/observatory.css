@@ -1,0 +1,352 @@
+#panel.book:is([data-page='stars'], [data-page='sky'], [data-page='sky-plan']) {
+  background: linear-gradient(#efe4ff, #fff7dd 77%, #fff3d8);
+}
+#panel:is([data-page='stars'], [data-page='sky'], [data-page='sky-plan']) .book-head {
+  background: linear-gradient(180deg, #987cdf 0 5%, #614aab 5% 88%, #453384 88%);
+}
+#panel.book[data-page='sky'] {
+  width: 774px;
+}
+#panel.book[data-page='sky-plan'] {
+  width: 662px;
+}
+#panel[data-page='stars'] .goal-summary {
+  margin: 0 0 13px;
+}
+#panel[data-page='stars'] .goal-summary > span {
+  color: var(--midnight);
+  font-size: 25px;
+}
+#panel[data-page='stars'] .goal-summary .game-btn {
+  font-size: 21px;
+  min-height: 35px;
+  padding: 3px 12px 6px;
+}
+.sky-badge {
+  width: 33px;
+  height: auto;
+  flex: none;
+}
+.sky-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.sky-grid .sky-entry {
+  position: relative;
+  background: linear-gradient(#1a2152, #363c88 53%, #854c9b);
+  color: #fffde1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font: 400 23px/1.03 var(--display);
+  padding: 8px 1px 10px;
+  min-height: 93px;
+  text-shadow: 0 2px var(--ink);
+  border-radius: 4px;
+  border: 2px solid var(--ink);
+  box-shadow:
+    inset 0 -4px #27216f,
+    inset 0 3px #464d9a,
+    0 3px var(--ink);
+}
+.sky-grid .sky-entry:before,
+.sky-grid .sky-entry:after {
+  content: '';
+  position: absolute;
+  top: 22%;
+  left: 10%;
+  width: 3px;
+  height: 3px;
+  background: #fffbea;
+  box-shadow:
+    -3px 0 #aab7f0,
+    3px 0 #aab7f0,
+    0 -3px #aab7f0,
+    0 3px #aab7f0,
+    9px 18px #9cb8f3,
+    -3px 31px #b79adf;
+}
+.sky-grid .sky-entry:after {
+  left: auto;
+  top: 43%;
+  right: 11%;
+  transform: rotate(180deg) scale(0.72);
+  opacity: 0.81;
+}
+.sky-entry.waiting,
+.sky-entry.done {
+  background: linear-gradient(#124060, #258696 68%, #36bcba);
+  box-shadow:
+    inset 0 -4px #116591,
+    inset 0 3px #267f8d,
+    0 3px var(--ink);
+}
+.sky-entry.waiting {
+  color: #fff09c;
+  background: linear-gradient(#5a2a68, #be4268);
+  box-shadow:
+    inset 0 -4px #8c2755,
+    inset 0 3px #a86376,
+    0 3px var(--ink);
+}
+.sky-entry small,
+.sky-entry .charm {
+  position: absolute;
+  z-index: 1;
+  top: -2px;
+  right: 0;
+  text-shadow: none;
+}
+.sky-entry .charm {
+  width: 25px;
+  height: 25px;
+}
+.sky-entry small {
+  background: #ffda54;
+  color: var(--ink);
+  font: 400 19px/1 var(--display);
+  border: 2px solid var(--ink);
+  padding: 1px 6px 2px;
+}
+.sky-entry .sky-badge {
+  width: 54px;
+  z-index: 1;
+  filter: drop-shadow(0 0 7px #959cef);
+}
+.sky-entry:is(:hover, :focus-visible) .sky-badge {
+  transform: scale(1.1);
+}
+.sky-caption,
+.sky-pair,
+.sky-pair span,
+.sky-gift,
+.sky-gift b {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.sky-caption {
+  margin-bottom: 12px;
+}
+.sky-pair {
+  margin-left: auto;
+  color: var(--coffee);
+  font: 400 25px/1 var(--display);
+}
+.sky-pair span {
+  gap: 4px;
+}
+.sky-caption .sky-badge {
+  width: 53px;
+}
+.sky-caption .charm {
+  width: 28px;
+  height: 28px;
+}
+#panel canvas[data-harbor] {
+  display: block;
+  position: static;
+  aspect-ratio: 360/128;
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--ink);
+  box-shadow: 0 4px #b593b3;
+  image-rendering: pixelated;
+}
+.book .sky-story {
+  margin: 16px auto 13px;
+  text-align: center;
+  max-width: 610px;
+}
+.sky-gift {
+  margin: 10px auto 12px;
+  justify-content: center;
+  color: var(--coffee);
+  font: 400 23px/1 var(--display);
+  flex-wrap: wrap;
+}
+.sky-gift b {
+  font-weight: 400;
+  color: var(--green);
+}
+.sky-gift .charm {
+  width: 25px;
+  height: 25px;
+}
+.book :is(.sky-gift, .sky-links, .night-chances, .night-match) .game-btn {
+  font-size: 21px;
+  min-height: 35px;
+  overflow-wrap: anywhere;
+  gap: 6px;
+  padding: 4px 11px 7px;
+}
+.night-match {
+  margin: 14px auto;
+}
+.night-chances {
+  margin-top: 17px;
+}
+.night-chances h3 {
+  margin-bottom: 11px;
+  text-align: center;
+}
+.book .night-chances .game-btn {
+  font-size: 20px;
+  padding-inline: 8px;
+}
+.night-chances .sky-badge {
+  width: 26px;
+}
+#panel:is([data-page='stars'], [data-page='sky']) .book-note {
+  margin: 12px auto 0 !important;
+}
+@media (max-height: 768px) {
+  #panel[data-page='sky'] .book-content {
+    padding-block: 12px 10px;
+  }
+  .sky-grid {
+    gap: 10px;
+  }
+  .sky-grid .sky-entry {
+    min-height: 77px;
+    padding: 5px 1px 8px;
+  }
+  .sky-entry .sky-badge {
+    width: 45px;
+  }
+  .book .sky-story {
+    margin: 13px auto 9px;
+  }
+  .book .sky-gift {
+    margin: 8px auto;
+  }
+  .book .sky-caption {
+    margin-bottom: 9px;
+  }
+  #panel.book[data-page='sky'] {
+    width: clamp(645px, 105dvh, 739px);
+  }
+}
+@media (max-width: 686px) {
+  .sky-grid {
+    gap: 10px 8px;
+  }
+  .sky-grid .sky-entry {
+    font-size: 20px;
+  }
+  .sky-entry .sky-badge {
+    width: 45px;
+  }
+  .sky-caption {
+    gap: 8px;
+  }
+  .sky-pair {
+    font-size: 22px;
+    gap: 6px;
+  }
+  .sky-caption .charm {
+    width: 24px;
+    height: 24px;
+  }
+  .book .sky-caption h3 {
+    font-size: 29px;
+  }
+  .sky-gift {
+    font-size: 21px;
+  }
+}
+@media (max-width: 568px) {
+  .sky-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sky-grid .sky-entry {
+    min-height: 78px;
+    padding: 6px 0 9px;
+  }
+  .sky-caption {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .sky-pair {
+    width: 100%;
+    justify-content: center;
+  }
+  .sky-caption .sky-badge {
+    width: 38px;
+  }
+  .book :is(.sky-gift, .sky-links, .night-chances, .night-match) .game-btn {
+    font-size: 20px;
+    padding-inline: 8px;
+  }
+  .sky-gift {
+    gap: 8px;
+    font-size: 20px;
+  }
+  #panel[data-page='stars'] .goal-summary > span {
+    font-size: 21px;
+  }
+}
+@media (max-width: 350px) {
+  .sky-grid {
+    gap: 9px 6px;
+  }
+  .sky-grid .sky-entry {
+    font-size: 17px;
+  }
+  .sky-entry .sky-badge {
+    width: 41px;
+  }
+  .sky-entry small {
+    font-size: 17px;
+    padding-inline: 3px;
+  }
+  .sky-grid .sky-entry:before,
+  .sky-grid .sky-entry:after {
+    display: none;
+  }
+  .book .sky-gift {
+    font-size: 19px;
+  }
+  .sky-pair {
+    font-size: 20px;
+  }
+}
+
+.sky-guide {
+  background: var(--sheet);
+  border: 2px dashed #c79a9d;
+  padding: 16px;
+  text-align: center;
+}
+.book .sky-guide p {
+  margin: 8px auto 12px;
+}
+.sky-guide .game-btn {
+  overflow-wrap: anywhere;
+}
+.sky-guide .sky-timer {
+  color: var(--green);
+}
+.book .sky-guide h3 {
+  font-size: 28px;
+}
+
+.collection-head {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+@media (max-width: 482px) {
+  .book .collection-head {
+    justify-content: center;
+  }
+  .book .collection-head .game-btn {
+    font-size: 19px;
+    padding-block: 3px 5px;
+  }
+  .collection-head .sky-badge {
+    width: 27px;
+  }
+}

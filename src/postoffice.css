@@ -1,0 +1,235 @@
+#panel.book[data-page='parcel'] {
+  width: 591px;
+}
+.post-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 400 27px/1.1 var(--display);
+  color: var(--coffee);
+  gap: 7px;
+  margin-bottom: 13px;
+}
+.post-summary .game-btn,
+.book [data-act='office'].game-btn {
+  font-size: 22px;
+  min-height: 34px;
+  padding-block: 4px 7px;
+}
+.office {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.mail-slot {
+  flex-direction: column;
+  text-align: center;
+  gap: 4px;
+  padding: 0 0 11px;
+  border: 2px solid var(--ink);
+  background: var(--sheet);
+  border-radius: 3px;
+  box-shadow:
+    0 2px var(--ink),
+    inset 0 -4px #efc68c;
+  color: var(--ink);
+  font: 400 26px/1 var(--display);
+}
+.mail-slot .tank-tile {
+  height: 100px;
+  flex: none;
+}
+.mail-slot .postmark {
+  height: 83%;
+  width: auto;
+  filter: drop-shadow(0 3px #21255659);
+}
+.mail-slot .mail-guest {
+  height: 96%;
+  width: auto;
+}
+.mail-slot.unseen {
+  opacity: 0.82;
+  filter: saturate(0.4);
+}
+.mail-slot.unseen .mail-guest {
+  filter: brightness(0.29);
+}
+.mail-slot small {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font: 500 14px/1.1 var(--body);
+  color: var(--coffee);
+}
+.mail-slot small .charm {
+  width: 17px;
+  height: 17px;
+}
+.mail-slot:active:not(:disabled) {
+  transform: translateY(2px);
+}
+.mail-page {
+  padding: 21px 24px;
+  background: var(--sheet);
+  border: 2px solid var(--line);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 4px var(--sheet),
+    inset 0 0 0 6px var(--divider);
+}
+.mail-head {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding-block: 0 13px;
+}
+.mail-head .tank-tile {
+  width: 121px;
+  height: 118px;
+  border: 2px solid var(--ink);
+  flex: none;
+}
+.mail-page h3 {
+  color: var(--berry);
+  font-size: 31px;
+}
+.mail-page p {
+  margin-top: 8px;
+}
+.mail-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-top: 2px solid var(--divider);
+  padding: 12px 0 6px;
+}
+.mail-item strong,
+.delivered-reward {
+  font: 400 27px/1 var(--display);
+}
+.mail-item .packed-art {
+  width: 60px;
+  height: 60px;
+  flex: none;
+}
+.mail-item p {
+  margin-top: 4px;
+}
+.delivered {
+  text-align: center;
+}
+.delivered .postmark {
+  display: block;
+  margin: 0 auto 17px;
+  width: 135px;
+  height: 135px;
+  filter: drop-shadow(0 4px #a23b5a35);
+  animation: pop 0.47s steps(5) both;
+}
+.delivered-reward {
+  border-top: 2px solid var(--divider);
+  margin-top: 18px;
+  padding-top: 13px;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: center;
+}
+[data-page='progress'] .goal-summary:has([data-act='office']) {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+[data-page='garden'] .book-tabs button {
+  white-space: nowrap;
+}
+@media (max-height: 800px) {
+  .mail-slot .tank-tile {
+    height: 80px;
+  }
+  .mail-slot {
+    font-size: 23px;
+  }
+}
+@media (max-width: 540px) {
+  .office {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .mail-slot {
+    font-size: 22px;
+  }
+  .post-summary {
+    font-size: 22px;
+  }
+  .mail-slot .tank-tile {
+    height: 79px;
+  }
+  .mail-page {
+    padding: 14px;
+  }
+  .mail-head,
+  .mail-item {
+    gap: 11px;
+  }
+  .mail-head .tank-tile {
+    width: 82px;
+    height: 91px;
+  }
+  .mail-item .packed-art {
+    width: 47px;
+    height: 47px;
+  }
+  .mail-page h3 {
+    font-size: 25px;
+  }
+  .mail-item strong,
+  .delivered-reward {
+    font-size: 23px;
+  }
+  .delivered .postmark {
+    width: 106px;
+    height: 106px;
+  }
+  .book .goal-summary [data-act='office'].game-btn {
+    font-size: 19px;
+  }
+}
+@media (max-width: 370px) {
+  .mail-head .tank-tile {
+    width: 68px;
+    height: 70px;
+  }
+  .mail-head {
+    gap: 7px;
+  }
+  .mail-page,
+  .mail-page p {
+    font-size: 13px;
+  }
+  .mail-page h3 {
+    font-size: 23px;
+  }
+  .post-summary {
+    font-size: 20px;
+  }
+  .mail-slot {
+    font-size: 20px;
+  }
+  .mail-slot small {
+    font-size: 12px;
+  }
+  #panel[data-page='garden'] .book-tabs button {
+    font-size: 17px;
+    padding-inline: 1px;
+  }
+  #panel[data-page='parcel'] .book-head > .charm {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .delivered .postmark {
+    animation: none;
+  }
+}

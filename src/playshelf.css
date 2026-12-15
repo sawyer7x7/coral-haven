@@ -1,0 +1,287 @@
+#panel.book[data-page='toys'] {
+  width: 652px;
+}
+#panel.book[data-page='pool'] {
+  width: 638px;
+}
+#panel[data-page='toys'] .book-head,
+#panel[data-page='pool'] .book-head {
+  background: linear-gradient(#ffab98 0 6%, #db4c69 6% 88%, #af395f 88%);
+}
+.pool-heading,
+.toy-friends,
+.pool-shelf button > span:last-child,
+.toy-feature span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.pool-heading {
+  margin: 1px auto 13px;
+  flex-wrap: wrap;
+}
+.pool-heading:has(button) h3 {
+  margin-right: auto;
+}
+.book .pool-heading .game-btn {
+  font-size: 21px;
+  padding: 4px 10px 7px;
+  min-height: 33px;
+}
+.pool-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.pool-shelf .toy-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  overflow: hidden;
+  min-width: 0;
+  letter-spacing: 0;
+  background: var(--sheet);
+  padding: 0 0 8px;
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 -4px #f6c382;
+}
+.pool-shelf button.floating {
+  background: #baffca;
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 -4px #54cc99;
+}
+.toy-slot strong {
+  font: 400 26px/1 var(--display);
+  margin: 5px auto;
+}
+.pool-shelf button > span:last-child {
+  font: 400 21px/1 var(--display);
+  color: var(--green);
+  height: 23px;
+}
+.pool-shelf button > span:last-child .charm {
+  width: 21px;
+  height: 21px;
+}
+.pool-shelf .cost {
+  font-size: 23px;
+}
+.toy-shelf .pool-toy {
+  width: 77px;
+  height: auto;
+  filter: drop-shadow(1px 4px #5a38733b);
+}
+.toy-shelf {
+  height: 94px;
+  border-bottom: 2px solid var(--ink);
+}
+.toy-shelf .charm {
+  width: 31px;
+  height: 31px;
+  position: absolute;
+  right: 5px;
+  top: 5px;
+}
+.toy-shelf:after,
+.toy-jar:after {
+  position: absolute;
+  content: '';
+  left: 13%;
+  top: 21%;
+  width: 4px;
+  height: 4px;
+  color: #fffde5;
+  background: currentColor;
+  box-shadow:
+    4px 0,
+    -4px 0,
+    0 4px,
+    0 -4px,
+    5px 27px #fffde5af;
+}
+.toy-friends {
+  color: var(--coffee);
+  font: 400 23px/1 var(--display);
+  margin: 18px auto 0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.toy-friends .charm,
+.toy-feature .charm {
+  width: 25px;
+  height: 25px;
+  flex: none;
+}
+.toy-feature,
+.toy-player {
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px var(--divider);
+}
+.toy-feature > div + div,
+.toy-player > div {
+  padding: 15px;
+}
+.toy-feature span,
+.toy-player > div span {
+  color: var(--berry);
+  font: 400 22px/1 var(--display);
+  margin: 6px auto;
+  justify-content: flex-start;
+  display: flex;
+  align-items: center;
+}
+.toy-jar .pool-toy {
+  width: 80%;
+  max-width: 122px;
+}
+.toy-feature .toy-jar,
+.toy-player .tank-tile {
+  border-right: 2px solid var(--ink);
+}
+.toy-jar {
+  min-height: 140px;
+}
+.toy-player {
+  margin: 14px auto;
+  grid-template-columns: 24% minmax(0, 1fr) auto;
+}
+.toy-player .portrait {
+  width: min(82%, 109px);
+}
+.toy-player .tank-tile {
+  height: 100%;
+}
+.toy-player .game-btn {
+  align-self: center;
+  margin-right: 11px;
+}
+.book .pool-actions {
+  margin-block: 19px 12px;
+}
+.book .pool-actions .game-btn {
+  padding-inline: 11px;
+  font-size: 22px;
+}
+.toy-player h3 {
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .toy-slot:hover .pool-toy {
+    transform: translateY(-4px) rotate(-7deg);
+  }
+  .toy-slot .pool-toy {
+    transition: transform 0.16s;
+  }
+}
+@media (max-height: 768px) {
+  .toy-shelf {
+    height: 77px;
+  }
+  .toy-shelf .pool-toy {
+    width: 66px;
+  }
+  .pool-heading {
+    margin-top: 0;
+  }
+  .toy-slot strong {
+    font-size: 24px;
+    margin-block: 4px 2px;
+  }
+}
+@media (max-width: 584px) {
+  .pool-shelf {
+    gap: 10px 8px;
+  }
+  .toy-shelf .pool-toy {
+    width: 62px;
+    max-width: 75%;
+  }
+  .toy-shelf:after {
+    transform: scale(0.65);
+    left: 8%;
+    top: 11%;
+  }
+  .toy-shelf {
+    height: 75px;
+  }
+  .toy-slot strong {
+    font-size: 21px;
+    margin-block: 4px;
+  }
+  .book .pool-heading h3 {
+    font-size: 26px;
+  }
+  .book .pool-heading:has(button) h3 {
+    width: 100%;
+    text-align: center;
+  }
+  .pool-shelf button > span:last-child {
+    font-size: 19px;
+  }
+  .pool-shelf .cost {
+    font-size: 21px;
+  }
+  .toy-feature > div + div,
+  .toy-player > div {
+    padding: 11px;
+  }
+  .book .toy-feature h3,
+  .book .toy-player h3 {
+    font-size: 27px;
+  }
+  .toy-player {
+    grid-template-columns: 31% minmax(0, 1fr);
+  }
+  .toy-player .tank-tile {
+    grid-row: span 2;
+  }
+  .toy-player .game-btn {
+    justify-self: start;
+    min-height: 35px;
+    font-size: 21px;
+    margin: 0 9px 9px;
+  }
+  .toy-feature span,
+  .toy-player > div span {
+    font-size: 20px;
+  }
+  .book .pool-actions .game-btn {
+    font-size: 20px;
+  }
+}
+@media (max-width: 405px) {
+  .pool-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .toy-shelf {
+    height: 60px;
+  }
+  .toy-shelf .pool-toy {
+    width: 52px;
+  }
+  .toy-slot strong {
+    margin: 3px 0 0;
+    font-size: 20px;
+  }
+  .toy-feature .charm {
+    width: 18px;
+    height: 18px;
+  }
+  .toy-friends {
+    font-size: 20px;
+  }
+  .toy-player .game-btn {
+    padding: 3px 7px 7px;
+    font-size: 19px;
+  }
+}

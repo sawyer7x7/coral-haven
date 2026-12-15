@@ -1,0 +1,284 @@
+.book .life-data {
+  align-items: center;
+  padding: 7px 9px 9px;
+  gap: 5px 8px;
+}
+.book .life-data .scrap-jump {
+  min-height: 33px;
+  font-size: 21px;
+  padding: 2px 10px 6px;
+  background: #fff9df;
+}
+.book .scrap-jump .charm {
+  width: 21px;
+  height: 21px;
+}
+#panel.book[data-page='scrapbook'] {
+  width: 714px;
+}
+#panel[data-page='scrapbook'] .book-content {
+  background: repeating-linear-gradient(180deg, #fff9e5 0 24px, #f0eed2 24px 26px);
+}
+.scrap-highlight {
+  display: grid;
+  grid-template-columns: 49% 1fr;
+  gap: 21px;
+  align-items: center;
+  margin: 10px 0 18px;
+}
+.fish-snapshot {
+  border: 2px solid var(--ink);
+  background: #fffef2;
+  box-shadow: 3px 4px #dda878;
+  margin: 0;
+  padding: 6px;
+  position: relative;
+}
+.fish-snapshot::before {
+  content: '';
+  position: absolute;
+  left: 37%;
+  top: -10px;
+  width: 26%;
+  height: 18px;
+  background: repeating-linear-gradient(90deg, #ffbe6adf 0 9px, #ffe1a1ec 9px 16px);
+}
+.fish-snapshot img {
+  display: block;
+  image-rendering: pixelated;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+}
+.fish-snapshot figcaption {
+  font: 400 21px/1.06 var(--display);
+  padding-top: 7px;
+  text-align: center;
+  color: #295584;
+}
+.scrap-who {
+  font: 400 23px/1.05 var(--display);
+  color: var(--berry);
+  margin-bottom: 2px;
+  overflow-wrap: anywhere;
+}
+.scrap-copy h3 {
+  overflow-wrap: anywhere;
+}
+.scrap-copy b {
+  font: 400 21px/1.05 var(--display);
+  color: var(--coffee);
+}
+.book .scrap-copy p {
+  margin-top: 9px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.scrap-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-block: 2px;
+  margin: 16px 0 10px;
+}
+.scrap-head span {
+  font: 400 25px/1 var(--display);
+  margin-right: auto;
+}
+.scrap-head button.game-btn,
+.friends-kept button.game-btn {
+  font-size: 21px;
+  min-height: 33px;
+  padding: 4px 12px 8px;
+  overflow-wrap: anywhere;
+}
+.friends-kept {
+  margin-top: 9px;
+  justify-content: flex-start;
+}
+.scrap-note .edit-name {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+.scrap-note .edit-name input {
+  font-family: var(--body);
+  font-size: 16px;
+  height: 44px;
+  min-width: 0;
+  flex: 1;
+}
+.scrap-pencil {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 13px 11px;
+  gap: 13px;
+  min-height: 49px;
+  background: #ffedaa;
+  box-shadow: 2px 3px #e7b979;
+  border: 2px solid #ebbe79;
+  text-align: left;
+  line-height: 1.35;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.scrap-pencil .charm {
+  height: 25px;
+  width: 25px;
+  flex: none;
+}
+.memory-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+  padding-block: 2px 5px;
+}
+.memory-slip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  background: #ffdedb;
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 -4px #cd9e8644,
+    inset 0 2px #ffffffc9;
+  padding: 7px 9px 10px;
+  font: 400 23px/0.97 var(--display);
+  overflow-wrap: anywhere;
+}
+.memory-slip:nth-child(3n + 2) {
+  background: #cbe9ff;
+}
+.memory-slip:nth-child(3n) {
+  background: #d7f2c8;
+}
+.memory-slip[aria-pressed='true'] {
+  background: #ffdf76;
+  box-shadow:
+    0 3px var(--ink),
+    inset 0 -4px #f9a150,
+    inset 0 2px #fffbc1;
+}
+.memory-slip .charm {
+  width: 34px;
+  height: 34px;
+}
+.memory-slip small {
+  display: block;
+  color: #444172;
+  font: 400 19px/1 var(--display);
+  margin-top: 3px;
+}
+@media (max-width: 640px) {
+  .scrap-highlight {
+    gap: 14px;
+    grid-template-columns: 46% 1fr;
+  }
+  .book .scrap-copy p,
+  .scrap-pencil {
+    font-size: 14px;
+  }
+  .scrap-copy h3 {
+    font-size: 26px;
+  }
+  .memory-slip {
+    gap: 7px;
+    font-size: 21px;
+    padding-inline: 6px;
+  }
+  .memory-slip .charm {
+    width: 26px;
+    height: 26px;
+  }
+  .memory-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .scrap-head span {
+    font-size: 22px;
+  }
+  .scrap-head button.game-btn,
+  .friends-kept button.game-btn {
+    font-size: 19px;
+    padding-inline: 7px;
+  }
+  .fish-snapshot figcaption {
+    font-size: 18px;
+  }
+}
+@media (max-width: 484px) {
+  .scrap-highlight {
+    display: block;
+    margin-block: 5px 13px;
+  }
+  .fish-snapshot {
+    max-width: 298px;
+    margin: auto;
+  }
+  .scrap-copy {
+    margin: 13px 2px 0;
+    text-align: center;
+  }
+  .scrap-copy h3,
+  .scrap-copy b {
+    display: inline;
+  }
+  .scrap-copy b {
+    font-size: 18px;
+    margin-left: 8px;
+  }
+  .book .scrap-copy p {
+    margin-top: 5px;
+  }
+  .friends-kept {
+    justify-content: center;
+  }
+  .scrap-head {
+    gap: 6px;
+    justify-content: center;
+  }
+  .scrap-head span {
+    flex-basis: 100%;
+    text-align: center;
+  }
+  .scrap-note .edit-name {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .scrap-note .edit-name input {
+    flex: 1 0 100%;
+  }
+  .memory-cards {
+    gap: 10px 8px;
+  }
+  .memory-slip {
+    font-size: 19px;
+  }
+  .memory-slip small {
+    font-size: 17px;
+  }
+  .book .life-data .scrap-jump {
+    font-size: 19px;
+    padding-inline: 6px;
+  }
+}
+.memory-cards[inert] {
+  opacity: 0.56;
+}
+@media (max-width: 550px) {
+  .book .life-data {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    align-items: center;
+  }
+  .book .life-data .scrap-jump {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}

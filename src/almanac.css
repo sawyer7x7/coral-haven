@@ -1,0 +1,191 @@
+#panel.book[data-page='tides'] {
+  width: 680px;
+}
+.shore-top {
+  display: grid;
+  grid-template-columns: 53% 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.shore-card {
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  box-shadow: 0 2px var(--ink);
+  margin: 0;
+  overflow: hidden;
+}
+.shore-card canvas {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 176/96;
+  image-rendering: pixelated;
+}
+.shore-card figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  text-align: center;
+  justify-content: space-between;
+  background: #313377;
+  color: #fff5da;
+  font: 400 21px/1 var(--display);
+  padding: 6px 11px;
+}
+.sea-times #tide-now {
+  margin-block: 5px;
+}
+.turns {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 11px;
+  padding-block: 9px;
+  margin-block: 10px;
+  border-block: 2px dashed var(--divider);
+  color: var(--pencil);
+  align-items: center;
+}
+.turns b {
+  color: var(--ink);
+  font: 400 23px/0.95 var(--display);
+  text-align: right;
+}
+#bloom-sign {
+  color: var(--berry);
+  font: 400 22px/1.03 var(--display);
+}
+.phase-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 17px;
+}
+.phase-options button.game-btn {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  text-align: left;
+  font-size: 21px;
+  padding: 6px 9px 9px;
+  min-height: 57px;
+}
+.phase-icon {
+  display: block;
+  width: 34px;
+  height: 34px;
+  shape-rendering: crispEdges;
+}
+.lunar-actions {
+  margin-top: 16px;
+}
+.lunar-actions .game-btn {
+  flex: auto;
+}
+@media (max-width: 645px) {
+  .shore-top {
+    gap: 12px;
+    grid-template-columns: 51% 1fr;
+  }
+  .shore-card figcaption {
+    font-size: 18px;
+    padding: 5px 7px;
+  }
+  .sea-times h3 {
+    font-size: 26px;
+  }
+  .turns {
+    gap: 6px;
+    margin-block: 5px;
+    padding-block: 6px;
+    font-size: 14px;
+  }
+  .turns b,
+  #bloom-sign {
+    font-size: 20px;
+  }
+  .phase-options {
+    gap: 7px;
+  }
+  .phase-options button.game-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 19px;
+    text-align: center;
+    gap: 4px;
+    padding-inline: 3px;
+  }
+  .lunar-actions {
+    gap: 7px;
+  }
+  .lunar-actions .game-btn {
+    font-size: 20px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 485px) {
+  .shore-top {
+    display: block;
+  }
+  .shore-card {
+    max-width: 320px;
+    margin: auto;
+  }
+  .sea-times {
+    text-align: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    align-items: center;
+    margin-block: 13px 0;
+  }
+  .sea-times h3 {
+    font-size: 23px;
+  }
+  .book .sea-times #tide-now {
+    font-size: 13px;
+    margin: 0;
+  }
+  .turns {
+    grid-column: 1/-1;
+    grid-template-columns: auto auto auto auto;
+    margin: 0;
+    padding: 7px 0;
+    gap: 4px;
+  }
+  .turns b {
+    font-size: 19px;
+    text-align: center;
+  }
+  #bloom-sign {
+    grid-column: 1/-1;
+  }
+  .phase-options {
+    margin-top: 9px;
+    gap: 6px;
+  }
+  .phase-options button.game-btn {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+    padding: 5px 2px 6px;
+  }
+  .phase-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .lunar-actions {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 359px) {
+  .phase-options button.game-btn {
+    font-size: 16px;
+  }
+  .turns {
+    font-size: 12px;
+  }
+  .turns b {
+    font-size: 17px;
+  }
+}
