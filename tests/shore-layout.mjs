@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { showcase } from './showcase.mjs'
+import { Tank } from '../src/tank.ts'
+import { growWhileAway } from '../src/whileaway.ts'
 
 const b = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
@@ -93,9 +95,25 @@ try {
       if (!problems.has(key)) problems.set(key, [view, r])
     }
   }
-  for (let n = 0; n < 3; n++) {
+  // Capture natural courtship, incubation and arrival in the starter home.
+  // The bigger menus in a completed sanctuary follow a different layout.
+  const t = new Tank()
+  assert(t.establish(14, 0, 'W'.repeat(16)))
+  growWhileAway(t, 3600)
+  assert(t.keeper.purchase('fish15'))
+  t.roster[1].profile.name = 'W'.repeat(16)
+  growWhileAway(t, 220)
+  assert(t.keeper.localLife.court.progress > 0)
+  const pair = t.save()
+  for (let n = 0; n < 180 && !t.keeper.egg; n++) growWhileAway(t, 20)
+  assert(t.keeper.egg)
+  const egg = t.save()
+  growWhileAway(t, 360)
+  assert.equal(t.keeper.newborn, 2)
+  t.roster[2].profile.name = 'W'.repeat(16)
+  const states = [null, null, completed, pair, egg, t.save()]
+  for (let n = 0; n < states.length; n++) {
     if (n === 1) {
-      await p.click('[data-plant="3"]')
       for (const [w, h] of sizes) {
         await p.setViewportSize({ width: w, height: h })
         await p.evaluate(() => document.querySelector('[data-starter="0"]').click())
@@ -124,8 +142,8 @@ try {
       })
       assert.equal(await p.evaluate(() => tank.roster.length), 1)
     }
-    if (n === 2)
-      await p.evaluate((s) => {
+    const install = async () =>
+      p.evaluate((s) => {
         ui.close()
         if (!tank.restore(s)) throw Error('Invalid exhibit snapshot')
         ui.restoreView('')
@@ -134,8 +152,10 @@ try {
         display.render(0.01)
         ui.update(performance.now())
         ui.refresh()
-      }, completed)
+      }, states[n])
+    if (n >= 2 && n !== 5) await install()
     for (const [width, height] of sizes) {
+      if (n === 5) await install()
       await p.setViewportSize({ width, height })
       const { views, bad } = await p.evaluate(
         ({ n, pages }) => {
@@ -183,7 +203,7 @@ try {
               if (pane.x < -1 || pane.right > innerWidth + 1 || pane.y < -1 || pane.bottom > innerHeight + 1)
                 issue(root, 'off-screen', Math.min(pane.y, pane.x, innerHeight - pane.bottom))
               for (const e of list(
-                '#panel button,#panel input,.book-content,.panel-body,.habitation b,.habitation small,.habitation p,.habitation h3'
+                '#panel button,#panel input,.book-content,.panel-body,.habitation b,.habitation small,.habitation p,.habitation h3,.lake-page,.lake-portrait,.court-track,.birth-story,.hatchery h3'
               )) {
                 if (!visible(e)) continue
                 const r = e.getBoundingClientRect()
@@ -205,14 +225,29 @@ try {
               ?.click()
           for (const name of n === 1
             ? pages
-            : ['habitats', 'tanks', 'myfish', 'nursery', 'shelf', 'garden', 'progress', 'home', 'fish']) {
+            : n === 2
+              ? ['habitats', 'tanks', 'myfish', 'nursery', 'shelf', 'garden', 'progress', 'home', 'fish']
+              : n === 3
+                ? ['shop', 'fish', 'myfish', 'weather', 'nursery', 'habitats']
+                : ['nursery']) {
             ui.close()
             ui.selected = tank.fish[0]
             try {
               ui.popup(name)
               ui.refresh()
               audit(name)
+              if (name === 'nursery' && n === 3) {
+                act('lake-auto')
+                audit('Nesting paused')
+                act('lake-auto')
+                act('lake-more')
+                audit('Choose a pair')
+              }
               if (name === 'habitats') {
+                if (n === 1 || n === 3) {
+                  act('lake-more')
+                  audit('Habitat journal')
+                }
                 for (const id of ['Tank room', 'Wildlife', 'Keeper log', 'Habitat']) {
                   act('hab-tab', id)
                   audit(id)
@@ -263,7 +298,7 @@ try {
         },
         { n, pages }
       )
-      note(['opening', 'first', 'late'][n] + '-' + width, bad)
+      note(['opening', 'first', 'late', 'pair', 'egg', 'birth'][n] + '-' + width, bad)
       all.push(views)
     }
   }

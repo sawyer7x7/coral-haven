@@ -1,7 +1,7 @@
 // The six homes are separate ecosystems with a shared, permanent family album.
 // Schools can still visit other scenery without changing a fish's address.
 import { lastTank, vessels } from './journey.ts'
-import { allFinds, fullGarden, newPlace, settled, type Life } from './shallows.ts'
+import { allFinds, fullGarden, newCourt, newPlace, settled, type Life } from './shallows.ts'
 import type { Tank } from './tank.ts'
 import { finishParade } from './parade.ts'
 export const works = [
@@ -31,7 +31,9 @@ export const reserve = vessels.length
 export const homeName = (id: number) => vessels[id]?.name ?? 'Reserve'
 export function findSpace(l: Life, current: number, parents: readonly number[] | null = null) {
   if (!l.single) return current
-  const room = (home: number) => l.places[home] && occupancy(l, home) < vessels[home].capacity
+  const room = (home: number) =>
+    l.places[home] && occupancy(l, home) + Number(l.berth === home) < vessels[home].capacity
+  if (parents && l.berth !== undefined) return l.berth
   // Look for a shared family home first, even if the keeper is elsewhere.
   if (parents) {
     const [a, b] = parents.map((id) => l.addresses[id])
@@ -58,7 +60,7 @@ export function mayMove(s: Life, fish: number, to: number) {
   if (!Number.isInteger(fish) || !Number.isInteger(to) || from === undefined || from === to) return false
   if (from !== reserve && occupancy(s, from) <= 1) return false
   if (to === reserve) return s.single && s.places.length === reserve
-  return !!s.places[to] && occupancy(s, to) < vessels[to].capacity
+  return !!s.places[to] && occupancy(s, to) + Number(s.berth === to) < vessels[to].capacity
 }
 // A direct exchange keeps every bed occupied, even for a lone founder
 // or with all 90 places filled. Check both addresses again on confirmation.
@@ -73,6 +75,13 @@ export function maySwap(l: Life, fish: number, to: number) {
     occupancy(l, to) > 0 &&
     (!!l.places[to] || (to === reserve && l.places.length === reserve))
   )
+}
+export function clearCourt(l: Life, home: number, fish: number) {
+  const c = l.places[home]?.court
+  if (c?.pair?.includes(fish)) {
+    c.pair = null
+    c.progress = 0
+  }
 }
 export function rehouse(t: Tank, fish: number, from: number, to: number, other?: number) {
   const k = t.keeper,
@@ -91,6 +100,8 @@ export function rehouse(t: Tank, fish: number, from: number, to: number, other?:
   )
     return false
   if (k.parade.home && !finishParade(t, true)) return false
+  clearCourt(l, from, fish)
+  if (other !== undefined) clearCourt(l, to, other)
   l.addresses[fish] = to
   if (other !== undefined) l.addresses[other] = from
   for (const id of [from, to]) {
@@ -105,10 +116,11 @@ export function launchHome(t: Tank, id: number, leader: number) {
   const k = t.keeper,
     j = k.journey!,
     l = k.life!
-  l.places.push(newPlace())
+  l.places.push(l.single ? { ...newPlace(), court: newCourt() } : newPlace())
   // The keeper selects the pioneer on the purchase page. During migration
   // existing displays retain their schools.
   const from = l.addresses[leader]
+  clearCourt(l, from, leader)
   l.addresses[leader] = id
   if (!l.single) return
   const previous = j.homes[from]
@@ -125,6 +137,21 @@ export function pioneer(t: Tank, id = -1) {
     f < t.roster.length &&
     (l.addresses[f] === reserve || occupancy(l, l.addresses[f]) > 1)
   if (id >= 0) return eligible(id) ? id : -1
+  // Prefer a descendant for a new home, leaving an established pair
+  // together. A keeper can still pick a different resident.
+  if (l.single) {
+    const founder = t.fish.find(
+      (f) =>
+        l.addresses[f.id] === home &&
+        eligible(f.id) &&
+        f.profile.parents &&
+        !l.places[home].court?.pair?.includes(f.id) &&
+        f.id !== l.nest?.a &&
+        f.id !== l.nest?.b &&
+        !t.keeper.egg?.parents.includes(f.id)
+    )
+    if (founder) return founder.id
+  }
   return (
     t.fish.find((f) => l.addresses[f.id] === home && eligible(f.id))?.id ??
     t.roster.find((f) => eligible(f.id))?.id ??
@@ -137,7 +164,7 @@ export function projectNeeds(t: Tank, id: number) {
   if (!s?.places[id] || !works[id] || s.project.includes(id)) return null
   const [, shells, pearls] = works[id]
   const local = s.places[id].age.reduce((n, _, i) => n + Number(settled(id, s.places[id], i)), 0)
-  const needed = id < 2 ? 1 : id < 4 ? 2 : 3
+  const needed = id < 2 && !s.single ? 1 : id < 4 ? 2 : 3
   return {
     shells,
     pearls,

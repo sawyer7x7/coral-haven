@@ -1,4 +1,4 @@
-import { cameraFee, frameInfo, photograph, takePhoto, type Exposure } from './study.ts'
+import { feeAt, frameInfo, photograph, takePhoto, type Exposure } from './study.ts'
 import { Bank, animalLocation } from './waterside.ts'
 import { animalAt, settled, sites, sizeText } from './shallows.ts'
 import { artHeight } from './coastline.ts'
@@ -174,7 +174,7 @@ class Finder {
     const hint = on
       ? act +
         ' to photograph · ' +
-        (photograph(p, near) ? 'Replaces journal photo' : 'Earn ' + cameraFee[near] + ' shells')
+        (photograph(p, near) ? 'Replaces journal photo' : 'Earn ' + feeAt(this.t, near) + ' shells')
       : this.tried
         ? 'Try a little closer. Aim at any visitor.'
         : 'Tap a visitor or aim with arrows and press Space'

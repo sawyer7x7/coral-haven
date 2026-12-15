@@ -1,3 +1,4 @@
+import { gentle } from './lakeside.ts'
 import { catButtons } from './kitten.ts'
 import { desktopEdition } from './installation.ts'
 import { safe } from './cards.ts'
@@ -83,7 +84,24 @@ function lighting(e: Ecology) {
   )
 }
 
-function weather() {
+function weather(t: Tank) {
+  if (t.keeper.life?.single) {
+    const advanced = !gentle(t) || t.keeper.tier > 0
+    return (
+      header('Lake weather', art('weather')) +
+      `<div class="panel-body">
+    <div data-forecast=""></div>
+    ${t.roster.length > 1 ? navigation('nursery', 'Nursery', 'Fish') : ''}
+    ${navigation('light', 'Light & time of day', 'Sun')}
+    ${advanced ? navigation('tides', 'Moon & tides', 'Moon') + navigation('seasons', 'Seasons', 'Leaf') + navigation('bubble', 'Bubble stone', 'Bubbles') + navigation('wildlife', 'Open water wildlife', 'Waves') : ''}
+    <div class="rule"></div>
+    ${row('surface', 'Water surface', '', 'Waves')}
+    ${advanced ? row('current', 'Current', ' cm/s', 'Wind') : ''}
+    ${row('temp', 'Temperature', '°C', 'Thermometer')}
+    ${option('reduce', 'Disable lightning', 'Keep storm lighting steady.')}
+    </div>`
+    )
+  }
   return (
     header('Weather', art('weather')) +
     `<div class="panel-body">
@@ -173,10 +191,11 @@ function guide(tank: Tank) {
   </div>`
   )
 }
-function settings(e: Ecology, files: ReefFiles) {
+function settings(e: Ecology, files: ReefFiles, lake: boolean) {
   return (
     header('Settings', icon('Settings', 23)) +
     `<div class="panel-body">
+    ${lake ? option('guided', 'Simple menus', 'Introduce activities as the aquarium grows. Turn off to see all tools.') : ''}
     <button class="wide" type="button" data-open="find" aria-keyshortcuts="/">${icon('Focus', 18)}<span>Find in reef</span><kbd>/</kbd></button>
     <div class="section-line"><span>Camera</span><div class="magnify">${tiny('out', 'Minus', 'Zoom out')}<button type="button" data-do="reset" aria-label="Reset view"></button>${tiny('in', 'Plus', 'Zoom in')}</div></div>
     <div class="section-title">Graphics</div>
@@ -395,7 +414,7 @@ export function panelContent(panel: Panel, tank: Tank, files: ReefFiles) {
     case 'light':
       return lighting(tank.eco)
     case 'weather':
-      return weather()
+      return weather(tank)
     case 'bubble':
       return bubbler(tank.eco)
     case 'ecosystem':
@@ -407,7 +426,7 @@ export function panelContent(panel: Panel, tank: Tank, files: ReefFiles) {
     case 'files':
       return backups(files)
     case 'settings':
-      return settings(tank.eco, files)
+      return settings(tank.eco, files, !!tank.keeper.life?.single)
     case 'guide':
       return guide(tank)
     case 'help':

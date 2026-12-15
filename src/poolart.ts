@@ -158,3 +158,47 @@ export const poolArt = [
   small(13, 6),
   ...Array.from({ length: 24 }, (_, j) => guest(j >> 2, j % 4))
 ]
+
+// A single amber egg on two curled leaves. The translucent rim catches
+// surface light. The developing fry only appears late in incubation.
+function roe(stage: number) {
+  const t = new Tile(32, 32)
+  const deep = 0x213c3a,
+    fern = 0x527554,
+    tip = 0x90ad67
+  t.oval(16, 23, 12, 3, deep)
+  t.oval(16, 22, 11, 3, fern)
+  for (const d of [-1, 1]) {
+    const leaf = (n: number, y: number, size: number, light: number) => {
+      const x = 16 + n * d
+      t.poly([x, y, x + size * d, y - size, x + (size - 1) * d, y - 3, x + 3 * d, y + 1], deep)
+      t.line(x, y - 1, x + (size - 2) * d, y - size + 2, light)
+      t.line(x + d, y - 1, x + (size - 2) * d, y - size + 4, fern)
+    }
+    leaf(3, 21, 9, tip)
+    leaf(7, 23, 7, 0xc2b466)
+  }
+  t.oval(15.5, 15, 7.7, 8, 0x634f35)
+  t.oval(15.5, 14.6, 7.4, 7.5, 0xf8d87a)
+  t.oval(15.5, 15, 6.2, 6.5, 0xce7d38)
+  t.oval(16, 14, 6, 6, 0xfba952)
+  t.oval(15, 12, 5, 4, 0xffdc7c)
+  t.oval(15, 16, 4, 3, 0xf9be58)
+  if (stage > 0) {
+    t.path([18, 12, 16, 12, 14, 13, 12, 15, 12, 18, 15, 19, 17, 18], 0x8b4b32)
+    t.oval(17, 13, 2, 2, 0xbe7142)
+    t.oval(18, 13, 1, 1, 0x3e3440)
+    t.pixel(18, 12, 0xffffff)
+  }
+  if (stage === 2) t.path([20, 8, 19, 10, 21, 12, 21, 14, 23, 15], deep)
+  t.path([10, 13, 11, 11, 13, 9, 16, 9], 0xfffada)
+  t.span(11, 13, 11, 0xffffff)
+  t.pixel(20, 17, 0xffefae)
+  t.path([6, 22, 12, 22, 16, 24, 21, 22, 25, 21], tip)
+  t.span(14, 18, 23, 0xccbd65)
+  return t.outline(0x21353a)
+}
+export const firstEgg = firstPool + poolArt.length
+export const nestArt = [roe(0), roe(1), roe(2)]
+export const eggStage = (seconds: number, duration = 32) =>
+  seconds < 12 ? 2 : seconds < duration * 0.42 ? 1 : 0

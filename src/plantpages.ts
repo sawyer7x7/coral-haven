@@ -80,7 +80,8 @@ export function meadowPage(t: Tank) {
       })
       .join('')}</div>` +
     bookNote(
-      'Sea plants clear waste, shelter plankton and add oxygen in daylight. Every new variety earns 15 shells and 10 XP.'
+      'Sea plants clear waste, shelter plankton and add oxygen in daylight. Every new variety earns ' +
+        (k.life?.single ? '4 shells and 4 XP.' : '15 shells and 10 XP.')
     )
   )
 }
@@ -167,7 +168,9 @@ export function cuttingPage(t: Tank, id: number) {
     bookNote(
       found
         ? 'Try any bed. If you swap plants they trade places. All three beds share pollen.'
-        : 'A new cutting is yours to keep. +15 shells and 10 XP when it blooms.'
+        : 'A new cutting is yours to keep. ' +
+            (t.keeper.life?.single ? '+4 shells and 4 XP' : '+15 shells and 10 XP') +
+            ' when it blooms.'
     )
   )
 }

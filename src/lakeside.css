@@ -1,0 +1,575 @@
+/* Quiet mode. Keep the controls that have a job in this chapter. */
+.guided .dock.hud button:is([data-open='light'], [data-open='ecosystem']),
+body.introduce-shop .dock.hud button[data-open='shop'],
+body.introduce-nursery .dock.hud button[data-open='nursery'],
+body.introduce-shore .dock.hud #habitat-key,
+body.introduce-shore .topbar .purse,
+body.introduce-expansion .topbar .tank-hud,
+.guided .topbar .readings :is(i, button[data-open='ecosystem']),
+.guided .topbar .purse :is(i, button[data-open='progress']) {
+  display: none;
+}
+.guided.introduce-expansion .topbar .instruments {
+  margin-left: auto;
+}
+.guided .topbar .purse {
+  padding-inline: 7px;
+}
+.guided .topbar .purse [data-open='shop'] {
+  padding-inline: 4px;
+}
+.guided .topbar .readings {
+  padding-inline: 9px;
+}
+.guided .topbar .readings .now {
+  margin: 0 3px 0 1px;
+}
+.guided .dock.hud button:nth-of-type(1) {
+  margin-left: 0;
+}
+body.guided #first-steps {
+  max-width: min(355px, 68vw);
+  text-align: left;
+}
+body.guided #first-steps span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.guided .brand .identity {
+  align-items: flex-start;
+}
+.guided .topbar .brand .subtitle {
+  gap: 5px;
+}
+.guided .topbar .tank-hud #upgrade-dot {
+  display: none;
+}
+@media (min-width: 1071px) {
+  .guided.waterside .dock.hud {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .guided.waterside .dock.hud button:not(.round) {
+    padding-inline: clamp(11px, 1.14vw, 24px);
+  }
+}
+@media (max-width: 720px) {
+  .guided.waterside .dock.hud {
+    max-width: 560px;
+    width: calc(100% - 22px);
+  }
+  .guided.introduce-nursery .dock.hud {
+    max-width: 438px;
+  }
+  .guided.introduce-shore .dock.hud {
+    max-width: 315px;
+  }
+  body.guided #first-steps {
+    max-width: calc(100vw - 120px);
+  }
+}
+@media (max-width: 450px) {
+  .guided .dock.hud button span {
+    font-size: 16px;
+  }
+  .guided .topbar .purse {
+    padding-inline: 2px;
+  }
+}
+body #panel.book.lake-simple {
+  width: 540px;
+}
+body #panel.book.lake-simple[data-page='home'] {
+  width: 592px;
+}
+body #panel.book.lake-simple[data-page='fish'] {
+  width: 470px;
+}
+body #panel.book.lake-simple[data-page='habitats'] {
+  width: 550px;
+}
+body #panel.book.lake-simple[data-page='myfish'] {
+  width: 510px;
+}
+body #panel.book.lake-simple .book-content {
+  padding: 20px 23px 16px;
+}
+.lake-page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  color: var(--midnight);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.lake-page:not(:first-child) {
+  border-top: 2px solid var(--divider);
+  padding-top: 15px;
+  margin-top: 20px;
+}
+.book .lake-page p,
+.book .birth-story {
+  font: 500 15px/1.46 var(--body);
+  color: var(--pencil);
+  margin: 0;
+}
+.book .lake-page h3 {
+  font: 400 31px/0.98 var(--display);
+  margin: 0;
+}
+.book .lake-page .btn-row {
+  margin: 0;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lake-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.lake-links .game-btn {
+  justify-content: flex-start;
+}
+.lake-links .game-btn:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+  justify-content: center;
+}
+.lake-page .lake-row .cost {
+  flex: none;
+}
+.lake-page .lake-row small {
+  text-align: right;
+}
+.lake-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+.lake-row > div {
+  min-width: 0;
+}
+.lake-row > .game-btn {
+  flex: none;
+}
+.lake-row b,
+.lake-page small {
+  font: 400 22px/1.15 var(--display);
+  color: var(--ocean);
+}
+.lake-page .lake-row > p,
+.lake-page .lake-row p,
+.lake-page .lake-flow p {
+  font-size: 14px;
+  margin-top: 3px;
+}
+.lake-window {
+  height: 135px;
+  position: relative;
+  isolation: isolate;
+  border: 3px solid var(--midnight);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 12px 15px;
+  overflow: hidden;
+  gap: 3px;
+}
+.lake-window canvas,
+.lake-window:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  image-rendering: pixelated;
+  z-index: -1;
+}
+.lake-window:after {
+  content: '';
+  background: linear-gradient(0deg, #122d35e6, transparent 82%);
+}
+.book .lake-window :is(h3, span) {
+  color: #fff1c9;
+  text-shadow: 0 2px #1d3037;
+}
+.lake-more {
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  padding: 6px 7px;
+  gap: 4px;
+  font: 600 14px var(--body);
+}
+.lake-more:hover {
+  text-decoration: underline;
+}
+.lake-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+  gap: 12px;
+  justify-content: center;
+}
+.lake-resident,
+.lake-offer,
+.lake-toggle {
+  background: var(--sheet);
+  border: 2px solid var(--divider);
+  padding: 13px;
+}
+.lake-resident {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--midnight);
+  gap: 4px;
+}
+.lake-page .lake-resident small {
+  font: 500 14px/1.3 var(--body);
+}
+.lake-resident:hover {
+  border-color: var(--green);
+}
+.lake-portrait,
+.lake-fish {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 3px;
+}
+.lake-portrait b {
+  font: 400 27px/1.1 var(--display);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.lake-fish .portrait {
+  width: 154px;
+}
+.lake-fish h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.lake-page .lake-fish .edit-name {
+  width: auto;
+  max-width: 100%;
+}
+.lake-offer {
+  display: grid;
+  grid-template-columns: minmax(54px, 90px) minmax(0, 1fr) auto;
+  text-align: left;
+  gap: 12px;
+  align-items: center;
+}
+.lake-offer .portrait {
+  width: 100%;
+}
+.book .lake-offer h3 {
+  font-size: 26px;
+}
+.book .lake-offer p {
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+.lake-page .patch-row {
+  text-align: left;
+  margin: 0;
+  border: 2px solid var(--divider);
+  background: var(--sheet);
+}
+.lake-page .lake-flow .flow-buttons {
+  margin: 7px 0 6px;
+}
+.lake-couple {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+.lake-page .lake-couple .portrait {
+  width: 124px;
+}
+.lake-couple .lake-portrait:first-child .portrait {
+  transform: scaleX(-1);
+}
+.lake-couple .charm.c-heart {
+  width: 29px;
+  height: 29px;
+}
+.court-track {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--ocean);
+  font: 400 22px/1 var(--display);
+}
+.court-track > span:not(.meter) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.court-track .meter {
+  flex: 1 1 auto;
+  border: 2px solid #768675;
+  background: #ded7bc;
+  box-shadow: none;
+}
+.court-track .meter b {
+  background: #719778;
+  box-shadow: inset 0 2px #96bb88;
+}
+.book p.birth-story {
+  color: var(--green);
+  font-size: 14px;
+}
+.birth-story .icon {
+  vertical-align: middle;
+}
+.lake-forecast {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin-block: 4px 13px;
+}
+.lake-forecast > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  background: #2d4946;
+  border: 1px solid #739489;
+  color: #e5e3c3;
+  padding: 9px 0;
+}
+.lake-forecast > div:first-child {
+  color: #ffe3ac;
+  border-color: #e6c693;
+  background: #3b5650;
+}
+.lake-forecast b {
+  font: 400 24px/1 var(--display);
+}
+.lake-forecast small {
+  font: 500 14px/1.3 var(--body);
+}
+.sky-tip,
+.sky-foot {
+  font: 500 15px/1.45 var(--body);
+  margin: 6px 1px 10px;
+}
+.sky-foot {
+  font-size: 13px;
+  opacity: 0.84;
+}
+@media (max-width: 560px), (max-height: 555px) {
+  body #panel.book.lake-simple .book-content {
+    padding: 12px 10px;
+  }
+  .lake-page {
+    gap: 11px;
+  }
+  .book .lake-page p {
+    font-size: 14px;
+  }
+  .book .lake-page h3 {
+    font-size: 27px;
+  }
+  .lake-offer {
+    grid-template-columns: 68px minmax(0, 1fr);
+    padding: 8px;
+    gap: 5px 12px;
+  }
+  .lake-offer button {
+    grid-column: 1/-1;
+    justify-self: stretch;
+  }
+  .lake-window {
+    height: 110px;
+  }
+  .lake-page .lake-row p,
+  .book .lake-page .lake-flow p {
+    font-size: 13px;
+  }
+  .lake-links {
+    gap: 7px;
+  }
+  .lake-links .game-btn {
+    padding-inline: 5px;
+    line-height: 1.05;
+    white-space: normal;
+  }
+  .lake-toggle {
+    padding: 9px;
+  }
+  .lake-roster {
+    grid-template-columns: repeat(auto-fit, minmax(121px, 1fr));
+    gap: 7px;
+  }
+  .lake-page .patch-row {
+    padding: 8px 6px;
+  }
+  .lake-row {
+    gap: 6px;
+  }
+  .lake-page .lake-couple .portrait {
+    width: 98px;
+  }
+  .court-track {
+    font-size: 19px;
+  }
+  .lake-fish .portrait {
+    width: 126px;
+  }
+}
+@media (max-width: 369px) {
+  .lake-links .game-btn {
+    font-size: 17px;
+  }
+  .lake-links .charm,
+  .lake-links .icon {
+    width: 16px;
+    height: 16px;
+  }
+  .lake-row.lake-toggle {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* The forecast, lighting, and settings share the colors of the window frame. */
+.waterside #panel:not(.book) {
+  --milk: #ffefd0;
+  --gold: #ffda9e;
+  --ink: #14262d;
+  background: #20393dfc;
+  color: var(--milk);
+  box-shadow:
+    0 3px var(--ink),
+    0 -1px var(--ink),
+    2px 0 var(--ink),
+    -2px 0 var(--ink),
+    inset 0 0 0 2px #809a86,
+    0 7px 0 #1123334d;
+}
+.waterside #panel:not(.book) .panel-head {
+  background: #2b4846;
+  box-shadow:
+    inset 0 3px #94aa8c,
+    inset 0 -3px #273f40,
+    inset 3px 0 #79947e,
+    inset -3px 0 #79947e;
+}
+.waterside #panel:not(.book) .panel-body {
+  scrollbar-color: #779282 #1e393b;
+}
+.waterside #panel:not(.book) :is(.tiny, .tiles button, .segments button, .wide, .species) {
+  background: #365553;
+  color: #fff0d3;
+  box-shadow:
+    inset 0 2px #678875,
+    inset 0 -2px #2a4443,
+    0 2px var(--ink);
+}
+.waterside #panel:not(.book) .tiny[data-do='close'],
+.waterside #panel:not(.book) button:not(.tiny):is([aria-pressed='true'], .primary) {
+  color: #203438;
+  background: #e1cd9c;
+  box-shadow:
+    inset 0 2px #fff4cf,
+    inset 0 -2px #b59670,
+    0 2px var(--ink);
+}
+.waterside #panel:not(.book) .tiny[data-do='close'] {
+  background: #fff1cc;
+}
+.waterside #panel:not(.book) .panel-body .rule {
+  background: #557574;
+}
+.waterside #panel:not(.book) .stat {
+  color: #efeed2;
+}
+.waterside #panel:not(.book) :is(.section-title, .stat svg) {
+  color: #c3dfab;
+}
+.waterside #panel:not(.book) :is(.note, .switch-row small, .description, .sky-foot) {
+  color: #d2dfcd;
+  opacity: 1;
+}
+.waterside #panel:not(.book) .switch-row i {
+  border-color: var(--ink);
+  background: #172e32;
+  box-shadow: inset 0 2px #132528;
+}
+.waterside #panel:not(.book) .switch-row i:after {
+  background: #b7c8b6;
+  box-shadow:
+    inset 0 2px #e9efd4,
+    inset 0 -2px #83937e;
+}
+.waterside #panel:not(.book) .switch-row[aria-checked='true'] i {
+  background: #709a73;
+  box-shadow: inset 0 2px #507359;
+}
+.waterside #panel:not(.book) .switch-row[aria-checked='true'] i:after {
+  background: #fcf3d3;
+}
+.waterside #panel:not(.book) button:not(:disabled):hover {
+  filter: brightness(1.14);
+}
+
+.book .birth-story .icon {
+  display: inline-block;
+  vertical-align: -3px;
+  margin-right: 3px;
+}
+.book .hatchery .tank-tile.lake-nest {
+  position: relative;
+  isolation: isolate;
+  height: clamp(114px, 23vh, 204px);
+  overflow: hidden;
+  background: #32525a;
+  gap: clamp(5px, 1.4vw, 24px);
+}
+.book .tank-tile.lake-nest .nest-window {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  image-rendering: pixelated;
+  object-fit: cover;
+  object-position: 50% 84%;
+}
+.book .tank-tile.lake-nest::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #09242536, #091e283e);
+  z-index: -1;
+}
+.book .nest.lake-nest .portrait {
+  transform: translateY(-7%);
+  width: 28%;
+  filter: drop-shadow(0 4px 0 #0d222747);
+}
+.book .lake-nest .egg-shake {
+  position: relative;
+  top: 25%;
+  animation: drift 3.5s steps(5) infinite;
+}
+.book .lake-nest .egg-shake[data-stage='2'] {
+  animation: flutter 0.78s steps(3) infinite alternate;
+}
+.book .lake-nest .roe {
+  width: clamp(48px, min(18vw, 10vh), 88px);
+  height: auto;
+}

@@ -204,16 +204,41 @@ function sky(g: Pen, L: Shore, t: number, e: BankLight, aurora: boolean) {
     g.globalAlpha = clamp(v)
     stamp(g, 0, y, c, w, h)
   }
+  // Light penetrates the water progressively. A stepped falloff keeps the
+  // shore and its reflection together at blue hour without a flat horizon.
+  const veil = (color: string, strength: number, top: number, depth: number) => {
+    if (strength < 0.003) return
+    wash(color, strength, 0, top)
+    const layers = 18,
+      strip = depth / layers
+    for (let i = 0; i < layers; i++) {
+      const v = (i + 0.5) / layers
+      wash(color, strength * (1 - v * v * (3 - 2 * v)), top + i * strip, strip)
+    }
+  }
   g.globalCompositeOperation = 'multiply'
-  wash('#7485a7', cloud * 0.6)
+  wash('#7c8ea6', cloud * 0.56)
   wash('#fca885', dusk * 0.63)
-  wash('#364985', (1 - daylight) * 0.86)
-  wash('#262b68', night * 0.45, 0, meniscus)
+  wash('#354b7a', (1 - daylight) * 0.82)
+  veil('#262d63', night * 0.41, horizon, 144)
   g.globalCompositeOperation = 'source-over'
   wash('#2e375e', night * 0.16)
-  wash('#fa8a43', dusk * 0.14, 0, 130)
-  if (dusk > 0.1) {
-    for (let i = 0; i < 8; i++) wash('#ffcb74', 0.027 * dusk, 13 + i * 4, 57 - 6 * i)
+  veil('#ff974e', dusk * 0.17, 66, 180)
+  if (dusk > 0.04) {
+    // The last light follows the same path as the morning reflection.
+    for (let j = 0; j < 16; j++) {
+      const span = round((55 + j * min(w * 0.029, 21)) * (1 - 0.18 * cloud))
+      const a = dusk * (1 - cloud * 0.77)
+      g.globalAlpha = 0.023 * a
+      stamp(g, sunset - span, 20 - j, '#ffc875', 2 * span, 34 + 2 * j)
+      g.globalAlpha = 0.016 * a
+      stamp(g, sunset - floor(span * 0.42), horizon + 4 + j * 2, '#ffc777', round(span * 0.84), 95 - j * 4)
+    }
+    for (let j = 0; j < 45; j++) {
+      g.globalAlpha = 0.47 * dusk * (1 - cloud * 0.9) * clamp(0.7 + 0.3 * cos(j + t))
+      const x = sunset + sin(j * 17.3) * j * 0.76 + cos(t * 1.3 + j) * 5
+      stamp(g, x, 89 + j * 1.12, '#ffd986', 1 + (j % 9))
+    }
   }
   if (night > 0.06) {
     const r = random(6005)
@@ -300,6 +325,21 @@ function sky(g: Pen, L: Shore, t: number, e: BankLight, aurora: boolean) {
     }
   }
   if (rain > 0.06) {
+    // Soft mist crosses the far bank before the raindrops hit the water.
+    g.globalAlpha = rain * 0.079
+    for (let j = 0; j < 8; j++) {
+      const x = ((j * 0.377 + t * 0.0021) % 1) * w
+      g.globalAlpha = 0.039 * rain * (1 - night * 0.62)
+      for (let n = 0; n < 5; n++)
+        stamp(
+          g,
+          x - w * 0.145 + n * 7,
+          horizon - 13 + round(4 * sin(j * 11 + t * 0.13)) + n * 2,
+          '#d9e6de',
+          Math.max(2, round(w * 0.29) - n * 14),
+          5
+        )
+    }
     g.globalAlpha = rain * 0.44
     for (let j = 0; j < w * 0.22; j++) {
       const x = (w + j * 16.3511 - ((t * 26) % w)) % w,
@@ -310,7 +350,24 @@ function sky(g: Pen, L: Shore, t: number, e: BankLight, aurora: boolean) {
         stamp(g, x, y, '#ddebeb', 1, 3)
         stamp(g, x - 1, y + 3, '#ddebeb', 1, 3)
       }
-      if (j % 5 === 0) stamp(g, x, 99 + ((j * 3.78) % 29), '#ddebeb', round(4 + 3 * sin(7 * t + j)))
+    }
+    for (let j = 0; j < w * 0.046; j++) {
+      const p = t * (1.5 + (j % 5) * 0.16) + j * 7.19,
+        a = p % 1
+      const x = w * (0.13 + 0.74 * ((0.31215 * j + floor(p) * 0.61803) % 1))
+      const y = horizon + 11 + round((j * 16.87 + floor(p) * 11) % 34)
+      const size = round(1 + a * (3 + (j % 8)))
+      g.globalAlpha = rain * 0.48 * (1 - a)
+      stamp(g, x - size, y, '#dae9e4', 1 + floor(size * 0.69))
+      stamp(g, x + size * 0.47, y, '#dae9e4', 1 + floor(size * 0.55))
+      if (a < 0.16) {
+        stamp(g, x - 2, y - 3, '#f9f7db')
+        stamp(g, x + 1, y - 2, '#f9f7db', 1, 2)
+      } else {
+        g.globalAlpha *= 0.61
+        stamp(g, x - size * 0.61, y + 1, '#0d3842', size + 1)
+        stamp(g, x - size * 0.51, y - 1, '#cedcdd', size)
+      }
     }
   }
   if (e.flash > 0.008) wash('#e7e8f9', e.flash * 0.34)
@@ -401,16 +458,38 @@ export class Bank {
     }
 
     if (k?.heron ?? room?.album?.length === 4) wader(g, building + (built ? 42 : 17) * pierSide, pierSide, t)
-    const strength = 1 + (e?.wind ?? 0.1) * 1.25
+    const strength = 0.81 + (e?.wind ?? 0.1) * 0.85
+    const inset = round(min(w * 0.18, 170))
     for (let j = horizon + 3; j <= meniscus + 24; j++) {
       const s = round(strength * (1.4 * sin(t * 1.7 + j * 1.68) + sin(t * 2.27 - j * 0.61)))
-      if (s !== 0) g.drawImage(this.base, 3, j, w - 6, 1, 3 + s, j, w - 6, 1)
+      if (s !== 0) g.drawImage(this.base, inset, j, w - 2 * inset, 1, inset + s, j, w - 2 * inset, 1)
     }
     for (let j = 0; j < 92; j++) {
       const x = sunset + sin(j * 22.27) * j * 0.7 + sin(1.6 * t + j) * 6,
         y = 86 + ((j * 17.139 + t * 0.94) % 41)
       g.globalAlpha = 0.24 + 0.24 * cos(2.7 * t + j * 0.69)
       stamp(g, x, y, '#ffefc6', 1 + (j % 10))
+    }
+    g.globalAlpha = 1
+    // Small moving caustics run out below the reflection and catch on
+    // the sand. The rhythm is shared with the wind-driven surface.
+    for (let j = 0; j < w * 0.054; j++) {
+      const speed = t * (0.43 + (j % 4) * 0.094) + j * 2.28
+      const x = w * (0.19 + 0.62 * ((j * 0.569571) % 1)) + 13 * sin(speed)
+      const y = meniscus + 7 + ((j * 21.51) % 39) + sin(j + t) * 1.7
+      const shimmer = clamp(0.5 + 0.5 * sin(speed * 2))
+      g.globalAlpha = shimmer * 0.19
+      stamp(g, x, y, '#fffee0', round(3 + 7 * shimmer + (j % 10)))
+      if (j % 2 === 0) {
+        g.globalAlpha = shimmer * 0.136 * (1 - (e?.night ?? 0))
+        stamp(
+          g,
+          w * (0.39 + 0.22 * ((0.0677 * j) % 1)) + sin(speed) * 16,
+          432 + 13 * sin(j * 53 + t * 0.04),
+          '#fff8bb',
+          round(2 + 3 * shimmer)
+        )
+      }
     }
     g.globalAlpha = 1
     if (room) {

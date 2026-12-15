@@ -1,4 +1,4 @@
-import { firstPool } from './poolart.ts'
+import { firstPool, firstEgg, eggStage } from './poolart.ts'
 import { screenPalette } from './glass.ts'
 import { canCross, canTend, careWait, plants, patches } from './meadow.ts'
 import { joints } from './stalk.ts'
@@ -552,23 +552,25 @@ export class Particles {
       badge(u + (0.02 * narrow) / a, v - 0.026 * narrow, item.z + 0.12, 0.015 + 0.007 * swing, 15)
     }
     this.egg.r = 0
-    if (tank.keeper.egg) {
-      const left = tank.keeper.egg.due - tank.keeper.time
+    const egg = tank.keeper.egg
+    if (egg && (!egg.nestStory || egg.nestStory.home === tank.keeper.journey?.current)) {
+      const left = egg.due - tank.keeper.time
       const height =
         Math.min(this.dockTop - 0.079 * narrow, 0.76) - 0.006 * narrow * Math.sin(t * (left < 8 ? 8 : 3))
       const nest = fromScreen(0.609, height, this.egg.z, a)
       this.egg.x = nest.x
       this.egg.y = nest.y
       this.egg.r = 0.049 * viewHeight(this.egg.z) * narrow
-      badge(0.609, height, 5.46, 0.112, left < 12 ? 44 : 43)
+      if (nature) badge(0.609, height, 5.46, 0.091, firstEgg + eggStage(left, egg.duration))
+      else badge(0.609, height, 5.46, 0.112, left < 12 ? 44 : 43)
       const phase = (t * 0.66) % 1
       badge(
         0.609 + (0.041 * Math.sin(t * 3.7) * narrow) / a,
         height - narrow * (0.033 + 0.066 * phase),
         5.49,
-        0.032,
+        nature ? 0.016 : 0.032,
         15,
-        Math.sin(phase * Math.PI)
+        Math.sin(phase * Math.PI) * (nature ? 0.57 : 1)
       )
     }
     for (const [i, f] of this.friends.entries()) {

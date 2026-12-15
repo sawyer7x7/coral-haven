@@ -1,3 +1,5 @@
+import { eggSeconds, parentRest } from './courtship.ts'
+import { familyGoal } from './journey.ts'
 import { exhibited } from './exhibits.ts'
 import { specimen } from './waterside.ts'
 import { pioneer, occupancy, works } from './estates.ts'
@@ -92,7 +94,16 @@ function tools(t: Tank) {
       const next = g.stages[rank],
         price = g.prices[rank]
       const locked = !done && k.tier < next
-      const info = done ? 'Fully upgraded' : g.amount(rank + 1)
+      const amount = (n: number) =>
+        !k.life?.single || i === 2
+          ? g.amount(n)
+          : i === 0
+            ? 2 + n + ' base shells per minute'
+            : eggSeconds(n) / 60 +
+              ' min to hatch · ' +
+              (parentRest(n) / 60 - Number(k.life.project.includes(1)) * 5) +
+              ' min rest'
+      const info = done ? 'Fully upgraded' : amount(rank + 1)
       const lights = g.prices.map((_, n) => '<i class="' + (n < rank ? 'lit' : '') + '"></i>').join('')
       const buy = done
         ? '<strong class="tool-max">' + motif('tick') + 'Max</strong>'
@@ -108,7 +119,7 @@ function tools(t: Tank) {
             )
       return `<section class="tool-row"><div>${pictures[i]}</div>
       <div class="tool-spec"><h3>${g.name}<span class="tool-rank" aria-label="Rank ${rank} of 3">${lights}</span></h3>
-      <p>${g.amount(rank)}</p><span>${done ? '' : icon('ChevronRight', 15)}${info}</span></div>
+      <p>${amount(rank)}</p><span>${done ? '' : icon('ChevronRight', 15)}${info}</span></div>
       <div class="tool-buy">${buy}${!done && !locked && price > k.shells ? '<small>Need ' + (price - k.shells) + ' more</small>' : ''}</div></section>`
     })
     .join('')}</div>
@@ -183,6 +194,18 @@ function steps(t: Tank, id: number, leader = -1) {
                     ? 'Choose the first resident. The others stay in their home tanks.'
                     : 'A new display for your collection.'
   }
+  if (one && next) {
+    const i = goals.findIndex((g) => g.now < g.target)
+    help =
+      [
+        k.egg
+          ? 'An egg will hatch on its own.'
+          : 'Let fish nest naturally, choose a pair or adopt another fish.',
+        'Visit ' + vessels[id - 1].name + ' to explore each habitat and help the wildlife settle.',
+        'Visit Habitats to restore the ' + works[life.project.length][0].toLowerCase() + '.',
+        'Your lake earns ' + k.perMinute + ' shells a minute.'
+      ][i] ?? 'Choose the first resident. The others stay in their home tanks.'
+  }
   const upgrade = next
     ? btn(
         'tank-buy',
@@ -208,7 +231,7 @@ export function tankBook(t: Tank, files: Aquariums, id: number, gear: boolean, l
     const free = files.freeSlot
     return `<div class="classic-invite"><div class="tank-print">${tinyTank(0, true)}</div>
    <h3>Start a new aquarium</h3>
-   <p>Your current aquarium is fully furnished. Plant an empty tank, choose one fish and grow a six-tank sanctuary in a separate save.</p>
+   <p>Your current aquarium is fully furnished. Choose one fish and grow a six-tank sanctuary in a separate save.</p>
    <div class="btn-row">
    ${
      open
@@ -270,7 +293,7 @@ export function tankBook(t: Tank, files: Aquariums, id: number, gear: boolean, l
     ${btn('jump', 'My fish', 'myfish', 'game-btn')}</div>
     </div>`
     : steps(t, id, leader)
-  const needs = t.roster.length < v.residents
+  const needs = t.roster.length < (k.life?.single ? familyGoal(id) : v.residents)
   const select = owned ? 'Owned' : k.tier + 1 === id ? 'Next tank' : 'Tank ' + (id + 1)
   const label = current ? 'Here now' : select
   const claims = k.ready.length

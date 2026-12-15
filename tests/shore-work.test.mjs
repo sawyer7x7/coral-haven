@@ -13,7 +13,7 @@ import { suggest, openExhibit } from '../src/exhibits.ts'
 for (const [i, name] of ['Miso', 'Pip', 'Maple'].entries()) {
   test('a hands-on first session for ' + name + ' can fund restoration, an exhibit and a second tank', () => {
     const t = new Tank([16 / 9, 21 / 9, 0.55][i])
-    a.ok(t.establish(starters[i], 1, name))
+    a.ok(t.establish(starters[i], 0, name))
     const k = t.keeper,
       l = k.life,
       p = l.places[0],
@@ -39,14 +39,19 @@ for (const [i, name] of ['Miso', 'Pip', 'Maple'].entries()) {
     mark('guide')
     // Fish first, then choose their partner from the shop. The default
     // second name never duplicates the name suggested in the opening.
+    a.equal(k.purchase(offer.id), null, 'exploration alone cannot pay for a companion')
+    while (k.shells < offer.price && k.time < 1800) t.advance(20)
+    a.ok(k.time > 180, 'a fish takes a few minutes of savings')
     a.ok(k.purchase(offer.id)?.adopted)
     a.notEqual(t.roster[1].profile.name, founder.profile.name)
-    a.ok(k.start(founder, t.roster[1]))
-    mark('egg')
+    if (i === 1) {
+      a.ok(k.start(founder, t.roster[1]))
+      mark('egg')
+    } else mark('natural pair')
     a.ok(k.tend(0))
-    for (let j = 1; j <= 720; j++) {
+    for (let j = 1; j <= 7200; j++) {
       t.advance(1)
-      if (j === 5 && k.egg) k.cuddle()
+      if (j === 5 && k.egg) a.equal(k.cuddle(), false)
       if (j > 1 && t.roster.length === 3 && !times.some(([label]) => label === 'family')) mark('family')
       for (const site of allFinds(l))
         if (site < 4 && !photograph(p, site)) {
@@ -74,7 +79,8 @@ for (const [i, name] of ['Miso', 'Pip', 'Maple'].entries()) {
     a.ok(p.exhibit)
     a.ok(shotCount(l) >= 1)
     a.equal(k.tier, 1)
-    a.equal(k.time < 750, true)
+    a.ok(k.time >= 1800 && k.time < 8000)
+    a.equal(t.roster[2].profile.nestStory.natural, i !== 1)
     a.ok(isSave(t.save()))
     const old = JSON.parse(t.serialize())
     const restore = new Tank()
@@ -121,7 +127,7 @@ test('the lake keeps toys and stars in reach, even when a player taps the sky', 
 test('photos preserve observations and reject invalid frames in an imported save', () => {
   const t = new Tank()
   t.establish(0, 1, 'June')
-  t.advance(44)
+  t.advance(70)
   const p = t.keeper.localLife
   a.ok(takePhoto(t, frameInfo(t, 0, 960), 0))
   const old = JSON.parse(t.serialize())

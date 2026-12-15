@@ -321,11 +321,31 @@ export function lesson(t: Tank, index: number) {
   const c = chapters[index]
   const steps = [...c.steps]
   const l = t.keeper.life
+  if (l?.single && index === 2) {
+    steps[0] = [
+      'Collect shells',
+      'Your lake earns two shells a minute at first. A shell basket adds one per rank. The pier adds two more. Each new level unlocks items and gives five shells.'
+    ]
+    steps[5] = [
+      'Open another tank',
+      'Press K to check your progress. Grow your family, settle the three habitats of the newest tank and restore the shoreline in each home. Then spend your savings on the next tank.'
+    ]
+  }
+  if (l?.single && index === 3) {
+    steps[1] = [
+      'Watch the forecast',
+      'Weather changes by itself, even if you hold the light at a favorite hour. Clear skies help seagrass, rain stirs the shell bank and clouds help the glow garden. Storms pause courtship.'
+    ]
+    steps[3] = [
+      'Watch the seasons',
+      'Open Lighting, then Seasons. Follow the lake calendar, use local months or hold a favorite season. Try the four Clover mill previews in the shop.'
+    ]
+  }
   if (l && index === 0) {
     if (l.single)
       steps[3] = [
         'Find your first pair',
-        'Feed your fish and plant a free coral in the garden. In Nursery choose Find a partner to see a match in the shop. Then breed one egg for free or start a repeating nest.'
+        'Feed your fish and plant a free coral. Explore the seagrass together. Save for a second adult of the same species in the shop. They can start a family on their own.'
       ]
     steps.push([
       'Lead a guided swim',
@@ -351,10 +371,32 @@ export function lesson(t: Tank, index: number) {
         'Choose a first resident when you expand. The others stay at home. In the Tank room, select a fish count to move a resident. Keep at least one in each tank. Visiting schools never change their permanent address.'
       ])
   }
+  if (l?.single && c.steps[0][0] === 'Pick two parents') {
+    steps[0] = [
+      'A natural nest',
+      'Two unrelated adults of one species can pair up in their home tank. They need healthy water, a tank big enough for their species and two open places. They always leave one free.'
+    ]
+    steps[1] = [
+      'Wait for their weather',
+      'Pairs bond faster in their favorite weather and lay an egg when it arrives. Storms pause them. One nursery serves all your tanks, even while you’re away.'
+    ]
+    steps.splice(
+      2,
+      0,
+      [
+        'Welcome a baby',
+        'An egg takes six minutes in favorite weather or eight otherwise. A nest lamp shortens the wait. Fry grow up in 24 minutes. Parents rest for up to 32 minutes.'
+      ],
+      [
+        'Choose a pair',
+        'Open Nursery to pause natural nesting in one tank or choose the parents. A chosen pair can use the last space in any tank they share. You can start their egg in any calm weather.'
+      ]
+    )
+  }
   if (l && c.steps.some(([title]) => title === 'Pick two parents'))
     steps.push([
       'Keep a nest',
-      'Let them nest starts a family that grows with you. The pair rests when you reach the next tank’s population goal. Stopping the nest leaves the current egg safe.'
+      'Choose “Let them nest” for a repeating pair. They rest when you reach the next tank’s population goal. Stopping the nest leaves the current egg safe.'
     ])
   return `<div class="paper-title">${sticker(t, index)}<div><small>Coral Haven · ${index + 1} / ${chapters.length}</small><h3>${c.title}</h3></div>
  ${btn('contents', motif('album') + 'Index', '', 'game-btn', false, 'aria-label="Handbook index"')}</div>

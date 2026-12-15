@@ -7,6 +7,7 @@ import { isSave } from '../src/saves.ts'
 import { vessels } from '../src/journey.ts'
 import { buildProject, completeSanctuary, residents } from '../src/estates.ts'
 import { growWhileAway } from '../src/whileaway.ts'
+import { setNatural } from '../src/courtship.ts'
 import { allFinds } from '../src/shallows.ts'
 
 export function sanctuary() {
@@ -24,6 +25,7 @@ export function sanctuary() {
     assert(result?.adopted, 'Adopting fish ' + id + ' at tier ' + k.tier + ' with ' + k.shells + ' shells')
     return result.adopted
   }
+  growWhileAway(t, 3600)
   const partner = buy(1)
   assert(k.tendNest(0, partner.id))
   growWhileAway(t, 3600)
@@ -36,13 +38,16 @@ export function sanctuary() {
     [5, 4, 2],
     [15, 16, 17, 18],
     [11, 10, 19, 17, 12],
-    [7, 5, 2, 4, 6, 7],
+    [7, 5, 2, 4, 6, 7, 8, 3],
     [13, 15, 9, 3, 5, 18, 14]
   ]
   for (const [i, spec] of offerings.entries()) {
     assert.equal(k.journey.current, i)
+    // Keep these particular exhibit lineups stable. Separate tests play
+    // an unattended campaign with natural families enabled.
+    assert(setNatural(t, i, false))
     k.localLife.focus = [2, 1, 0, 3, 0, 1][i]
-    growWhileAway(t, (i === 2 || i === 3 ? 72 : 8) * 3600)
+    growWhileAway(t, [10, 20, 312, 72, 72, 72][i] * 3600)
     assert.equal(allFinds(k.life).length, (i + 1) * 4)
     assert(buildProject(t, i))
     for (const offer of spec) buy(offer)

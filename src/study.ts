@@ -22,7 +22,9 @@ export type Exposure = {
   light: number[]
   size: number
 }
-export const cameraFee = [18, 30, 45, 75]
+export const cameraFee = [6, 12, 18, 25]
+export const feeAt = (t: Tank, site: number) =>
+  t.keeper.life?.single ? cameraFee[site] : [18, 30, 45, 75][site]
 const bounds = (n: number, max: number, min = 0) => Number.isInteger(n) && n >= min && n < max
 export function validPhotos(p: PlaceLife, i: number) {
   if (p.album === undefined) return true
@@ -97,7 +99,7 @@ export function takePhoto(t: Tank, frame: Exposure, site: number) {
   p.album = album
   const before = k.shells
   if (first) {
-    k.reward(cameraFee[site], 10 + site * 5)
+    k.reward(feeAt(t, site), l.single ? 4 + site * 2 : 10 + site * 5)
     k.settle()
   } else k.version++
   return { earned: k.shells - before, complete: first && album.length === 4 }

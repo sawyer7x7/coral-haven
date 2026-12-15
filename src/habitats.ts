@@ -1,3 +1,4 @@
+import { affinities, chosenHere, courtReport } from './courtship.ts'
 import { finderPage, paintField, type FieldView } from './fieldcamera.ts'
 import { photograph, shotCount } from './study.ts'
 import { exhibitPanel, paintStudio, type Studio } from './curator.ts'
@@ -19,7 +20,7 @@ import {
   animalAt,
   homeNames
 } from './shallows.ts'
-import { vessels, tankPrice } from './journey.ts'
+import { vessels, tankPrice, familyGoal } from './journey.ts'
 import {
   reserve,
   homeName,
@@ -156,7 +157,7 @@ function garden(t: Tank, v: HabitatView) {
       }
     </div>
     <div class="wild-data">
-      <div class="hab-title"><h3>Current</h3><strong>${rewards[p.focus]}</strong></div>
+      <div class="hab-title"><h3>Current</h3><strong>${l.single ? rewards[p.focus].replace('+2', '+1') : rewards[p.focus]}</strong></div>
       <div class="flow-buttons">${currents.map((s, i) => btn('hab-flow', s, i, '', false, pushed(i === p.focus))).join('')}</div>
       <p>${direction[p.focus]}</p>
       <div class="hab-title guide-line"><h3>Explore</h3>${guide}</div>
@@ -164,7 +165,7 @@ function garden(t: Tank, v: HabitatView) {
     </div>
   </section>
   <div class="hab-info">
-    <p>${p.friend.every((id) => id >= 0) ? 'All three corners have a guide. Open water now attracts its visitor 50% faster.' : 'Explore once with a fish to help that corner grow 50% faster. You’ll earn 8 shells and 8 XP.'}</p>
+    <p>${p.friend.every((id) => id >= 0) ? 'All three corners have a guide. Open water now attracts its visitor 50% faster.' : 'Explore once with a fish to help that corner grow 50% faster. You’ll earn ' + (l.single ? '3 shells and 3 XP.' : '8 shells and 8 XP.')}</p>
     ${btn('jump', 'Tank upgrades', 'tanks', 'game-btn')}</div>`
 }
 function rack(t: Tank) {
@@ -180,6 +181,22 @@ function rack(t: Tank) {
         locked = i >= count,
         here = i === current
       const ready = l.places[i]?.age.reduce((n, _, j) => n + Number(settled(i, l.places[i], j)), 0)
+      const court = l.places[i]?.court
+      const livePair = court?.on && court.pair
+      const nesting =
+        l.berth === i
+          ? 'An egg is warming'
+          : chosenHere(l, i)
+            ? 'Chosen pair'
+            : livePair && place.capacity - n >= 2
+              ? t.eco.sky === 'Storm'
+                ? 'Sheltering'
+                : (court.progress >= 1 ? 'Ready' : 'Bonding') +
+                  ' · ' +
+                  affinities[t.roster[livePair[0]].kind].weather
+              : court?.on === false
+                ? 'Nesting paused'
+                : ''
       const text = locked
         ? count === i
           ? 'Next tank'
@@ -193,8 +210,8 @@ function rack(t: Tank) {
       const word = locked ? 'tank-next' : 'hab-visit'
       return `<div class="tank-slot${here ? ' tank-here' : ''}${locked ? ' tank-future' : ''}">
       ${btn(word, film(i) + '<span>' + tag + '</span>', i, 'tank-window', false, 'aria-label="' + (locked ? 'Preview ' : 'View ') + place.name + '"')}
-      <div><b>${place.name}</b><small>${text}</small></div>
-      ${locked ? btn('tank-next', 'Lv. ' + place.level + ' · ' + cost(tankPrice(k, i)), i, 'move-button', false, 'aria-label="See ' + place.name + ' unlock requirements"') : btn('hab-house', n + ' / ' + place.capacity + icon('ChevronRight', 12), i, 'move-button', false, 'aria-label="Manage ' + place.name + ' residents"')}
+      <div><b>${place.name}</b><small>${nesting || text}</small></div>
+      ${locked ? btn('tank-next', (l.single ? familyGoal(i) + ' fish' : 'Lv. ' + place.level) + ' · ' + cost(tankPrice(k, i)), i, 'move-button', false, 'aria-label="See ' + place.name + ' unlock requirements"') : btn('hab-house', n + ' / ' + place.capacity + icon('ChevronRight', 12), i, 'move-button', false, 'aria-label="Manage ' + place.name + ' residents"')}
     </div>`
     })
     .join('')
@@ -384,13 +401,18 @@ function notes(t: Tank) {
   const option = (key: 'collect' | 'away' | 'natural', name: string, text: string) =>
     `<div class="care-line"><div><strong>${name}</strong><p>${text}</p></div>${btn('hab-setting', l[key] ? 'On' : 'Off', key, 'game-btn', false, pushed(l[key]) + ' aria-label="' + name + '"')}</div>`
   const pair = l.nest
+  const home = k.journey!.current
+  const mode = l.single ? 'Natural nesting · ' + (l.places[home].court?.on ? 'On' : 'Off') : 'Nest is quiet'
+  const advice = l.single
+    ? courtReport(t, home).message
+    : 'Choose two unrelated adults in the nursery to start a nest. It never spends supplies.'
   return `<section class="ledger">
     <div class="last-return">${recent}</div>
     ${option('away', 'Time away', 'Eggs, fish and wildlife grow while you’re gone. Shells, XP income and pearls accrue at a quarter of the open rate.')}
     ${option('collect', 'Gather automatically', 'Bank milestones and guest gifts, and gather ripe pearls. Shopping and construction always wait for you.')}
     ${option('natural', 'Lakeside artwork', 'Show the detailed fish and a view above the water. Other scenes keep their own landscape.')}
-    <div class="care-line"><div><strong>${pair ? 'Nesting · ' + nameOf(t.roster[pair.a]) + ' + ' + nameOf(t.roster[pair.b]) : 'Nest is quiet'}</strong>
-     <p>${pair ? 'Raises one egg at a time up to ' + k.familyLimit + ' fish. Stopping the nest keeps your current egg.' : 'Choose two unrelated adults in the nursery to start a nest. It never spends supplies.'}</p></div>
+    <div class="care-line"><div><strong>${pair ? 'Nesting · ' + nameOf(t.roster[pair.a]) + ' + ' + nameOf(t.roster[pair.b]) : mode}</strong>
+     <p>${pair ? 'Raises one egg at a time up to ' + k.familyLimit + ' fish. Stopping the nest keeps your current egg.' : advice}</p></div>
       ${pair ? btn('nest-stop', 'Stop nesting', '', 'game-btn') : btn('jump', 'Nursery', 'nursery', 'game-btn')}</div>
       <div class="hab-info">${btn('jump', 'Coral garden', 'garden', 'game-btn')}${btn('jump', 'Saves', 'shelf', 'game-btn')}${btn('jump', 'Goals', 'progress', 'game-btn')}</div>
   </section>`

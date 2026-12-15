@@ -43,7 +43,6 @@ try {
   const p = await start(page)
   const one = await get(p, '[data-offline]')
   a.equal(await p.evaluate(() => localStorage.length), 0)
-  await p.click('[data-plant="1"]')
   await p.click('[data-starter="1"]')
   await p.fill('#founder-name', 'LittleConifer')
   await p.click('#land [type=submit]')

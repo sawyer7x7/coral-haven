@@ -24,7 +24,8 @@ function opaque(r: number, g: number, b: number) {
   channels[3] = 255
   return native[0]
 }
-const outline = opaque(28, 23, 78)
+const outline = opaque(28, 23, 78),
+  reedInk = opaque(24, 41, 44)
 
 function pixels(t: T.Texture): MapData {
   const image = t.image as HTMLCanvasElement
@@ -513,13 +514,20 @@ export class Software {
       if (traits) {
         const weight = [0.32, 0.68, 1, 1, 1, 1, 1][i],
           amount = [0, 0, 0, 0.45, 0.78, 1, 1][i]
-        r = mix(29, mix(color.r, tip.r, amount) * 255, weight)
-        g = mix(24, mix(color.g, tip.g, amount) * 255, weight)
-        b = mix(82, mix(color.b, tip.b, amount) * 255, weight)
+        const lake = this.tank.keeper.natural
+        r = mix(lake ? 24 : 29, mix(color.r, tip.r, amount) * 255, weight)
+        g = mix(lake ? 41 : 24, mix(color.g, tip.g, amount) * 255, weight)
+        b = mix(lake ? 44 : 82, mix(color.b, tip.b, amount) * 255, weight)
         if (i === 6) {
           r = mix(r, 255, 0.54)
           g = mix(g, 255, 0.54)
           b = mix(b, 226, 0.54)
+        }
+        if (lake) {
+          const y = 0.33 * r + 0.54 * g + 0.13 * b
+          r = mix(mix(r, y, 0.31), 59, 0.14)
+          g = mix(mix(g, y, 0.31), 96, 0.14)
+          b = mix(mix(b, y, 0.31), 93, 0.14)
         }
       } else {
         const c = [0x141b52, 0x141b52, 0x07486a, 0x008780, 0x1bbfa8, 0x54e880, 0xceff72][i]
@@ -560,15 +568,16 @@ export class Software {
       d = this.depth,
       w = this.w
     const frame = this.packed
+    const edge = this.tank.keeper.natural ? reedInk : outline
     // Only visit pixels covered by coral. Fish depth can change each frame.
     for (let n = 0; n < this.inkCount; n++) {
       const i = this.edges[n],
         depth = z[i]
       if (i < w || i >= z.length - w) continue
-      if (d[i - w] + 0.003 < depth) frame[i - w] = outline
-      if (d[i + w] + 0.003 < depth) frame[i + w] = outline
-      if (d[i - 1] + 0.003 < depth && i % w !== 0) frame[i - 1] = outline
-      if (d[i + 1] + 0.003 < depth && (i + 1) % w !== 0) frame[i + 1] = outline
+      if (d[i - w] + 0.003 < depth) frame[i - w] = edge
+      if (d[i + w] + 0.003 < depth) frame[i + w] = edge
+      if (d[i - 1] + 0.003 < depth && i % w !== 0) frame[i - 1] = edge
+      if (d[i + 1] + 0.003 < depth && (i + 1) % w !== 0) frame[i + 1] = edge
     }
   }
   private particles(g: T.BufferGeometry, zoom: number) {

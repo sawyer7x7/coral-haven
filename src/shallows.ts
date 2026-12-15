@@ -1,5 +1,7 @@
 // Small neighbours live in the scenery. They never take a fish slot.
 // Local clocks run at full speed here and a quarter speed in older tanks.
+import { weatherGrowth } from './fronts.ts'
+import type { Weather } from './ecology.ts'
 import { validPhotos, type Exposure } from './study.ts'
 import type { Tank } from './tank.ts'
 import { type Exhibit, validExhibit } from './exhibits.ts'
@@ -106,7 +108,10 @@ export const homeNames = [
 export const spotId = (home: number, site: number) => home * 4 + site
 export const animalAt = (id: number) => animals[Math.floor(id / 4)]?.[id % 4]
 export const starters = [0, 1, 14]
+export type Court = { on: boolean; pair: [number, number] | null; progress: number }
+export const newCourt = (): Court => ({ on: true, pair: null, progress: 0 })
 export type PlaceLife = {
+  court?: Court
   album?: Exposure[]
   exhibit?: Exhibit
   focus: number
@@ -129,6 +134,8 @@ export type Log = {
 }
 export type Life = {
   single: boolean
+  guided?: boolean
+  berth?: number
   places: PlaceLife[]
   // A resident belongs to one home, even when visiting another school.
   addresses: number[]
@@ -149,7 +156,8 @@ export const newLife = (n = 1, fish = 2, single = false): Life => ({
   addresses: Array.from({ length: fish }, (_, i) => Math.min(i, n - 1)),
   project: [],
   natural: true,
-  places: Array.from({ length: n }, () => newPlace()),
+  places: Array.from({ length: n }, () => (single ? { ...newPlace(), court: newCourt() } : newPlace())),
+  ...(single ? { guided: true } : {}),
   nest: null,
   collect: true,
   away: true,
@@ -185,7 +193,16 @@ export function remaining(home: number, room: PlaceLife, n: number) {
   return Math.max(0, (duration(home, n) - room.age[n]) / rate(room, n))
 }
 export const ripeness = (home: number, room: PlaceLife, n: number) => clamp(room.age[n] / duration(home, n))
-export function growLife(life: Life, current: number, dt: number, awarded: (id: number) => void) {
+// Habitat ages stay in the same units as the original albums so a
+// previously discovered animal or photograph can never become locked.
+export const lakePace = [0.43, 0.32, 0.16, 0.25]
+export function growLife(
+  life: Life,
+  current: number,
+  dt: number,
+  awarded: (id: number) => void,
+  sky?: Weather
+) {
   if (life.places[1]?.exhibit) dt *= 1.25
   for (let i = 0; i < life.places.length; i++) {
     const s = life.places[i]
@@ -195,7 +212,7 @@ export function growLife(life: Life, current: number, dt: number, awarded: (id: 
       const elapsed = n < 3 ? passed : tail
       const threshold = duration(i, n)
       const was = s.age[n]
-      const speed = rate(s, n)
+      const speed = rate(s, n) * (life.single ? lakePace[n] * (sky ? weatherGrowth(sky, n) : 1) : 1)
       s.age[n] += elapsed * speed
       if (n < 3) tail = Math.min(tail, Math.max(0, passed - (threshold - was) / speed))
       if (was < threshold && s.age[n] + 1e-7 >= threshold) {
@@ -259,6 +276,8 @@ export function validLife(
     return false
   if (
     typeof s.single !== 'boolean' ||
+    (s.guided !== undefined && typeof s.guided !== 'boolean') ||
+    (s.berth !== undefined && (!s.single || !index(s.berth, n))) ||
     typeof s.natural !== 'boolean' ||
     !Array.isArray(s.addresses) ||
     s.addresses.length !== limit ||
@@ -292,6 +311,33 @@ export function validLife(
     )
   )
     return false
+  for (const [id, home] of s.places.entries()) {
+    const c = home.court
+    if (c === undefined) continue
+    if (
+      !s.single ||
+      !c ||
+      typeof c.on !== 'boolean' ||
+      !Number.isFinite(c.progress) ||
+      c.progress < 0 ||
+      c.progress > 1
+    )
+      return false
+    if (c.pair === null) {
+      if (c.progress !== 0) return false
+      continue
+    }
+    if (
+      !Array.isArray(c.pair) ||
+      c.pair.length !== 2 ||
+      !c.pair.every((i) => index(i, limit) && s.addresses[i] === id)
+    )
+      return false
+    const [x, y] = c.pair
+    if (x === y || fish[x].kind !== fish[y].kind) return false
+    const kin = fish.map(({ kind, profile }, id) => ({ id, kind, profile }))
+    if (related(kin[x], kin[y], kin)) return false
+  }
   if (s.nest !== null) {
     const r = s.nest
     if (
@@ -300,7 +346,7 @@ export function validLife(
       !index(r.b, limit) ||
       !Number.isFinite(r.next) ||
       r.next < 0 ||
-      r.next > elapsed + 601
+      r.next > elapsed + (s.single ? 5401 : 601)
     )
       return false
     const a = fish[r.a],
@@ -316,7 +362,7 @@ export function validLife(
       index(v, 1e11)
     ) &&
     Array.isArray(log.hatched) &&
-    log.hatched.length <= 30 &&
+    log.hatched.length <= (s.single ? 90 : 30) &&
     new Set(log.hatched).size === log.hatched.length &&
     log.hatched.every((i) => index(i, limit) && fish[i].profile.origin === 'Hatched') &&
     Array.isArray(log.finds) &&

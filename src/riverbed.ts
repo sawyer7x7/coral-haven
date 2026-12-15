@@ -2,7 +2,7 @@ import { banks } from './bedscape.ts'
 import { placeExhibit } from './monuments.ts'
 import { Tile, tint } from './pixels.ts'
 import { random, clamp } from './math.ts'
-import { artHeight, meniscus, fractal, step, pickRamp } from './coastline.ts'
+import { artHeight, meniscus, fractal, step, pickRamp, sunPosition } from './coastline.ts'
 const { sin, cos, floor, round, abs, pow, sqrt, min, max } = Math
 // Atmospheric distance under water has its own value ramp. The far
 // bank inherits the color of the water, even when the rocks are warm.
@@ -57,7 +57,6 @@ export class RiverBed extends Tile {
     this.rockery(empty)
     if (exhibit) placeExhibit(this, id, this.pool)
     this.shafts()
-    this.underside()
   }
   n(a: number, b: number) {
     return a + floor((b + 1 - a) * this.r())
@@ -65,13 +64,13 @@ export class RiverBed extends Tile {
   private column() {
     const { w, pool } = this
     const tintSun = [0xfffbc2, 0xfbeb9a, 0xffdda5, 0xffcb75, 0xe5faf5, 0xffc6db][this.id]
-    for (let y = meniscus - 4; y < this.h; y++) {
+    for (let y = meniscus - 28; y < this.h; y++) {
       const t = clamp((y - meniscus) / (this.h - meniscus))
       const scale = step(t ** 0.84, 49),
         base = pickRamp(pool, scale)
       for (let x = 0; x < w; x += 2) {
         const fx = x / w
-        const d = (fx - 0.465 + t * 0.19) * 1.7
+        const d = (fx - sunPosition[this.id] + t * 0.11) * 1.7
         const sun = clamp(1.03 - t * 1.08 - abs(d)) ** 2
         const shadow = step(clamp(2.93 * (fx - 0.5) ** 2 * (0.74 + t) + 0.028 * sin(x * 0.013 + y * 0.057)), 22)
         const c = tint(tint(base, pool[5], shadow * 0.83), tintSun, step(sun * 0.45, 23))
@@ -308,7 +307,7 @@ export class RiverBed extends Tile {
           const y = 446 + f * 15 + this.n(-8, 21)
           const h = (76 + 116 * r()) * (1 - 0.77 * f) * scale
           if ((j + id) % 3 === 0) this.sprig(x, y, h, j % 2 ? leaf : accent, r() * 0.46 + 0.52)
-          else this.weed(x, y, h, j % 4 === 0 ? accent : leaf, r() * 0.35 + 0.53, j % 2 === 0)
+          else this.weed(x, y, h, id !== 4 && j % 4 === 0 ? accent : leaf, r() * 0.35 + 0.53, j % 2 === 0)
         }
       for (let j = 0; j < 52; j++) {
         const f = r(),
@@ -366,9 +365,10 @@ export class RiverBed extends Tile {
     const { w, id, r } = this
     const light = id === 4 ? 0xe6ffff : id === 5 ? 0xd5cedd : 0xfff7c1
     const rays = Array.from({ length: 26 }, () => [r() * w, r() ** 2 * 40 + 3, 0.026 + r() ** 2 * 0.152])
-    for (let j = 0; j < 3; j++) rays.push([[0.39, 0.444, 0.696][j] * w, 23 - j * 4, 0.166 - j * 0.028])
+    for (let j = 0; j < 3; j++)
+      rays.push([(sunPosition[id] + [-0.061, -0.006, 0.071][j]) * w, 23 - j * 4, 0.166 - j * 0.027])
     for (const [base, width, intensity] of rays) {
-      const dx = (base - w * 0.53) * 0.002 - 0.145
+      const dx = (base - w * sunPosition[id]) * 0.0018 - 0.135
       for (let y = meniscus; y < 539; y++) {
         const h = (y - meniscus) / 410
         const cx = base + dx * (y - meniscus),
@@ -400,29 +400,6 @@ export class RiverBed extends Tile {
         const px = round(x + a)
         const col = this.get(px, y)
         if (col >> 16 > 99) this.pixel(px, y, tint(col, light, r() * 0.33))
-      }
-    }
-  }
-  private underside() {
-    const { w, pool, r } = this
-    for (let i = 0; i < w * 1.4; i++) {
-      const x = this.n(0, w - 2),
-        y = round(meniscus + r() ** 2 * 34)
-      const c = tint(this.get(x, y), r() < 0.5 ? pool[5] : 0xfffee1, r() * 0.33)
-      this.span(x, x + this.n(2, 32), y, c)
-    }
-    for (const d of [0, 1]) {
-      const x0 = d === 1 ? w : 0
-      for (let i = 0; i < w * 0.036; i++) {
-        const x = round(x0 + (d === 1 ? -1 : 1) * r() * w * 0.19)
-        const size = this.n(9, 34)
-        for (let j = 0; j < size; j++) {
-          const a = x + sin(0.12 * j + i) * 2,
-            y = meniscus + j
-          this.pixel(a, y, tint(this.leaf[1], pool[1], 0.24))
-          if (r() < 0.2) this.line(a, y, a - 2, y + 2, this.leaf[3])
-        }
-        this.oval(x, meniscus + this.n(0, 4), this.n(7, 23), 2, this.leaf[this.n(1, 3)])
       }
     }
   }

@@ -1,3 +1,6 @@
+import { gentle } from './lakeside.ts'
+import { nestArt, eggStage } from './poolart.ts'
+import { affinities, weatherWord } from './courtship.ts'
 import { homeName } from './estates.ts'
 import { vessels, tankGoals, lastTank } from './journey.ts'
 import { firstLights, constellations } from './constellations.ts'
@@ -20,6 +23,7 @@ import type { Keeper } from './keeper.ts'
 import type { Fish, Tank } from './tank.ts'
 import {
   hatchReport,
+  story,
   bookNote,
   btn,
   nameOf,
@@ -120,8 +124,11 @@ export function familyTree(t: Tank, f: Fish) {
 
 export function pairDefaults(t: Tank, first?: Fish) {
   const k = t.keeper
-  const a = first ?? t.roster.find((r) => !k.eligible(r) && k.partner(r)) ?? t.roster[0]
-  const b = k.partner(a) ?? t.roster.find((r) => r !== a && r.kind === a.kind)
+  const list = k.life?.single
+    ? t.roster.filter((r) => k.life!.addresses[r.id] === k.journey!.current)
+    : t.roster
+  const a = first ?? list.find((r) => !k.eligible(r) && k.partner(r)) ?? list[0] ?? t.roster[0]
+  const b = k.partner(a) ?? list.find((r) => r !== a && r.kind === a.kind)
   return [a.id, b?.id ?? -1] as [number, number]
 }
 function nestBox(t: Tank, allowed = false) {
@@ -129,6 +136,8 @@ function nestBox(t: Tank, allowed = false) {
     l = k.life
   if (!l) return ''
   const n = l.nest
+  if (n && l.single && (l.addresses[n.a] === k.journey!.current || l.addresses[n.b] === k.journey!.current))
+    return ''
   if (n)
     return `<div class="care-line recurring"><div><strong>${nameOf(t.roster[n.a])} + ${nameOf(t.roster[n.b])}</strong>
     <p>${t.roster.length >= k.familyLimit ? (k.tier < 5 ? 'Nest resting until you open another tank.' : 'School complete. Nest resting.') : 'Nesting until you have ' + k.familyLimit + ' fish. No supplies needed.'}</p></div>
@@ -177,7 +186,7 @@ export function couple(t: Tank, a: Fish, b: Fish | undefined, charm: boolean, de
       ${btn('breed', motif('egg') + (charm ? 'Breed' : 'Breed · Free'), '', 'game-btn mint', !!error)}
     </div>
     ${nestBox(t, !error && !charm && !planned)}
-    ${bookNote('One egg hatches in ' + k.hatchTime + ' seconds. ' + (k.welcoming ? 'Babies grow up in three minutes.' : 'The little one will rest in your lagoon.'))}`
+    ${bookNote(k.life?.single ? species[a.kind].name + ' favor ' + weatherWord[affinities[a.kind].weather] + '. Eggs hatch in ' + clock(k.hatchTime * 0.75) + ' in their favorite weather or ' + clock(k.hatchTime) + ' otherwise. Fry mature in 24 minutes.' : 'One egg hatches in ' + k.hatchTime + ' seconds. ' + (k.welcoming ? 'Babies grow up in three minutes.' : 'The little one will rest in your lagoon.'))}`
 }
 export function wishes(t: Tank, a: Fish, b: Fish, desired: number) {
   const k = t.keeper,
@@ -204,6 +213,8 @@ export function wishes(t: Tank, a: Fish, b: Fish, desired: number) {
     ${bookNote((enough ? 'Only glows missing from both parents are available.' : 'Gather ' + (wishPrice - k.garden.pearls) + ' more pearls in the garden to pick a glow.') + ' The charm and any pearls are spent when you breed.')}`
 }
 
+const cradle = (home: number) =>
+  `<canvas class="nest-window" data-tank-picture="${home}" width="600" height="338" aria-hidden="true"></canvas>`
 export function waiting(t: Tank) {
   const k = t.keeper,
     e = k.egg!
@@ -211,15 +222,17 @@ export function waiting(t: Tank) {
   const left = secondsLeft(e.due, k.time)
   const wait = secondsLeft(e.cozyAt + 1.8, k.time)
   return `<div class="hatchery">
-    <div class="nest tank-tile tint-0">
+    <div class="nest tank-tile ${e.nestStory ? 'lake-nest' : 'tint-0'}">
       ${portrait(a)}
-      <div class="egg-shake" id="hatching">${motif(left < 12 ? 'crack' : 'egg')}</div>
+      ${e.nestStory ? cradle(e.nestStory.home) : ''}
+      <div class="egg-shake" id="hatching" data-stage="${eggStage(left, e.duration)}">${e.nestStory ? nestArt[eggStage(left, e.duration)].svg('charm roe') : motif(left < 12 ? 'crack' : 'egg')}</div>
       ${portrait(b)}
     </div>
     <h3>${nameOf(a)} + ${nameOf(b)}</h3><p>${species[a.kind].name} · ${e.wish ? options.glow[e.wish] + ' wish' : e.charm ? 'Star charm active' : 'Keeping warm'}</p>
+    ${e.nestStory ? `<p class="birth-story">${e.nestStory.natural ? 'Natural nest' : 'Chosen pair'} · ${homeName(e.nestStory.home)} · ${e.nestStory.sky}</p>` : ''}
     <div class="hatch-meter">${meter(1 - left / (e.duration ?? nurserySeconds), 'egg-progress')}<b id="seconds">${clock(left)}</b></div>
     <div class="btn-row">${k.life?.single ? '' : btn('cuddle', motif('heart') + `<span id="cuddle-text">${wait ? 'Cuddle · ' + wait + 's' : 'Cuddle · −5s'}</span>`, '', 'game-btn pink', !!wait)}
-    ${btn('close', 'Watch the reef', '', 'game-btn')}</div>
+    ${btn('close', k.life?.single ? 'Watch the tank' : 'Watch the reef', '', 'game-btn')}</div>
     ${e.plan ? '<div class="btn-row dream-baby">' + btn('check-plan', motif('spark') + 'Breeding plan', 'egg', 'game-btn') + '</div>' : ''}
     ${nestBox(t)}
     ${bookNote(k.life?.away ? 'The egg hatches on its own, even if you close the game.' : 'The egg will hatch on its own while your aquarium is running.')}
@@ -234,17 +247,18 @@ export function birth(t: Tank, f: Fish) {
     ? glint(glow) + options.glow[glow] + (p.mutation ? ' mutation' : ' glow')
     : motif('heart') + options.nature[p.genes.nature[0]]
   return `<div class="hatchery">
-    <div class="arrival tank-tile tint-${p.mutation ? 3 : 1}">${motif('spark')}${portrait(f)}${motif('spark')}</div>
+    <div class="arrival tank-tile tint-${p.mutation ? 3 : 1}${p.nestStory ? ' lake-nest' : ''}">${motif('spark')}${p.nestStory ? cradle(p.nestStory.home) : ''}${portrait(f)}${motif('spark')}</div>
     <div class="baby-name"><h3>Welcome, ${nameOf(f)}!</h3>${btn('name-baby', motif('pen'), f.id, 'small-sq', false, 'aria-label="Name your hatchling"')}</div><div class="star-tag">${trait}</div>
     <p>${parents} · Gen ${p.generation} · ${t.keeper.life?.single ? 'Home · ' + homeName(t.keeper.life.addresses[f.id]) : f.swimming ? 'Swimming in the reef' : 'Resting in the lagoon'}</p>
     ${p.dream ? '<div class="btn-row dream-baby">' + btn('from-fish', motif('spark') + 'Dream hatch · See sketch', f.id, 'game-btn gold') + '</div>' : ''}
-    ${hatchReport(f)}
+    ${story(t, f)}
+    ${gentle(t) && !t.keeper.tier ? '' : hatchReport(f)}
     ${bookNote(likes[p.genes.nature[0]])}
-    <div class="btn-row">${t.keeper.tier === 0 ? btn('jump', motif('bowl') + (t.keeper.canUpgrade ? 'See Fern Hollow' : 'Next tank'), 'tanks', 'game-btn gold hatch-next') : ''}${btn('profile', motif('heart') + (adult(f) ? 'Meet your fish' : 'Meet baby'), f.id, 'game-btn pink')}
+    <div class="btn-row">${t.keeper.tier === 0 && !gentle(t) ? btn('jump', motif('bowl') + (t.keeper.canUpgrade ? 'See Fern Hollow' : 'Next tank'), 'tanks', 'game-btn gold hatch-next') : ''}${btn('profile', motif('heart') + (adult(f) ? 'Meet your fish' : 'Meet baby'), f.id, 'game-btn pink')}
       ${watch(f.id)}
       ${btn('branch', motif('family') + 'Family tree', f.id, 'game-btn')}
-      ${btn('party', canHost(f, t.eco.day) ? 'Hatch party' : 'Party photos', f.id, 'game-btn gold')}
-      ${btn('again', 'New pair', '', 'game-btn mint')}</div>
+      ${gentle(t) && !t.keeper.tier ? '' : btn('party', canHost(f, t.eco.day) ? 'Hatch party' : 'Party photos', f.id, 'game-btn gold')}
+      ${btn('again', gentle(t) ? 'Nursery' : 'New pair', '', 'game-btn mint')}</div>
   </div>`
 }
 
@@ -354,7 +368,7 @@ function goalList(t: Tank) {
 }
 
 function levelTable(k: Keeper) {
-  return `${bookNote('Earn shells and XP by feeding fish, giving pats, planting coral and completing goals. Each new level adds 25 bonus shells.')}
+  return `${bookNote(k.life?.single ? 'Earn shells and XP by feeding, planting coral and exploring. Pats build friendship. Each new level adds 5 bonus shells.' : 'Earn shells and XP by feeding fish, giving pats, planting coral and completing goals. Each new level adds 25 bonus shells.')}
     <div class="level-list">${levels
       .map(([xp, title], i) => {
         const unlocked = k.level >= i + 1
@@ -445,7 +459,7 @@ export function guestbook(k: Keeper) {
               : btn('invite', 'Invite', i, 'game-btn', guest !== undefined)
         return `<div class="stamp ${m ? '' : 'missing'}">
         <div class="tank-tile tint-${i}">${guestTiles[guestSprite(i, guest === i ? 3 : 0)].svg('guest-art')}</div>
-        ${description}<div class="guest-action">${action}${m && !m.claimed ? `<small>${gift} · +20 shells</small>` : ''}</div>
+        ${description}<div class="guest-action">${action}${m && !m.claimed ? `<small>${gift} · +${k.life?.single ? 5 : 20} shells</small>` : ''}</div>
       </div>`
       })
       .join('')}</div>

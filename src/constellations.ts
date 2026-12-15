@@ -1,4 +1,4 @@
-import { naturalChance, wishPrice, growingTime } from './genetics.ts'
+import { naturalChance, wishPrice, youthLeft } from './genetics.ts'
 import type { Pair, Genome } from './genetics.ts'
 import { bestPairs, families, overlap } from './planner.ts'
 import type { Fish, Tank } from './tank.ts'
@@ -133,7 +133,7 @@ export function starPlan(t: Tank, id: number, method: StarMethod, includeResting
 }
 
 export function readyIn(t: Tank, f: Fish) {
-  return Math.ceil(Math.max(0, growingTime - f.age, f.profile.restUntil - t.keeper.time))
+  return Math.ceil(Math.max(0, youthLeft(f.age, !!t.keeper.life?.single), f.profile.restUntil - t.keeper.time))
 }
 
 // A first glow is a two-generation project. Favor a pair with an

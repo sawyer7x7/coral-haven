@@ -1,3 +1,4 @@
+import { chapters, gentle, lakeHint, forecast, forecastKey } from './lakeside.ts'
 import { prepareViews } from './scenery-cache.ts'
 import type { FloatToy } from './toywater.ts'
 import { changeSchool } from './parade.ts'
@@ -391,6 +392,7 @@ export class Controls {
     this.box.dataset.panel = name
     this.box.hidden = false
     this.box.classList.toggle('book', gamePage(name))
+    if (!gamePage(name)) this.box.classList.remove('lake-simple')
     document.body.classList.toggle('book-open', gamePage(name))
     if (restore) restore()
     else if (gamePage(name)) this.book.start(name, this.selected, back, key, shopKind, anchor?.dataset.goal)
@@ -456,7 +458,7 @@ export class Controls {
         `.dock [data-open="${name === 'bubble' ? 'weather' : titles[name] ? name : 'ecosystem'}"]`
       ).getBoundingClientRect()
       const left = clamp(
-        btn.left + btn.width * 0.5 - this.box.offsetWidth * 0.5,
+        (btn.width ? btn.left + btn.width * 0.5 : rect.left + rect.width * 0.5) - this.box.offsetWidth * 0.5,
         18,
         innerWidth - this.box.offsetWidth - 18
       )
@@ -543,7 +545,9 @@ export class Controls {
     attribute(stars, 'aria-label', this.score + ' of ' + starGoal + ' caught')
     Array.from(stars.children).forEach((star, i) => star.classList.toggle('lit', i < this.score))
     const tip = game.finished
-      ? 'What a catch! · +' + playReward + ' shells · +6 XP'
+      ? this.tank.keeper.life?.single
+        ? 'What a catch! · +1 shell · +1 XP'
+        : 'What a catch! · +' + playReward + ' shells · +6 XP'
       : game.star
         ? 'Here comes ' + game.fish.profile.name + '!'
         : !game.ready
@@ -706,6 +710,16 @@ export class Controls {
     }
     if (button.dataset.act && gamePage(this.panel)) {
       this.book.handle(button, keyboard)
+      return
+    }
+    if (open === 'plant') {
+      if (this.tank.keeper.plant()) {
+        this.tank.keeper.settle()
+        this.view.reset()
+        this.close()
+        this.notify('New coral planted · It will grow pearls over time', 3000)
+        this.onSave()
+      }
       return
     }
     if (open === 'feed') {
@@ -911,6 +925,17 @@ export class Controls {
         if (p.pump === 'Off') p.pump = 'Gentle'
         this.tank.water.stone.position(p, this.tank.aspect, this.tank.toolbarTop)
         if (this.tank.water.stone.burst() && this.effects) this.audio.chirp()
+        break
+      }
+      case 'guided': {
+        const k = this.tank.keeper
+        if (k.life?.single) {
+          k.life.guided = !gentle(this.tank)
+          k.version++
+          this.onSave()
+          this.refresh()
+          this.positionPanel()
+        }
         break
       }
       case 'auto-weather':
@@ -1844,6 +1869,20 @@ export class Controls {
     if (this.currencyStamp !== k.version) {
       this.currencyStamp = k.version
       prepareViews(tank)
+      const guide = gentle(tank)
+      const stage = guide ? chapters(tank) : null
+      if (guide !== document.body.classList.contains('guided')) {
+        const dock = $('.dock')
+        if (guide) dock.prepend($('.dock .feed'), $('.dock [data-open=myfish]'))
+        else {
+          $('.dock [data-open=shop]').after($('.dock [data-open=myfish]'))
+          $('.dock [data-open=nursery]').after($('.dock .feed'))
+        }
+        document.body.classList.toggle('guided', guide)
+      }
+      for (const section of ['shop', 'nursery', 'shore', 'expansion'] as const) {
+        document.body.classList.toggle('introduce-' + section, !!stage && !stage[section])
+      }
       const total = k.shells
       content(
         $('.wallet'),
@@ -1861,7 +1900,7 @@ export class Controls {
       content($('#place-heading'), vessels[home].name)
       $('#habitat-key').hidden = !l || (!l.natural && !l.single)
       const slots = l?.single
-        ? occupancy(l, home) + '/' + vessels[home].capacity
+        ? occupancy(l, home) + Number(l.berth === home) + '/' + vessels[home].capacity
         : k.journey
           ? (max ? tank.fish.length : k.occupied) + '/' + k.capacity
           : ''
@@ -1879,7 +1918,16 @@ export class Controls {
       const ready = k.ready.length
       const step = $('#first-steps')
       step.hidden = k.tier !== 0 && !l?.single
-      if (l?.single) {
+      if (guide) {
+        const hint = lakeHint(tank)
+        step.hidden = !hint
+        if (hint) {
+          step.dataset.firstTask = hint.task
+          step.dataset.goal = hint.goal
+          content($('#first-steps span'), hint.title)
+          attribute(step, 'aria-label', hint.title)
+        }
+      } else if (l?.single) {
         const pair = catalog.find((p) => p.fish?.kind === tank.roster[0].kind)!
         const req = projectNeeds(tank, home)
         const n = tank.roster.length
@@ -1911,7 +1959,7 @@ export class Controls {
         else if (k.newborn !== null) action('Meet your hatchling', 'nursery')
         else if (n === 2 && !l.nest)
           action(
-            tank.roster[0].kind === tank.roster[1].kind ? 'Choose a breeding pair' : 'Find a breeding partner',
+            tank.roster[0].kind === tank.roster[1].kind ? 'Check on the pair' : 'Find a breeding partner',
             'nursery'
           )
         else if (req?.ready) action('Restore the shoreline', 'habitats')
@@ -2014,6 +2062,14 @@ export class Controls {
     if (gamePage(this.panel)) {
       this.book.refresh()
       return
+    }
+    if (this.panel === 'weather' && k.life?.single) {
+      const info = this.box.querySelector<HTMLElement>('[data-forecast]')
+      const stamp = forecastKey(tank)
+      if (info && info.dataset.forecast !== stamp) {
+        info.innerHTML = forecast(tank)
+        info.dataset.forecast = stamp
+      }
     }
     const note =
       p.clock === 'Cycle'
@@ -2124,6 +2180,7 @@ export class Controls {
       effects: p.effects,
       harp: p.harp,
       'auto-weather': p.weather === 'Auto',
+      guided: gentle(tank),
       reduce: p.reducedFlash,
       hide: p.hide,
       awake: this.keepAwake,

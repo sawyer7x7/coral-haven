@@ -102,7 +102,6 @@ try {
     a.equal(await p.locator('#visiting').count(), 0)
     await none()
     await p.setViewportSize({ width: 960, height: 540 })
-    await p.click('[data-plant="2"]')
     await p.click('[data-starter="14"]')
     await p.fill('#founder-name', 'Twilight')
     await p.click('#land [type=submit]')

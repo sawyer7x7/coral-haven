@@ -1,4 +1,4 @@
-import { poolArt } from './poolart.ts'
+import { poolArt, nestArt } from './poolart.ts'
 import { stardust } from './starart.ts'
 import { shopHats } from './genetics.ts'
 import { fieldArt } from './fieldart.ts'
@@ -230,7 +230,8 @@ export function trinkets() {
     ...hats.slice(shopHats.length),
     ...stardust,
     ...toyTiles,
-    ...poolArt
+    ...poolArt,
+    ...nestArt
   ]
   const map = new Tile(atlasWidth, 32 * atlasRows)
   sprites.forEach((sprite, j) => {

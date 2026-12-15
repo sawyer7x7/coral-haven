@@ -1,10 +1,22 @@
+import { eachFront } from './fronts.ts'
+import {
+  activePair,
+  advanceCourts,
+  affinities,
+  checkEvery,
+  eggSeconds,
+  parentRest,
+  pairProblem,
+  mayCourt
+} from './courtship.ts'
 import { exhibitOn } from './exhibits.ts'
-import { growLife, newLife, prize, learning, animalAt, type Life } from './shallows.ts'
+import { growLife, newLife, newCourt, prize, learning, animalAt, type Life } from './shallows.ts'
 import { launchHome, pioneer, visibleGroup } from './estates.ts'
 import { firstHome } from './aquascape.ts'
 import {
   newJourney,
   firstShells,
+  familyGoal,
   depth,
   swimLimit,
   albumLimit,
@@ -71,6 +83,8 @@ import {
   recordParents,
   related,
   growingTime,
+  youthLeft,
+  youthScale,
   maxResidents,
   profile,
   options,
@@ -152,6 +166,17 @@ export class Keeper {
   returned = false
   private settledVersion = -1
   private lastGrowth = 0
+  private checkAt = checkEvery
+  followLake() {
+    const l = this.life
+    if (!l?.single) return
+    for (const room of l.places) room.court ??= newCourt()
+    l.guided ??= true
+    if (this.lastMeal < 0) this.lastMeal = -300
+    if (this.lastWave < 0) this.lastWave = -300
+    this.ecosystem.followSky(this.seed)
+    this.checkAt = (Math.floor((this.time + 1e-7) / checkEvery) + 1) * checkEvery
+  }
   get localLife() {
     return this.life?.places[this.journey?.current ?? 0]
   }
@@ -169,8 +194,8 @@ export class Keeper {
   }
   get keeperXp() {
     return (
-      2 +
-      Number(this.current === 3) * 2 +
+      (this.life?.single ? 1 : 2) +
+      Number(this.current === 3) * (this.life?.single ? 1 : 2) +
       Number(!!this.life?.project.includes(3)) * 2 +
       exhibitOn(this.life, 3) +
       exhibitOn(this.life, 4)
@@ -199,22 +224,38 @@ export class Keeper {
   }
   get perMinute() {
     return (
-      income(this.journey?.gear[0] ?? 0) +
-      Number(this.current === 2) * 2 +
+      (this.life?.single ? 2 + (this.journey?.gear[0] ?? 0) : income(this.journey?.gear[0] ?? 0)) +
+      Number(this.current === 2) * (this.life?.single ? 1 : 2) +
       Number(!!this.life?.project.includes(0)) * 2 +
       exhibitOn(this.life, 0) +
       exhibitOn(this.life, 4) +
       exhibitOn(this.life, 5) * 2
     )
   }
+  // Give the keeper a chance to see each hatchling or choose the next
+  // parents. Biological age keeps this short pause intact across reloads.
+  get settling() {
+    return (
+      this.life?.single &&
+      this.tank.roster.some((f) => f.profile.origin === 'Hatched' && f.age * youthScale < 120 - 1e-6)
+    )
+  }
   get hatchTime() {
-    return warmth(this.journey?.gear[1] ?? 0)
+    return this.life?.single ? eggSeconds(this.journey!.gear[1]) : warmth(this.journey?.gear[1] ?? 0)
+  }
+  incubation(kind: number) {
+    return this.life?.single
+      ? eggSeconds(this.journey!.gear[1], affinities[kind].weather === this.ecosystem.sky)
+      : this.hatchTime
   }
   get rest() {
-    return cooldown(this.journey?.gear[1] ?? 0)
+    return this.life?.single
+      ? parentRest(this.journey!.gear[1]) - Number(this.life.project.includes(1)) * 300
+      : cooldown(this.journey?.gear[1] ?? 0)
   }
   get pearlSpeed() {
     return (
+      (this.life?.single ? 0.21 : 1) *
       harvestSpeed(this.journey?.gear[2] ?? 0) *
       (1 +
         Number(this.current === 1) * 0.5 +
@@ -536,9 +577,10 @@ export class Keeper {
     if (!cultivate(this.meadow, this.tank.eco, dt, care)) return false
     const n = this.meadow.news.length - current
     if (n) {
-      this.reward(15 * n, 10 * n)
+      const shells = (this.life?.single ? 4 : 15) * n
+      this.reward(shells, (this.life?.single ? 4 : 10) * n)
       const title = n > 1 ? n + ' new sea plants' : plants[this.meadow.news[current]].name + ' discovered'
-      this.lastEvent = { title: title + ' · +' + 15 * n + ' shells', rare: true }
+      this.lastEvent = { title: title + ' · +' + shells + ' shells', rare: true }
     } else this.version++
     return true
   }
@@ -549,8 +591,8 @@ export class Keeper {
   egg: Egg | null = null
   newborn: number | null = null
   minutes = 0
-  lastMeal = -100
-  lastWave = -100
+  lastMeal = -300
+  lastWave = -300
   version = 0
   lastEvent: { title: string; fish?: number; rare?: boolean } | null = null
   private tank: Tank
@@ -608,7 +650,7 @@ export class Keeper {
   reward(shells: number, xp: number) {
     const l = this.level
     this.xp += xp
-    const bonus = 25 * (this.level - l)
+    const bonus = (this.life?.single ? 5 : 25) * (this.level - l)
     this.shells += shells + bonus
     this.version++
     if (bonus)
@@ -623,21 +665,22 @@ export class Keeper {
   }
   fed() {
     // Reward a meal, never an incentive to dump more food on top of it.
-    if (this.time - this.lastMeal < 45 || this.tank.eco.waste > 0.45) return 0
+    if (this.time - this.lastMeal < (this.life?.single ? 180 : 45) || this.tank.eco.waste > 0.45) return 0
     this.lastMeal = this.time
-    this.count('feeds', 5, 5)
-    return 5
+    const care = this.life?.single ? 3 : 5
+    this.count('feeds', care, care)
+    return care
   }
   greet() {
-    if (this.time - this.lastWave < 30) return false
+    if (this.time - this.lastWave < (this.life?.single ? 240 : 30)) return false
     this.lastWave = this.time
     this.count('greetings', 3, 3)
     return true
   }
   planted() {
     const i = this.tank.eco.colonies.length - initialGrowth.length - 1
-    if (i >= 0 && i < this.garden.plots.length) this.garden.plots[i].charge = 0.68
-    this.count('plants', 8, 8)
+    if (i >= 0 && i < this.garden.plots.length) this.garden.plots[i].charge = this.life?.single ? 0.2 : 0.68
+    this.count('plants', this.life?.single ? 3 : 8, this.life?.single ? 3 : 8)
   }
   plant() {
     if (!this.tank.eco.plant()) return false
@@ -651,7 +694,7 @@ export class Keeper {
     if (!Number.isInteger(i) || !p || !c || p.charge >= pearlLimit || this.time - p.tended < waitForCare)
       return false
     p.tended = this.time
-    p.charge = Math.min(pearlLimit, p.charge + 0.36)
+    p.charge = Math.min(pearlLimit, p.charge + (this.life?.single ? 0.085 : 0.36))
     c.growth = clamp(c.growth + (1 - c.growth) * 0.16)
     this.version++
     return true
@@ -684,7 +727,7 @@ export class Keeper {
     if (count > 0) {
       this.garden.pearls += count
       this.counts.pearls += count
-      this.reward(0, 3 * count)
+      this.reward(0, (this.life?.single ? 1 : 3) * count)
     }
     return count
   }
@@ -751,14 +794,16 @@ export class Keeper {
   played(f: Fish) {
     remember(this.tank, f, 'game')
     this.befriend(f, 4)
-    this.count('plays', playReward, 6)
+    if (this.life?.single) this.count('plays', 1, 1)
+    else this.count('plays', playReward, 6)
     this.favor(f, 'play')
   }
   pat(f: Fish) {
     if (this.time - f.profile.petAt < 15) return false
     remember(this.tank, f, 'pat')
     f.profile.petAt = this.time
-    this.count('pats', 2, 3)
+    if (this.life?.single) this.count('pats')
+    else this.count('pats', 2, 3)
     this.befriend(f, 2)
     f.happy = 2.1
     this.favor(f, 'pat')
@@ -964,21 +1009,21 @@ export class Keeper {
     return true
   }
   eligible(f: Fish) {
-    if (!adult(f)) return 'Growing for ' + secondsLeft(growingTime, f.age) + 's'
-    if (f.profile.restUntil > this.time)
-      return 'Resting for ' + secondsLeft(f.profile.restUntil, this.time) + 's'
+    const span = (n: number) => (this.life?.single && n >= 60 ? Math.ceil(n / 60) + ' min' : Math.ceil(n) + 's')
+    if (!adult(f)) return 'Growing for ' + span(youthLeft(f.age, !!this.life?.single))
+    if (f.profile.restUntil > this.time) return 'Resting for ' + span(f.profile.restUntil - this.time)
     return ''
   }
   restriction(a: Fish, b: Fish) {
     if (a === b) return 'Choose two different fish'
     if (a.kind !== b.kind) return 'Choose the same species'
     if (related(a, b, this.tank.roster)) return 'Same family'
-    return this.eligible(a) || this.eligible(b)
+    return this.eligible(a) || this.eligible(b) || (this.life?.single ? pairProblem(this.tank, a, b) : '')
   }
   partner(a: Fish) {
     return this.tank.roster.find((b) => b.kind === a.kind && !this.restriction(a, b))
   }
-  start(a: Fish, b: Fish, charm = false, wish = 0, plan?: Tracked) {
+  start(a: Fish, b: Fish, charm = false, wish = 0, plan?: Tracked, natural = false) {
     if (
       this.egg ||
       !a ||
@@ -996,15 +1041,44 @@ export class Keeper {
     )
       return false
     if (plan !== undefined && !validTrack(plan, a.kind)) return false
+    if (natural) {
+      const home = this.life?.addresses[a.id]
+      if (
+        home === undefined ||
+        charm ||
+        plan ||
+        wish ||
+        this.settling ||
+        this.ecosystem.sky !== affinities[a.kind].weather ||
+        vessels[home]?.capacity < affinities[a.kind].spaces ||
+        this.life!.places[home].court?.progress !== 1
+      )
+        return false
+      const pair = activePair(this.tank, home)
+      if (!pair?.includes(a.id) || !pair.includes(b.id)) return false
+    }
     // Seed once per reef. Saving and loading never changes the baby in an egg.
     const rng = random(this.seed + 43939 * this.rolls++)
     const baby = hatchGenes(a.profile.genes, b.profile.genes, rng, charm, wish)
+    const duration = this.incubation(a.kind)
+    const sky = this.ecosystem.sky
+    const home = this.life?.addresses[a.id]
+    const lake = this.life?.single && home !== undefined && sky !== 'Storm'
+    if (lake && this.life) {
+      this.life.berth = home
+      const court = this.life.places[home].court
+      if (court) {
+        court.pair = null
+        court.progress = 0
+      }
+    }
     this.egg = {
+      ...(lake ? { nestStory: { sky, home, natural } } : {}),
       parents: [a.id, b.id],
       kind: a.kind,
       start: this.time,
-      due: this.time + this.hatchTime,
-      ...(this.journey ? { duration: this.hatchTime } : {}),
+      due: this.time + duration,
+      ...(this.journey ? { duration } : {}),
       cozyAt: -100,
       charm,
       ...baby
@@ -1022,7 +1096,7 @@ export class Keeper {
     return true
   }
   cuddle() {
-    if (!this.egg || this.time - this.egg.cozyAt < 1.8) return false
+    if (this.life?.single || !this.egg || this.time - this.egg.cozyAt < 1.8) return false
     this.egg.cozyAt = this.time
     this.egg.due = Math.max(this.time, this.egg.due - 5)
     this.version++
@@ -1033,6 +1107,7 @@ export class Keeper {
     const t = this.tank,
       e = this.egg!
     const p = profile(t.roster.length, e.kind, t.eco.day, 'Hatched', e.genes)
+    if (e.nestStory) p.nestStory = { ...e.nestStory }
     if (e.sources) p.sources = e.sources.slice()
     recordParents(p, t.roster[e.parents[0]], t.roster[e.parents[1]], e.mutation)
     if (e.plan) p.plan = e.plan
@@ -1043,6 +1118,7 @@ export class Keeper {
     }
     this.egg = null
     const baby = t.arrive(e.kind, p, false)
+    if (this.life) delete this.life.berth
     for (const parent of e.parents) remember(t, t.roster[parent], 'child', baby.id)
     this.newborn = baby.id
     if (e.mutation) this.counts.mutations++
@@ -1050,7 +1126,8 @@ export class Keeper {
     if (glow && !this.glowList.includes(glow)) this.glowList.push(glow)
     this.counts.found = this.glowList.length
     this.counts.generations = Math.max(this.counts.generations, p.generation)
-    this.count('hatches', 12, 20)
+    if (this.life?.single) this.count('hatches', 6, 10)
+    else this.count('hatches', 12, 20)
     const star = constellation(p.genes.glow)
     this.lastEvent = {
       title:
@@ -1072,7 +1149,8 @@ export class Keeper {
     stamp.claimed = true
     const type = visitors[id][3]
     this.stock[type] += type === 'bites' ? 3 : 1
-    this.reward(20, 15)
+    if (this.life?.single) this.reward(5, 4)
+    else this.reward(20, 15)
     return true
   }
   get stamps() {
@@ -1124,15 +1202,16 @@ export class Keeper {
         this.lastEvent = { title: visitors[id][0] + ' is visiting! · Gift in your journal' }
     }
     this.visit = { id, start: this.time }
-    this.nextVisit = this.time + returnVisit
+    this.nextVisit = this.time + (this.life?.single ? 960 : returnVisit)
     this.version++
   }
-  // Opening a new room and choosing a pair are always manual. A nest
-  // uses no supplies and rests once the next population target is met.
+  // A player-selected pair gets priority over natural nesting.
   get familyLimit() {
+    if (this.life?.single) return familyGoal(this.tier + 1)
     return vessels[this.tier + 1]?.residents ?? vessels.at(-1)!.capacity
   }
   get broodSpacing() {
+    if (this.life?.single) return this.rest + 360
     return 360 - 40 * (this.journey?.gear[1] ?? 0) - Number(!!this.life?.project.includes(1)) * 90
   }
   tendNest(a: number, b: number) {
@@ -1157,6 +1236,10 @@ export class Keeper {
     return true
   }
   nextBrood() {
+    // While the nursery is occupied, other homes still bond on the same
+    // clock. Returning partway through an egg must not move their checks.
+    if (this.life?.single)
+      return this.egg || mayCourt(this.tank) ? Math.max(0, this.checkAt - this.time) : Infinity
     const s = this.life?.nest
     if (!s || this.egg || this.full || this.occupied >= this.familyLimit) return Infinity
     const a = this.tank.roster[s.a],
@@ -1172,6 +1255,20 @@ export class Keeper {
   }
   private familyTick() {
     const s = this.life?.nest
+    if (this.life?.single) {
+      if (this.time + 1e-7 < this.checkAt) return
+      this.checkAt = (Math.floor((this.time + 1e-7) / checkEvery) + 1) * checkEvery
+      if (
+        s &&
+        s.next <= this.time + 1e-7 &&
+        !this.settling &&
+        this.occupied < this.familyLimit &&
+        this.start(this.tank.roster[s.a], this.tank.roster[s.b])
+      )
+        s.next = this.time + this.broodSpacing
+      advanceCourts(this.tank)
+      return
+    }
     if (s && this.nextBrood() < 1e-7 && this.start(this.tank.roster[s.a], this.tank.roster[s.b]))
       s.next = this.time + this.broodSpacing
   }
@@ -1188,10 +1285,15 @@ export class Keeper {
   private habitatTime(dt: number, away: boolean) {
     const l = this.life
     if (!l || !this.journey || dt <= 0) return
-    growLife(l, this.journey.current, dt, (id) => {
-      this.reward(prize[id % 4], learning[id % 4])
+    const home = this.journey.current
+    const welcome = (id: number) => {
+      const cut = l.single ? 3 : 1
+      this.reward(Math.ceil(prize[id % 4] / cut), Math.ceil(learning[id % 4] / cut))
       if (!away) this.lastEvent = { title: animalAt(id).name + ' · Added to your field guide' }
-    })
+    }
+    if (away && l.single)
+      eachFront(this.seed, this.time - dt, this.time, (sky, span) => growLife(l, home, span, welcome, sky))
+    else growLife(l, home, dt, welcome, this.ecosystem.sky)
     l.paid += dt * (away ? 0.25 : 1)
     const minutes = Math.floor((l.paid + 1e-7) / 60)
     if (minutes > 0) {
@@ -1237,7 +1339,7 @@ export class Keeper {
     }
     if (this.life) {
       this.habitatTime(this.time - this.lastGrowth, false)
-      if (this.life.nest) this.familyTick()
+      if (this.life.single || this.life.nest) this.familyTick()
       this.settle()
     }
   }
@@ -1318,6 +1420,7 @@ export class Keeper {
     for (const key of Object.keys(this.save()) as (keyof KeeperSave)[])
       if (s[key] !== undefined) Object.assign(this, { [key]: s[key] })
     this.counts = { ...blankStats(), ...this.counts }
+    this.followLake()
     this.version++
   }
 }

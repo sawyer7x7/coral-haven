@@ -1,3 +1,5 @@
+import { affinities, eggSeconds } from './courtship.ts'
+import type { NestStory } from './genetics.ts'
 import { validLife, starters } from './shallows.ts'
 import { validJourney, vessels } from './journey.ts'
 import { validBox } from './toybox.ts'
@@ -309,6 +311,18 @@ export function isSave(input: unknown): input is Save | Legacy {
     )
       return false
   }
+  const validNest = (story: NestStory | undefined, kind: number) => {
+    const pref = affinities[kind]
+    return (
+      !!story &&
+      !!solo &&
+      !!pref &&
+      integer(story.home, (journey?.homes.length ?? 0) - 1) &&
+      typeof story.natural === 'boolean' &&
+      ['Clear', 'Cloudy', 'Rain'].includes(story.sky) &&
+      (!story.natural || (story.sky === pref.weather && vessels[story.home].capacity >= pref.spaces))
+    )
+  }
   if (
     !all.every((resident, id) => {
       if (!resident) return false
@@ -320,6 +334,7 @@ export function isSave(input: unknown): input is Save | Legacy {
         !between(energy, 0, 1) ||
         !between(scale, 0.3, 1.5) ||
         !b ||
+        (b.nestStory !== undefined && (b.origin !== 'Hatched' || !validNest(b.nestStory, kind))) ||
         (b.song !== undefined && !validSong(b.song)) ||
         !validGenes(b.genes) ||
         typeof b.name !== 'string' ||
@@ -407,6 +422,20 @@ export function isSave(input: unknown): input is Save | Legacy {
   if ((k.counts.pond ?? 0) !== new Set(all.filter((r) => pondKind(r.kind)).map((r) => r.kind)).size)
     return false
   const egg = k.egg
+  if (
+    k.life?.berth !== undefined &&
+    (!egg?.nestStory ||
+      egg.nestStory.home !== k.life.berth ||
+      k.life.addresses.filter((h) => h === k.life!.berth).length >= vessels[k.life.berth].capacity)
+  )
+    return false
+  if (
+    egg?.nestStory !== undefined &&
+    (!validNest(egg.nestStory, egg.kind) ||
+      egg.nestStory.home !== k.life?.berth ||
+      (egg.nestStory.natural && egg.charm))
+  )
+    return false
   return (
     egg === null ||
     (!!egg &&
@@ -425,7 +454,11 @@ export function isSave(input: unknown): input is Save | Legacy {
           freshGlows(all[egg.parents[0]].profile.genes, all[egg.parents[1]].profile.genes).includes(
             egg.wish
           ))) &&
-      (egg.duration === undefined || (!!journey && [14, 20, 26, 32].includes(egg.duration))) &&
+      (egg.nestStory
+        ? [0, 1, 2, 3].some(
+            (level) => egg.duration === eggSeconds(level, egg.nestStory!.sky === affinities[egg.kind].weather)
+          )
+        : egg.duration === undefined || (!!journey && [14, 20, 26, 32].includes(egg.duration))) &&
       egg.start <= e.elapsed &&
       egg.due >= egg.start &&
       egg.due <= egg.start + (egg.duration ?? 33) &&

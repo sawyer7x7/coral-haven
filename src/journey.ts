@@ -1,4 +1,4 @@
-import { allFinds } from './shallows.ts'
+import { allFinds, settled } from './shallows.ts'
 import { maxResidents, maxSwimmers, nurserySeconds, restTime } from './genetics.ts'
 import { validGroup } from './schools.ts'
 import { validItems, type Furnishing } from './layout.ts'
@@ -83,7 +83,9 @@ export const lastTank = vessels.length - 1
 // A new tank is an independent home, with permanent places to live in
 // addition to the spaces in the older tanks. Display-only saves keep
 // the original price list and one shared school.
-const homePrices = [0, 150, 330, 675, 1000, 1640]
+const homePrices = [0, 235, 750, 1850, 3950, 7500]
+const populations = [1, 3, 6, 10, 16, 24]
+export const familyGoal = (id: number) => populations[id] ?? 30
 export function tankPrice(k: Keeper, id: number) {
   return k.life?.single ? homePrices[id] : vessels[id].price
 }
@@ -126,6 +128,27 @@ export const equipment = [
 export const sightingsNeeded = [0, 1, 3, 6, 9, 12]
 export function tankGoals(k: Keeper, fish: number, id: number) {
   const v = vessels[id]
+  if (k.life?.single && id > 0) {
+    const latest = k.life.places[id - 1]
+    return [
+      { now: fish, target: familyGoal(id), label: 'Fish in your care', action: 'nursery', button: 'Family' },
+      {
+        now: latest ? [0, 1, 2].filter((n) => settled(id - 1, latest, n)).length : 0,
+        target: 3,
+        label: vessels[id - 1].name + ' habitats',
+        action: 'habitats',
+        button: 'Explore'
+      },
+      {
+        now: k.life.project.filter((i) => i < id).length,
+        target: id,
+        label: 'Shores restored',
+        action: 'habitats',
+        button: 'Restore'
+      },
+      { now: k.shells, target: tankPrice(k, id), label: 'Shells saved', action: 'habitats', button: 'Income' }
+    ]
+  }
   const finds = k.life ? allFinds(k.life).length : 0
   const natural =
     !!k.life &&
@@ -143,17 +166,6 @@ export function tankGoals(k: Keeper, fish: number, id: number) {
           button: 'Habitat'
         }
       : { now: k.claimed.length, target: v.goals, label: 'Milestones', action: 'progress', button: 'Goals' },
-    ...(k.life?.single && id > 1
-      ? [
-          {
-            now: k.life.project.length,
-            target: id - 1,
-            label: 'Buildings restored',
-            action: 'habitats',
-            button: 'Restore'
-          }
-        ]
-      : []),
     { now: k.shells, target: tankPrice(k, id), label: 'Shells saved', action: 'progress', button: 'Earn' }
   ]
 }

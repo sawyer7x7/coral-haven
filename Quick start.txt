@@ -20,33 +20,38 @@ If you already have a game, Watch opens it with the controls hidden.
 
 FROM AN EMPTY POOL TO SIX TANKS
 
-Choose Seagrass for pearls, Shell bank for shells or Glow garden for XP.
-Pick a clownfish, blue tang or koi, name it and release it into Pebble Pool.
-You start with one fish, four places, no supplies and no shells.
+Pick a clownfish, blue tang or koi. Give it a name and select Start
+aquarium. Pebble Pool has four places, one fish and no shells.
 
-Follow the suggestion under the tank name or try these steps.
+1. Follow the suggestion under the tank name. Feed your fish and plant
+   a free coral. Press E to explore the seagrass together. The first
+   trip to each corner earns 3 shells and 3 XP. The habitat grows 50%
+   faster after that swim.
+2. Take your time. Your lake earns two shells a minute while open. When
+   wildlife moves in, take a photograph to earn a little extra. The shop
+   will suggest a companion of your fish’s species.
+3. Bring an unrelated adult home. They can bond and nest on their own.
+   Press N to watch the pair. Pause here switches natural nesting off
+   for that tank. Allow here turns it on again.
+4. Explore the shell bank and glow garden. Let two habitats settle and
+   spend 60 shells to restore the Pier house. It adds two shells a minute.
+5. Check K for Fern Hollow. You need three fish, three settled habitats,
+   the restored pier and 235 shells. Pick the first resident of your
+   new home when you are ready. The other fish stay in Pebble Pool.
 
-1. Feed with F. Press G to plant your first free coral.
-2. Press E, choose a guide and select Explore. The first trip to each
-   corner earns 8 shells and 8 XP and speeds up its growth by 50%.
-3. Open N to find a mate in the shop. You can also buy other species
-   with S. Shells come from care, milestones, wildlife and time.
-4. Pick two unrelated adults of the same species. Breed starts one egg.
-   Let them nest keeps your pair together and raises one egg at a time
-   until the next tank's population goal. It pauses there until you
-   expand. Stop nesting keeps an egg already in the nursery.
-5. Check K to see what's left for Fern Hollow. Save 150 shells, reach
-   level 2 and raise or adopt three fish. You also need one milestone
-   or one wildlife discovery. Choose a resident to start the new home.
+Simple menus introduce new activities as you progress. Press O and choose
+All tools to explore, or turn Simple menus off in Settings. Keyboard
+shortcuts work either way. During the first tank, press E and select
+Habitat journal & keeper log for the full habitat pages.
 
 Keep growing through Pearl Garden, Lantern Lake, Sky Terrace and Moon
 Palace. Each new home adds its own spaces. Press E and open Tank room.
 Choose a count under a picture to move residents. Leave one in each home.
 For full tanks or a last resident, select Swap, pick the second fish,
-check their new addresses and confirm Swap homes. Use B to find a fish
-and select Home in its profile to jump straight to that resident.
+check the new addresses and confirm Swap homes. Use B to find a fish.
+Open its profile and choose its home to jump straight to that resident.
 You can house 90 fish across the six tanks and up to 1,000 in the album
-with the Reserve. The final automatic nesting target is 30 fish.
+with the Reserve. A natural nest always leaves you a free place.
 
 K > Equipment upgrades every tank on this save. A shell basket increases
 income. Nest lamps shorten egg and rest times. Pearl wheels help your
@@ -77,7 +82,7 @@ Add all six exhibits for Grand aquarium. The lake keeps running after that.
 
 WHEN YOU STEP AWAY
 
-Fish and wildlife grow and eggs hatch while you are away. Shell, XP and
+Fish bond, nest and grow while you are away. Eggs hatch. Shell, XP and
 pearl income runs at a quarter of the usual rate. Nobody dies and the
 game never spends your savings. E > Keeper log shows what changed.
 Time away and Gather automatically can be switched off independently.
@@ -90,7 +95,7 @@ Willow Pond.html have their own furnished slots. Select Start small.html
 to come back to a progression save. Export a backup in Settings > Save &
 photos before changing browsers or moving the game.
 
-Press O for Captain Coral's menu. Choose Next idea for a suggestion.
+Press O for the menu. In All tools, choose Next idea for a suggestion.
 Try Play for toys, cake and friendship, Family for traits and breeding,
 Grow for plants and goals, Explore for islands, or Watch for the Sunroom
 and music. Press / to search for any fish, activity or shop item.
@@ -133,12 +138,12 @@ the right arrow moves along. Tap to bring the main controls back.
 For longer sessions, Eco uses fewer frames. The sleep timer fades the sound
 and darkens the aquarium. Your computer's power settings stay the same.
 
-In the shell shop, choose Scenes to look around with your own fish.
+In the full shop, choose Scenes to look around with your own fish.
 You can preview every scene for free. Try Snowbell station, Pinwheel
 port, Lantern fair and Clover mill. A new Lantern Cove has all ten.
 Press V to rotate through your favorite scenes automatically.
 
-Open Weather > Seasons to change the Sunroom and Clover mill. Each
+Open Lighting > Seasons to change the Sunroom and Clover mill. Each
 season lasts two reef days. Follow your local calendar with Northern or
 Southern, or tap any season to hold it. The water warms in summer and
 holds more oxygen in winter. Spring and autumn bring fresh plankton.
@@ -175,14 +180,31 @@ the star bell. Your toy box and the toy in the water stay with your reef.
 
 A FIRST LITTLE FAMILY
 
-Tap a swimmer to meet them. Try a pat, a hat or a game of star toss.
-Feed with F. Drag a finger or the mouse across the water to stir a
-current. When zoomed in, dragging moves the camera. Choose the star
-at the top to see your goals.
-Spend shells at the shop. All purchases use currency earned in the reef.
+Tap a swimmer for a pat or a closer look. Choose Full fish profile to
+try a hat or play star toss. Press P for the keeper journal. Press F to
+feed the tank. Drag across the water to stir a current. When zoomed in,
+dragging moves the camera.
 
-An egg takes about 32 seconds before upgrades. The hatchling grows
-up in three minutes. Try a star charm for a guaranteed glow mutation.
+Two unrelated adults of one species can bond at home if their water is
+healthy. Natural nests need two free places. Some species need a larger
+tank. Check your fish’s profile. Pairs can court in calm weather and
+lay an egg when the skies suit them. Press N to see what they need.
+
+Weather changes automatically. Clownfish like clear skies, blue tangs
+like clouds and koi wait for rain. Sun boosts seagrass, clouds help the
+glow garden and rain stirs the shell bank. The forecast shows the next
+two changes. Storms pause new nests. Eggs already laid are safe.
+
+Choose Start one nest to help a ready pair. Choose a pair lets you pick
+parents, preview traits or use the last free place. Let them nest keeps
+those parents together until the next population goal. Stop nesting
+ends that plan and keeps the current egg. All homes share one nursery.
+
+An egg takes six minutes in a species’ favorite weather and eight in
+other calm weather. Parents rest for 32 minutes. A nest lamp shortens
+both waits. Fry grow up in 24 minutes. Try a star charm for a guaranteed
+glow mutation. Natural nests never use up your supplies.
+
 After the egg hatches, give the baby a name, look at its family tree or
 choose My song to hear what it inherited. Save a favorite tune as a WAV.
 Choose Family swim from the hatch screen or the child's family tree.
@@ -190,7 +212,7 @@ Watch the baby wave to both parents. The gold camera button freezes a
 picture for you to frame and save. If the family needed its own school,
 press L and choose Previous to bring the original group back.
 
-Tap a fish and open Scrapbook. Choose a milestone, add a personal note
+Open Scrapbook in a full fish profile. Choose a milestone, add a personal note
 and use Save page to keep an illustrated PNG. Tap a name in the story
 to visit a parent, child or swim buddy. Older aquariums can show their
 recorded hatch dates and prizes, and add new memories from now on.

@@ -1,16 +1,15 @@
 import { watchExample } from './visit.ts'
-import { Bank, patch } from './waterside.ts'
+import { Bank } from './waterside.ts'
 import { naturalFish } from './naturalist.ts'
 import { nameLimit } from './genetics.ts'
-import { newPlace, sites, starters } from './shallows.ts'
+import { newPlace, starters } from './shallows.ts'
 import { species } from './species.ts'
 import { icon } from './icons.ts'
 import type { Founder } from './aquariums.ts'
 import { saveGameFile, type ReefFiles } from './files.ts'
 
 const suggestions = ['Miso', 'Pip', 'Maple']
-const reasons = ['Pearls grow faster', 'More shells each minute', 'More keeper XP']
-const traits = ['Orange & ivory', 'Sapphire & gold', 'Vermilion & ink']
+const traits = ['Loves sunshine', 'Loves cloudy skies', 'Loves the rain']
 
 export function begin(files?: ReefFiles) {
   return new Promise<Founder | null>((resolve) => {
@@ -54,10 +53,10 @@ export function begin(files?: ReefFiles) {
     function water(now: number, force = false) {
       const w = Math.max(1, innerWidth),
         h = Math.max(1, innerHeight)
-      if (w !== width || h !== height || bank.empty !== (room.focus === 0)) {
+      if (w !== width || h !== height) {
         width = w
         height = h
-        bank = new Bank(w / h, 0, false, room.focus === 0)
+        bank = new Bank(w / h, 0, false, true)
         canvas.width = bank.width
         canvas.height = 540
         g.imageSmoothingEnabled = false
@@ -94,19 +93,15 @@ export function begin(files?: ReefFiles) {
       place()
     }
     function place() {
-      const planted = !!room.focus
-      screen.dataset.step = planted ? 'fish' : 'habitat'
-      body.innerHTML = `<h2 id="choice-title">${planted ? 'Choose your first fish' : 'Choose a habitat to plant'}</h2>
+      screen.dataset.step = 'fish'
+      body.innerHTML = `<h2 id="choice-title">Choose your first fish</h2>
         <div class="landing-options" role="group" aria-labelledby="choice-title">
           ${starters
             .map(
-              (
-                kind,
-                i
-              ) => `<button type="button" data-${planted ? 'starter' : 'plant'}="${planted ? kind : i + 1}" ${planted ? 'aria-pressed="false"' : ''}>
+              (kind, i) => `<button type="button" data-starter="${kind}" aria-pressed="false">
             <span class="landing-art"></span>
-            <span class="landing-name">${planted ? species[kind].name : sites[i]}</span>
-            <span class="landing-why">${planted ? traits[i] : reasons[i]}</span>
+            <span class="landing-name">${species[kind].name}</span>
+            <span class="landing-why">${traits[i]}</span>
           </button>`
             )
             .join('')}
@@ -114,42 +109,21 @@ export function begin(files?: ReefFiles) {
         <div class="release" hidden>
           <label for="founder-name">Name</label>
           <input type="text" id="founder-name" maxlength="${nameLimit}" autocomplete="off" spellcheck="false">
-          <button type="submit">Release into tank ${icon('ChevronRight', 16)}</button>
+          <button type="submit">Start aquarium ${icon('ChevronRight', 16)}</button>
         </div>`
       body.querySelectorAll<HTMLSpanElement>('.landing-art').forEach((element, i) => {
         const target = document.createElement('canvas')
-        const art = planted ? naturalFish(starters[i]).normal.canvas() : patch(0, i, 6, 3)
-        target.width = 132
-        target.height = 86
+        const art = naturalFish(starters[i]).normal.canvas()
+        target.width = 148
+        target.height = 92
         const ctx = target.getContext('2d')!
         ctx.imageSmoothingEnabled = false
-        if (planted) ctx.drawImage(art, 6, -3, 119, 97)
-        else {
-          const dimensions = [
-            [2, 20, 124, 100],
-            [14, 69, 97, 53],
-            [2, 44, 124, 74]
-          ][i]
-          const [x, y, w, h] = dimensions
-          ctx.drawImage(
-            art,
-            x,
-            y,
-            w,
-            h,
-            i === 1 ? 0 : 4,
-            i === 1 ? 10 : 83 - h * 0.84,
-            i === 1 ? 132 : 124,
-            i === 1 ? 73 : h * 0.84
-          )
-        }
+        ctx.drawImage(art, 4, -11, 140, 114)
         element.append(target)
       })
-      foot.innerHTML = planted
-        ? `<button type="button" data-back>${icon('ArrowLeft', 15)} Change habitat</button>`
-        : waiting
-          ? `<button type="button" data-load>Open a backup</button><span></span><button type="button" data-watch>Just watch</button><span></span><button type="button" data-offline title="Download a fresh copy of the game as an HTML file">Save offline</button><input hidden type="file" accept=".zip,.json" aria-label="Open a local backup"><output></output>`
-          : `<button type="button" data-cancel>${icon('ArrowLeft', 15)} Return to your aquarium</button>`
+      foot.innerHTML = waiting
+        ? `<button type="button" data-load>Open a backup</button><span></span><button type="button" data-watch>Just watch</button><span></span><button type="button" data-offline title="Download a fresh copy of the game as an HTML file">Save offline</button><input hidden type="file" accept=".zip,.json" aria-label="Open a local backup"><output></output>`
+        : `<button type="button" data-cancel>${icon('ArrowLeft', 15)} Return to your aquarium</button>`
       if (screen.open) {
         water(performance.now(), true)
         body.querySelector('button')?.focus({ preventScroll: true })
@@ -169,7 +143,7 @@ export function begin(files?: ReefFiles) {
     }
     screen.addEventListener('cancel', (ev) => {
       ev.preventDefault()
-      if (room.focus || screen.dataset.step === 'backup') {
+      if (fish >= 0 || screen.dataset.step === 'backup') {
         files?.cancel()
         reset()
       } else if (!waiting) end(null)
@@ -181,11 +155,6 @@ export function begin(files?: ReefFiles) {
       if (el.hasAttribute('data-back')) {
         files?.cancel()
         reset()
-      }
-      if (el.dataset.plant) {
-        room.focus = Number(el.dataset.plant)
-        fish = -1
-        place()
       }
       if (el.dataset.starter !== undefined) choose(Number(el.dataset.starter))
       if (el.hasAttribute('data-load')) foot.querySelector('input')!.click()
@@ -204,7 +173,7 @@ export function begin(files?: ReefFiles) {
       if (!files || !input.files?.length) return
       await files.inspect(input.files[0])
       input.value = ''
-      if (leaving || room.focus) return
+      if (leaving) return
       if (files.pending || files.choices.length) {
         screen.dataset.step = 'backup'
         body.innerHTML = '<h2>Open a saved aquarium</h2><div class="backup-list"></div>'
@@ -228,7 +197,7 @@ export function begin(files?: ReefFiles) {
     })
     body.addEventListener('submit', (e) => {
       e.preventDefault()
-      if (fish < 0 || !room.focus) return
+      if (fish < 0) return
       const name = body.querySelector('input')!.value.trim() || suggestions[starters.indexOf(fish)]
       end({ name, kind: fish, focus: room.focus })
     })

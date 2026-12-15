@@ -1,4 +1,5 @@
 import { newLife, starters, patchAt, patchFloor, duration, sites } from './shallows.ts'
+import { activePair } from './courtship.ts'
 import { findSpace, visibleGroup } from './estates.ts'
 import { remember } from './milestones.ts'
 import { CoralBloom } from './bloom.ts'
@@ -38,7 +39,7 @@ import { buddyOf, Duet, pickDuo } from './buddies.ts'
 import { location, Outing, pickSpot } from './comfort.ts'
 import { Toss } from './toss.ts'
 import { Keeper } from './keeper.ts'
-import { cleanName, nextName, earlyFamily, profile, maxSwimmers, growingTime } from './genetics.ts'
+import { cleanName, nextName, earlyFamily, profile, maxSwimmers, growingTime, ageAfter } from './genetics.ts'
 import type { Profile } from './genetics.ts'
 import { isSave } from './saves.ts'
 import type { Save } from './saves.ts'
@@ -158,9 +159,10 @@ export class Tank {
         const threshold = duration(home, site)
         local.age[site] = Math.max(
           local.age[site],
-          Math.min(threshold - 0.25, local.age[site] + threshold * 0.25)
+          Math.min(threshold - 0.25, local.age[site] + threshold * (k.life?.single ? 0.08 : 0.25))
         )
-        k.reward(8, 8)
+        if (k.life?.single) k.reward(3, 3)
+        else k.reward(8, 8)
         k.settle()
       }
       k.lastEvent = {
@@ -413,14 +415,14 @@ export class Tank {
     observe(this)
   }
 
-  // Called once after a vacant tank has been planted. A single founder
-  // is enough to start a business. Nobody else arrives without permission.
+  // Called once after the keeper chooses a first fish. A single founder
+  // lives here until the player chooses a neighbor.
   establish(kind: number, focus: number, name: string) {
     if (
       !this.keeper.life ||
       !starters.includes(kind) ||
       !Number.isInteger(focus) ||
-      focus < 1 ||
+      focus < 0 ||
       focus > 3 ||
       this.keeper.counts.purchases ||
       this.keeper.life.single
@@ -432,6 +434,8 @@ export class Tank {
     k.seed = seed
     k.startSmall()
     k.life = newLife(1, 1, true)
+    k.followLake()
+    k.nextVisit = 900
     this.eco.prefs.hide = true
     k.life.places[0].focus = focus
     k.shells = 0
@@ -1188,6 +1192,32 @@ export class Tank {
         if (pull > 0.37) f.behaviour = 'Following family'
       }
     }
+    // A pair shares a slow circling route through the middle distance.
+    // Keep collision avoidance, yaw, fin drive and water drag. A meal, a
+    // tap, a guided swim or a toy can all interrupt it without losing a bond.
+    if (this.keeper.life?.single && !f.meal && !f.eating) {
+      const court = this.keeper.localLife?.court
+      const slot = court?.on && court.pair ? court.pair.indexOf(f.id) : -1
+      if (e.sky === 'Storm') {
+        const shelter = smooth(0.28, 0.86, e.rain)
+        gy = mix(gy, (-1.78 + 0.44 * cos(k) - f.y) * 0.43, shelter * 0.77)
+        pace *= 1 - 0.31 * shelter
+        if (shelter > 0.52) f.behaviour = 'Sheltering'
+      } else if (slot >= 0 && court?.pair && activePair(this, this.keeper.journey!.current)) {
+        const partner = this.roster[court.pair[1 - slot]]
+        if (partner.swimming && !partner.meal) {
+          const phase = t * 0.139 + (slot ? PI : 0)
+          const pull = smooth(-0.32, 0.46, sin(0.078 * t + court.pair[0])) * (0.57 + 0.36 * court.progress)
+          const target = Math.min(edge * 0.54, 2.26) * sin(phase)
+          const layer = 0.64 * cos(phase) + 0.24 * sin(0.26 * t)
+          gx = mix(gx, (target - f.x) * 0.78 + 0.53 * cos(phase), pull)
+          gy = mix(gy, (layer - 0.46 - f.y) * 0.63 + sy * 0.52, pull)
+          gz = mix(gz, (1.56 + 0.49 * cos(phase) - f.z) * 0.45 + sz * 0.55, pull)
+          pace = mix(pace, 0.32 + 0.31 * clamp(abs(target - f.x) * 0.52), pull)
+          if (pull > 0.46) f.behaviour = 'Courting'
+        }
+      }
+    }
     if (f.interest && this.curiosity && t < this.curiosity.until) {
       const a = this.curiosity,
         d = Math.sqrt(distanceSq(f, a))
@@ -1425,8 +1455,9 @@ export class Tank {
       dt
     )
     for (const f of this.roster) {
-      const grew = f.age < growingTime && f.age + dt >= growingTime
-      f.age += dt
+      const nextAge = ageAfter(f.age, dt, !!this.keeper.life?.single)
+      const grew = f.age < growingTime && nextAge >= growingTime
+      f.age = nextAge
       if (grew) this.keeper.grow(f)
       if (f.swimming) this.swim(f, dt)
       else f.happy = Math.max(0, f.happy - dt)

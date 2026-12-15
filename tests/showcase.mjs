@@ -23,7 +23,7 @@ export function showcase() {
       const b = k.purchase('fish0').adopted
       const desired = freshGlows(f.profile.genes, b.profile.genes)[0]
       a.ok(k.start(f, b, true, desired))
-      growWhileAway(t, 270)
+      growWhileAway(t, 2400)
       a.equal(t.roster.at(-1).profile.genes.glow[0], desired)
     }
     if (i === 5) {
@@ -31,7 +31,7 @@ export function showcase() {
       a.ok(rehouse(t, 0, 0, 5))
       const partner = k.purchase('fish1').adopted
       a.ok(k.start(t.roster[2], partner))
-      growWhileAway(t, 270)
+      growWhileAway(t, 2400)
     }
     const pick = suggest(t, i),
       spec = exhibits[i]

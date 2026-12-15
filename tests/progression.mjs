@@ -69,7 +69,6 @@ for (const gl of [false, true]) {
     }
     const newSlot = async (slot) => {
       await act('slot-fresh', slot)
-      await click('[data-plant="1"]')
       await click('[data-starter="0"]')
       await click('#land [type=submit]')
       assert.deepEqual(await ready(), [1, 0, 0, 4, slot])

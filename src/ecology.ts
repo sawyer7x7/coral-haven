@@ -1,3 +1,4 @@
+import { frontAt } from './fronts.ts'
 import { seasonAt, calendars, type Calendar } from './seasons.ts'
 import { moonAt, moonlight, validPhase, automatic } from './lunar.ts'
 import { coats, windows } from './sunroom.ts'
@@ -115,13 +116,29 @@ export class Ecology {
   colonies: Colony[] = initialGrowth.map((growth) => ({ growth, age: 0 }))
   autoSky: Weather = 'Clear'
   untilWeather = 230
+  lakeSeed: number | null = null
+  // The progression lake always follows the forecast. Display aquariums
+  // retain their weather controls and any saved lighting presets.
+  followSky(seed: number) {
+    this.lakeSeed = seed
+    this.prefs.weather = 'Auto'
+    this.syncSky()
+    this.updateLight(30)
+  }
+  syncSky() {
+    if (this.lakeSeed === null) return
+    const { sky, end } = frontAt(this.lakeSeed, this.elapsed)
+    if (this.autoSky !== sky && sky === 'Storm') this.untilFlash = 7
+    this.autoSky = sky
+    this.untilWeather = end - this.elapsed
+  }
   private untilFlash = 12
   private rng = random(17305)
   private lightStore = 0.68
   private lastLocalHour = -1
 
   get sky(): Weather {
-    return this.prefs.weather === 'Auto' ? this.autoSky : this.prefs.weather
+    return this.lakeSeed !== null || this.prefs.weather === 'Auto' ? this.autoSky : this.prefs.weather
   }
   get avgGrowth() {
     return this.colonies.reduce((a, b) => a + b.growth, 0) / this.colonies.length
@@ -137,6 +154,7 @@ export class Ecology {
   }
 
   setWeather(next: Forecast) {
+    if (this.lakeSeed !== null) return
     this.prefs.weather = next
     if (next === 'Storm') this.untilFlash = 3.8
     if (next === 'Auto') this.untilWeather = 130 + this.rng() * 160
@@ -160,9 +178,10 @@ export class Ecology {
     this.sunset = damp(this.sunset, amber, 2.15, dt)
     this.night = damp(this.night, 1 - smooth(-0.29, 0.05, altitude), 2.15, dt)
     const [wind, cloud, rain] = conditions[this.sky]
-    this.wind = damp(this.wind, wind, 1.1, dt)
-    this.rain = damp(this.rain, rain, 1.35, dt)
-    this.cloud = damp(this.cloud, cloud, 0.92, dt)
+    const ease = this.lakeSeed === null || dt >= 30 ? 1 : 0.135
+    this.wind = damp(this.wind, wind, 1.1 * ease, dt)
+    this.rain = damp(this.rain, rain, 1.35 * ease, dt)
+    this.cloud = damp(this.cloud, cloud, 0.92 * ease, dt)
     this.moon = moonAt(this.day, this.hour, this.prefs.phase)
     this.lunarLight = damp(this.lunarLight, this.moon.lit, 1.55, dt)
     this.bloom = damp(this.bloom, moonlight(this.moon, this.night, this.cloud), 1.1, dt)
@@ -182,7 +201,10 @@ export class Ecology {
     } else if (this.prefs.clock === 'Local') this.localTime()
     if (this.prefs.clock !== 'Local') this.lastLocalHour = -1
 
-    if (this.prefs.weather === 'Auto' && (this.untilWeather -= dt) <= 0) {
+    if (this.lakeSeed !== null) {
+      this.untilWeather -= dt
+      if (this.untilWeather < 1e-7) this.syncSky()
+    } else if (this.prefs.weather === 'Auto' && (this.untilWeather -= dt) <= 0) {
       const r = this.rng()
       this.autoSky =
         this.autoSky === 'Storm'
@@ -355,7 +377,7 @@ export class Ecology {
       reefHealth: [0, 1],
       lightStore: [0, 1],
       meals: [0, 1e10],
-      untilWeather: [0, 500]
+      untilWeather: [0, 600]
     }
     for (const key of Object.keys(limits)) {
       const k = key as keyof typeof limits & keyof typeof data

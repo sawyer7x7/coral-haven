@@ -5,7 +5,9 @@ import { Bank, specimen, plantScene, neighbors } from './waterside.ts'
 import { naturalFish } from './naturalist.ts'
 import { vessels } from './journey.ts'
 import { visibleGroup } from './estates.ts'
-import { clamp, TAU } from './math.ts'
+import { activePair } from './courtship.ts'
+import { nestArt, eggStage } from './poolart.ts'
+import { clamp, TAU, mix, smooth } from './math.ts'
 import type { Tile } from './pixels.ts'
 import type { Tank } from './tank.ts'
 const { sin, cos, abs, floor, round, min, max, sqrt } = Math
@@ -23,7 +25,11 @@ function ink(tile: Tile) {
 // and yield to passing neighbours. Position is a function of game time,
 // so opening a menu or a second view does not teleport the school.
 function school(t: Tank, id: number, w: number, h: number, now: number) {
-  const ids = visibleGroup(t.keeper.life!, id)
+  const l = t.keeper.life!
+  const ids = visibleGroup(l, id)
+  const court = l.places[id].court
+  const pair = activePair(t, id, ids.length)
+  const shelter = l.single ? smooth(0.61, 0.95, t.eco.rain) : 0
   const count = ids.length,
     rows = clamp(Math.round(1.33 * sqrt(count)), 1, 6)
   const size = min(w * 0.32, h * 0.39, 0.401 * sqrt((w * h) / (count + 0.4)))
@@ -31,6 +37,9 @@ function school(t: Tank, id: number, w: number, h: number, now: number) {
     const fish = t.roster[n],
       row = i % rows
     const copies = Math.ceil((count - row) / rows)
+    const partner = pair?.indexOf(n) ?? -1
+    const bond = partner >= 0 && t.eco.health >= 0.7 ? (1 - shelter) * (0.58 + 0.38 * court!.progress) : 0
+    const circle = 0.139 * now + (partner === 1 ? Math.PI : 0)
     const phase =
       now * (0.075 + 0.022 * sin(id * 13 + row * 5.37)) +
       (id + 0.4) * 0.81 +
@@ -39,16 +48,17 @@ function school(t: Tank, id: number, w: number, h: number, now: number) {
     const depth = sin(n * 18.73 + 0.035 * now)
     const length =
       size * (1 + depth * 0.092) * clamp(fish.scale, 0.75, 1.12) * clamp(0.54 + fish.age / 395, 0.54, 1)
-    const yaw = cos(phase)
+    const yaw = mix(cos(phase), cos(circle), bond)
     const swish = clamp(abs(yaw) * 5.2, 0.35, 1)
     const width = length * swish
-    const x = w * (0.5 + 0.32 * sin(phase)) + 0.023 * w * sin(phase * 3.4 + n)
-    const y =
+    const x = w * (0.5 + mix(0.32 * sin(phase) + 0.023 * sin(phase * 3.4 + n), 0.175 * sin(circle), bond))
+    const regular =
       h *
       (0.378 +
         0.309 * ((row + 0.5) / rows) +
         0.037 * sin(0.24 * now + n * 12.7 + id) +
         0.018 * cos(0.128 * now + id))
+    const y = mix(regular, h * (0.535 + 0.082 * cos(circle)), bond) + h * 0.073 * shelter
     return { fish, x, y, width, length, depth, yaw }
   })
   for (let pass = 0; pass < 5; pass++) {
@@ -82,6 +92,21 @@ function swimmers(ctx: CanvasRenderingContext2D, t: Tank, id: number, now: numbe
     h = ctx.canvas.height
   const night = t.eco.night
   ctx.imageSmoothingEnabled = false
+  // Only the home with a reserved place shows the egg, even if an adult
+  // now lives elsewhere. Like the school this view owns no timers.
+  const egg = t.keeper.egg
+  if (egg?.nestStory?.home === id) {
+    const left = egg.due - t.keeper.time
+    const size = round(min(h * 0.102, w * 0.14))
+    const y = h * (0.76 - 0.005 * sin(now * (left < 8 ? 8 : 3)))
+    ctx.drawImage(
+      ink(nestArt[eggStage(left, egg.duration)]),
+      round(0.609 * w - size / 2),
+      round(y - size / 2),
+      size,
+      size
+    )
+  }
   for (const { fish, x, y, width, length, yaw, depth } of school(t, id, w, h, now)) {
     const art = naturalFish(fish.kind, fish.profile.genes)
     const sleep = night > 0.72 && cos(now * 0.08 + fish.id) > 0.46

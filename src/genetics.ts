@@ -67,11 +67,22 @@ export const naturalChance = 1 / 8
 export const wishPrice = 8
 export const nurserySeconds = 32
 export const growingTime = 180
+// Store biological age so saves keep the same growth and sprite proportions.
+export const youthScale = 8
+export const ageAfter = (age: number, dt: number, lake: boolean) => {
+  if (!lake || age >= growingTime) return age + dt
+  const left = (growingTime - age) * youthScale
+  return dt + 1e-8 >= left ? growingTime + Math.max(0, dt - left) : age + dt / youthScale
+}
+export const youthLeft = (age: number, lake: boolean) =>
+  Math.max(0, growingTime - age) * (lake ? youthScale : 1)
 export const restTime = 75
 export const maxSwimmers = 30
 export const maxResidents = 1000
 export const nameLimit = 16
+export type NestStory = { home: number; sky: 'Clear' | 'Rain' | 'Cloudy'; natural: boolean }
 export type Profile = {
+  nestStory?: NestStory
   parties?: Party[]
   keepsakes?: Stamp[]
   note?: string
@@ -99,6 +110,7 @@ export type Profile = {
 }
 export type Relative = { id: number; kind: number; profile: Profile }
 export type Egg = {
+  nestStory?: NestStory
   plan?: Tracked
   parents: Pair
   kind: number

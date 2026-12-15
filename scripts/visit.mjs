@@ -3,6 +3,9 @@
 import { writeFile } from 'node:fs/promises'
 import { strict as assert } from 'node:assert'
 import { showcase } from '../tests/showcase.mjs'
+import { growWhileAway } from '../src/whileaway.ts'
+import { outlook } from '../src/fronts.ts'
+import { setNatural } from '../src/courtship.ts'
 import { Tank } from '../src/tank.ts'
 import { rehouse } from '../src/estates.ts'
 import { frameInfo, takePhoto } from '../src/study.ts'
@@ -21,9 +24,21 @@ for (const [from, to] of [
 }
 assert(k.openTank(0))
 assert(k.purchase('fish17'))
-t.eco.prefs.clock = 'Cycle'
+// Begin the sample on a clear morning and let the normal forecast and
+// clock carry on from there. The sample has no special weather controls.
+const morning = outlook(k.seed, k.time, 12).find(
+  (f) => f.sky === 'Clear' && f.end - Math.max(k.time, f.start) > 295
+)
+assert(morning)
+if (morning.start > k.time) growWhileAway(t, morning.start - k.time + 1)
+// The exhibit fixture pauses nesting while arranging the six displays.
+// Give the live tour the same family behaviour as a player's own tanks.
+for (const home of k.life.places.keys()) assert(setNatural(t, home, true))
 t.eco.setHour(10)
+t.eco.prefs.clock = 'Cycle'
+t.eco.updateLight(60)
 t.advance(14)
+assert.equal(t.eco.sky, 'Clear')
 for (let i = 0; i < 4; i++) assert(takePhoto(t, frameInfo(t, 0, 960), i))
 k.newborn = null
 k.life.log = null

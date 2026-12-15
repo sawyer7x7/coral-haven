@@ -8,6 +8,7 @@ const { sin, cos, floor, round, abs, pow, max, min } = Math
 export const horizon = 84,
   meniscus = 128,
   artHeight = 540
+export const sunPosition = [0.45, 0.52, 0.61, 0.48, 0.44, 0.52]
 export const coasts = [
   // sky, light, clouds, far ridge, mountains, snow, far trees, tree shadows, sunlit tree, bank, cliff, lake
   [
@@ -74,7 +75,7 @@ export class Coastline extends Tile {
     this.p = coasts[home]
     this.home = home
     this.built = built
-    this.sunset = round(w * [0.45, 0.52, 0.61, 0.48, 0.44, 0.52][home])
+    this.sunset = round(w * sunPosition[home])
     this.building = round(w * [0.265, 0.712, 0.302, 0.685, 0.3, 0.735][home])
     this.pierSide = this.building > w / 2 ? -1 : 1
     this.falls = round(w * [0.72, 0.305, 0.626, 0.335, 0.705, 0.28][home])

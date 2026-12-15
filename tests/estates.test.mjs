@@ -65,7 +65,9 @@ test('start with one chosen fish and no money or supplies, then earn and choose 
     t.keeper.greet()
     t.keeper.pat(t.roster[0])
     t.advance(0.2)
-    a.equal(t.keeper.shells, 65)
+    a.equal(t.keeper.shells, 10)
+    a.equal(t.keeper.purchase(catalog.find((p) => p.fish?.kind === t.roster[0].kind).id), null)
+    growWhileAway(t, 3600)
     a.equal(t.keeper.ready.length, 0)
     a.equal(t.keeper.openTank(1, true), false)
     const k = partner(t)
@@ -85,6 +87,9 @@ test('start with one chosen fish and no money or supplies, then earn and choose 
     a.deepEqual(t.keeper.life.log.hatched, [2])
     a.equal(t.keeper.journey.homes.length, 1)
     a.equal(t.keeper.life.project.length, 0)
+    a.equal(t.keeper.openTank(1, true, 2), false)
+    a.ok(buildProject(t, 0))
+    growWhileAway(t, 4 * 3600)
     a.equal(t.keeper.openTank(1, true, 2), true)
     a.deepEqual(t.keeper.life.addresses, [0, 0, 1])
     a.deepEqual(
@@ -114,7 +119,7 @@ test('each exploratory swim reaches its patch in real space, and records one las
       a.equal(k.localLife.friend[n], 0)
       a.equal(rate(k.localLife, n), n === 0 ? 3 : 1.5)
       if (done && k.time < 60)
-        a.equal(k.shells, before + 12 * (allFinds(k.life).length - finds) + 25 * (k.level - level))
+        a.equal(k.shells, before + 4 * (allFinds(k.life).length - finds) + 5 * (k.level - level))
     }
     a.equal(rate(k.localLife, 3), 1.5)
     a.deepEqual(roundTrip(t).keeper.localLife.friend, [0, 0, 0])
@@ -166,7 +171,7 @@ test('time away never buys anything, charges twice for the same gap or punishes 
 })
 test('stopping a recurring nest preserves the current egg and never spends supplies', () => {
   const t = first()
-  growWhileAway(t, 1200)
+  growWhileAway(t, 3600)
   const k = partner(t)
   const supplies = { ...k.stock }
   a.ok(k.tendNest(0, 1))
@@ -175,7 +180,10 @@ test('stopping a recurring nest preserves the current egg and never spends suppl
   a.equal(k.life.nest, null)
   growWhileAway(t, 2400)
   a.equal(t.roster.length, 3)
-  a.ok(k.openTank(1, true))
+  a.ok(buildProject(t, 0))
+  growWhileAway(t, 4 * 3600)
+  a.equal(pioneer(t), 2, 'the proposed founder preserves the pair in their first home')
+  a.ok(k.openTank(1, true, 0)) // Move an adult to separate the pair.
   growWhileAway(t, 80_000)
   a.equal(t.roster.length, 3)
   for (const key of Object.keys(supplies)) a.ok(k.stock[key] >= supplies[key])
@@ -187,6 +195,8 @@ test('move residents among working tanks without ever leaving a room empty', () 
   partner(t)
   a.ok(t.keeper.tendNest(0, 1))
   growWhileAway(t, 1100)
+  a.ok(buildProject(t, 0))
+  growWhileAway(t, 4 * 3600)
   a.ok(t.keeper.openTank(1, true, 2))
   t = roundTrip(t)
   const l = t.keeper.life
@@ -217,16 +227,20 @@ test('six productive tanks and a full sanctuary can be built from the first adul
   let t = first()
   for (let i = 0; i < 3; i++) a.ok(t.keeper.plant())
   t.advance(0.5)
-  growWhileAway(t, 1200)
+  growWhileAway(t, 3600)
   partner(t)
   a.ok(t.keeper.tendNest(0, 1))
   for (let id = 0; id < vessels.length; id++) {
     const k = t.keeper
     a.equal(k.journey.current, id)
     a.equal(k.tier, id)
-    if (id > 0) a.equal(t.fish.length, 1)
+    if (id > 0)
+      a.deepEqual(
+        t.fish.map((f) => f.id),
+        [0, 1]
+      )
     a.equal(k.life.places.length, id + 1)
-    growWhileAway(t, 8 * 3600)
+    growWhileAway(t, (id < 2 ? 24 : 120) * 3600)
     a.equal(k.egg, null)
     a.equal(t.roster.length, k.familyLimit)
     a.equal(k.life.places.length, id + 1)
@@ -240,8 +254,10 @@ test('six productive tanks and a full sanctuary can be built from the first adul
     a.equal(k.life.project.length, id + 1)
     if (id + 1 < vessels.length) {
       a.ok(k.canUpgrade)
-      a.equal(k.openTank(id + 1, true, -1), true)
+      // Move the designated parents together as their school grows.
+      a.equal(k.openTank(id + 1, true, 0), true)
       a.equal(k.openTank(id + 1, true, -1), false)
+      a.ok(rehouse(t, 1, id, id + 1))
     }
     t = roundTrip(t)
   }
@@ -251,6 +267,7 @@ test('six productive tanks and a full sanctuary can be built from the first adul
   a.ok(k.aurora)
   a.equal(t.roster.length, 30)
   a.ok(!completeSanctuary(l))
+  a.ok(k.stopNest())
   for (let id = 0; id < 6; id++) {
     while (occupancy(l, id) < id + 2) {
       const source = l.places.findIndex((_, j) => occupancy(l, j) > j + 2)
@@ -314,14 +331,16 @@ test('a fresh clock, year-long absence, feeding after a break and live play shar
   roundTrip(t)
 })
 
-test('keep families together across visits, and send the next hatch to a tank with space', () => {
+test('a chosen pair nests in its own tank and waits for room, even while the keeper is visiting elsewhere', () => {
   let t = first()
   growWhileAway(t, 3600)
   const k = partner(t)
   a.ok(k.tendNest(0, 1))
-  growWhileAway(t, 300)
+  growWhileAway(t, 3600)
+  a.ok(buildProject(t, 0))
+  growWhileAway(t, 4 * 3600)
   a.ok(k.openTank(1, true, 2))
-  growWhileAway(t, 1800)
+  growWhileAway(t, 3 * 3600)
   // Both parents stayed in Pebble Pool. Two more hatched there.
   a.deepEqual(k.life.addresses, [0, 0, 1, 0, 0])
   a.deepEqual(
@@ -330,13 +349,17 @@ test('keep families together across visits, and send the next hatch to a tank wi
   )
   a.deepEqual(k.journey.homes[0].members, [0, 1, 3, 4])
   a.ok(k.stopNest())
+  a.equal(k.start(t.roster[0], t.roster[1]), false)
+  a.ok(rehouse(t, 4, 0, 1))
   a.ok(k.start(t.roster[0], t.roster[1]))
   t = roundTrip(t)
-  t.advance(42)
-  a.deepEqual(t.keeper.life.addresses, [0, 0, 1, 0, 0, 1])
+  a.equal(rehouse(t, 4, 1, 0), false, 'the last spot belongs to the egg')
+  a.ok(rehouse(t, 0, 0, 1))
+  growWhileAway(t, 600)
+  a.deepEqual(t.keeper.life.addresses, [1, 0, 1, 0, 1, 0])
   a.deepEqual(
     t.fish.map((f) => f.id),
-    [2, 5]
+    [0, 2, 4]
   )
   a.deepEqual(t.roster[5].profile.parents, [0, 1])
   roundTrip(t)
@@ -372,9 +395,9 @@ test('dedicate all six exhibits by curating families, visible traits, a wished g
   const k = t.keeper,
     l = k.life
   a.ok(k.openTank(0))
-  a.equal(k.perMinute, 19)
-  a.equal(k.keeperXp, 6)
-  a.equal(k.pearlSpeed, 1.75 * 1.75)
+  a.equal(k.perMinute, 12)
+  a.equal(k.keeperXp, 5)
+  a.equal(k.pearlSpeed, 0.21 * 1.75 * 1.75)
   a.equal(l.places[0].exhibit.founders[1], 0)
   a.equal(l.addresses[0], 5)
   for (const bad of [

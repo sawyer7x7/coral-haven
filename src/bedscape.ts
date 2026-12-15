@@ -143,34 +143,60 @@ export function banks(g: Tile, id: number, water: number[], leaf: number[]) {
       }
     }
     if (id === 4) {
-      // Glacial cliffs plunge into the lake. Glints of mica break up
-      // the basalt facets beneath the pale overhang.
-      const ice = [0x142b45, 0x243a58, 0x28536c, 0x57859b, 0x8ab2be, 0xbad4d3, 0xe3e7d7]
+      // The terrace is columnar basalt under pale, chipped ice. Shaded
+      // seams run across several faces, catching light on the lower lip.
+      const ice = [0x162b45, 0x243a58, 0x31526a, 0x528198, 0x8ab2be, 0xbad4d3, 0xe3e7d7]
       for (let layer = 0; layer < 2; layer++) {
-        const p = ice.map((a) => tint(a, fog, layer ? 0.18 : 0.54))
-        let x = min(w * 0.3, 301) - layer * w * 0.072
+        const p = ice.map((a) => tint(a, fog, layer ? 0.19 : 0.53))
+        const value = Array.from({ length: 61 }, (_, i) =>
+          tint(p[floor(i / 10)], p[min(6, floor(i / 10) + 1)], (i % 10) / 10)
+        )
+        let x = round(min(w * 0.31, 292) - layer * w * 0.073)
         while (x > -6) {
-          const width = max(4, round((10 + n(28)) * s)),
-            bevel = round(width * 0.34)
-          const y = round(347 - (1 - x / (w * 0.26)) ** 2 * 201 - 58 * r() - layer * 51)
-          const top = max(124, y)
-          const split = x - width * 0.43
-          const poly = (pts: number[], c: number) =>
-            g.poly(
-              pts.map((a, i) => (i % 2 ? a : at(a))),
-              c
-            )
-          poly([x, top, x + bevel, top + bevel, x + bevel, 448, x - width, 448, x - width, top], p[1])
-          poly([split, top + bevel * 2, x + bevel, top + bevel, x + bevel, 444, split, 444], p[3])
-          poly([x - width, top, split, top + bevel * 2, split, 444, x - width, 444], p[2])
-          poly([x - width, top, x, top - bevel, x + bevel, top + bevel, split, top + bevel * 2], p[5])
-          line(x - width, top, split, top + bevel * 2, p[4])
-          line(split, top + bevel * 2, x + bevel, top + bevel, p[6])
-          line(split, top + bevel * 2, split, top + bevel * 3 + n(77), p[4])
-          for (let j = 0; j < width * 3; j++) {
-            const a = x - width + r() * (width + bevel),
-              b = top + bevel * 2 + n(max(1, 427 - top))
-            line(a, b, a, b + n(11), p[a < split ? 1 + n(2) : 2 + n(3)])
+          const width = max(5, round((14 + n(29)) * s))
+          const top = max(143, round(353 - (1 - x / (w * 0.27)) ** 2 * 186 - 47 * r() - layer * 39))
+          const edge = width * (0.43 + 0.22 * r()),
+            slope = 0.24 + 0.15 * r(),
+            phase = r() * 9
+          const height = 12 + n(29)
+          let rough = 0,
+            streak = 0
+          for (let u = 0; u <= width; u++) {
+            // Small changes to the facet angle keep light and reflection
+            // connected at the rim. The back edge recedes into blue mist.
+            const col = at(x - width + u)
+            rough = clamp(0.77 * rough + (r() - 0.5) * 2, -2.5, 2.5)
+            const rim = top + round(slope * min(u * 1.45, (width - u) * 0.78 + width * 0.43) + rough)
+            const peak = top + round(-slope * min(u * 0.64, (width - u) * 1.24) + rough * 0.6)
+            for (let y = peak; y <= rim; y++) {
+              const shine = sin(0.73 * y + 0.34 * u + phase) + 0.54 * sin(0.82 * u - 0.39 * y)
+              const light = (y === rim ? 54 : 46) + shine * 3.2 + 6 * (r() - 0.5)
+              g.pixel(col, y, value[clamp(round(light), 35, 60)])
+            }
+            if (r() < 0.44) streak = (r() - 0.5) * 6
+            const slopeY = round(u < edge ? u * 0.32 : edge * 0.32 - (u - edge) * 0.24)
+            const ledge = top + height + slopeY + round(rough)
+            for (let y = rim + 1; y < 448; y++) {
+              const depth = y - rim
+              const stone = u + sin(0.058 * y + phase) * 1.1 + sin(0.21 * y + phase) * 0.7
+              const split = stone - edge
+              const stratum = (y - ledge + 36) % 36
+              const seam = stratum < 2 ? -5 : stratum === 2 ? 4 : 0
+              const highlights = (depth < 6 ? 8 - depth : 0) + (split >= 0 && split < 1.4 && depth < 73 ? 7 : 0)
+              const dark = (u > width - 2 ? 7 : 0) + clamp((y - 211) / 22, 0, 10)
+              const face = split < 0 ? 23 : 32
+              const fleck = r()
+              const light =
+                face +
+                seam +
+                streak +
+                highlights -
+                dark +
+                2.1 * sin(stone * 0.73 + phase) +
+                1.7 * cos(0.17 * y + u * 0.22) +
+                (fleck < 0.018 ? 7 : fleck * 3 - 1.5)
+              g.pixel(col, y, value[clamp(round(light), 2, 51)])
+            }
           }
           x -= width - 1
         }

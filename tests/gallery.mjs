@@ -77,6 +77,7 @@ for (const gl of [false, true]) {
     a.equal(await view.locator('main,button,input').count(), 0)
     a.deepEqual(await check(), [true, -1, false])
     const before = await htmlState()
+    const perMinute = await host.evaluate(() => tank.keeper.perMinute)
     const key = (key) => view.keyboard.press(key)
     const ink = () =>
       view.evaluate(() => {
@@ -121,7 +122,7 @@ for (const gl of [false, true]) {
     a.ok(Math.abs(after.ecology.elapsed - before.ecology.elapsed - 46.35) < 0.04)
     a.deepEqual(after.keeper.life.addresses, before.keeper.life.addresses)
     a.deepEqual(after.active, before.active)
-    a.equal(after.keeper.shells, before.keeper.shells + (before.keeper.life.paid + 46.35 >= 60 ? 13 : 0))
+    a.equal(after.keeper.shells, before.keeper.shells + (before.keeper.life.paid + 46.35 >= 60 ? perMinute : 0))
     a.equal(after.keeper.counts.purchases, before.keeper.counts.purchases)
     await view.close()
     await tick()

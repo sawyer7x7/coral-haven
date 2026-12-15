@@ -93,7 +93,7 @@ void main(){
   vec2 stroke=(normalMatrix*normal).xy;
   stroke/=max(.28,length(stroke));
   stroke.x*=projectionMatrix[0][0]/projectionMatrix[1][1];
-  clip.xy+=stroke*clip.w*outline*.0059*min(uZoom,1.7)*growing;
+  clip.xy+=stroke*clip.w*outline*mix(.0059,.0026,uField)*min(uZoom,1.7)*growing;
   clip.z+=clip.w*outline*.00021;
   gl_Position=clip;
 }
@@ -107,7 +107,7 @@ uniform vec3 rootColor,tipColor;
 uniform float growth,outline;
 void main(){
   if (vTraits.x>growth) discard;
-  vec3 ink=vec3(.113,.094,.32);
+  vec3 ink=mix(vec3(.113,.094,.32),vec3(.093,.162,.172),uField);
   vec3 N=normalize(vNormal+vec3(0.,0.,.001)),V=normalize(cameraPosition-vWorld);
   if(dot(N,V)<0.)N=-N;
   // Five paint bands, a top-left highlight and a violet shadow.
@@ -119,6 +119,10 @@ void main(){
      steps<2.5 ? rootColor : steps<3.5 ? mix(rootColor,tipColor,.45) :
      steps<4.5 ? mix(rootColor,tipColor,.78) : tipColor;
   if(value>.92)c=mix(tipColor,vec3(1.,1.,.89),.54);
+  if(uField>.5){
+    c=mix(c,vec3(dot(c,vec3(.33,.54,.13))),.31);
+    c=mix(c,vec3(.23,.375,.365),.14);
+  }
   if(outline>.5)c=ink;
   c*=mix(vec3(1.+uDusk*.18,1.-.05*uDusk,1.-.12*uDusk),vec3(.4,.4,.87),uNight);
   c*=1.-vec3(.42,.28,.17)*uCloud;
@@ -183,7 +187,7 @@ export class Corals {
       const [u, v, z, size] = beds[i],
         p = fromScreen(u, v, z, tank.aspect)
       m.position.set(p.x, p.y, p.z)
-      const scale = size * (0.41 + c.growth * 0.66) * (tank.keeper.natural ? 0.74 : 1)
+      const scale = size * (0.41 + c.growth * 0.66) * (tank.keeper.natural ? 0.68 : 1)
       m.scale.set(scale * clamp(tank.aspect / 1.45, 0.48, 1.3), scale, scale)
       m.material.uniforms.growth.value = 0.17 + c.growth * 0.88
     })

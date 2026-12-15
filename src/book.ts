@@ -1,3 +1,15 @@
+import {
+  gentle,
+  lakeHome,
+  smallSchool,
+  lakeProfile,
+  lakeShop,
+  earlyShore,
+  naturalNests,
+  nurseryKey
+} from './lakeside.ts'
+import { nestArt, eggStage } from './poolart.ts'
+import { setNatural, courtReport } from './courtship.ts'
 import { fieldShutter, saveWildlife } from './fieldcamera.ts'
 import { openExhibit, suggest, exhibits } from './exhibits.ts'
 import { studio, savePrint } from './curator.ts'
@@ -135,7 +147,7 @@ import {
   freshGlows,
   wishPrice,
   options,
-  growingTime,
+  youthLeft,
   nurserySeconds,
   maxSwimmers,
   trinkets
@@ -252,6 +264,7 @@ type Page =
   | 'swap'
   | 'wear'
 type Archive = {
+  details?: boolean
   habitat?: HabitatView
   leader?: number
   tankId?: number
@@ -574,6 +587,8 @@ export class Book {
     const k = this.t.keeper
     if (page === 'habitats' && goal && k.life && k.journey) {
       const id = k.journey.current
+      if (goal === 'log') this.view.habitat = { zone: 3 }
+      if (goal === 'shore') this.view.habitat = { zone: 0 }
       if (goal === 'room') this.view.habitat = { zone: 1 }
       if (goal === 'studio') this.view.habitat = { zone: 0, studio: studio(this.t, id) }
       if (goal === 'wild') this.view.habitat = { zone: 2 }
@@ -645,6 +660,7 @@ export class Book {
     this.view = {
       ...this.view,
       ...clean,
+      details: false,
       page,
       ...(page === 'item' ? { orderCard: undefined } : {}),
       ...(page === 'nursery' ? { trackDream: undefined, trackShow: undefined, trackStar: undefined } : {}),
@@ -710,6 +726,8 @@ export class Book {
     if (this.page === 'seasons') return [k.season, this.t.eco.day].join('|')
     if (this.page === 'item' && this.view.offer.category === 'Scenes' && this.view.offer.art === mill)
       return String(k.season)
+    if (this.page === 'habitats' && k.life?.single) return this.t.eco.sky
+    if (this.page === 'home' && this.simple()) return this.t.eco.sky + Math.floor(this.t.eco.hour * 60)
     if (this.page === 'arrival') return this.readiness(f)
     if (
       (this.page === 'sky-plan' || this.page === 'dream-plan' || this.page === 'match-show') &&
@@ -726,11 +744,34 @@ export class Book {
     if (this.page === 'fish')
       return [f.profile.bond, adult(f), f.happy > 0, f.profile.restUntil > k.time].join('|')
     if (this.page === 'nursery') {
-      if (k.egg) return 'egg'
+      if (k.egg)
+        return k.life?.single && k.life.berth !== k.journey?.current ? 'egg' + nurseryKey(this.t) : 'egg'
       if (k.newborn !== null) return 'baby' + k.newborn
-      return this.view.pair.map((id) => (id >= 0 ? this.readiness(this.t.roster[id]) : '')).join('|')
+      return (
+        (k.life?.single ? nurseryKey(this.t) : '') +
+        this.view.pair.map((id) => (id >= 0 ? this.readiness(this.t.roster[id]) : '')).join('|')
+      )
     }
     return ''
+  }
+  private simple() {
+    const v = this.view
+    if (!gentle(this.t) || v.details) return false
+    if (v.page === 'home' || v.page === 'arrival') return true
+    if (v.page === 'nursery') return !v.charm && !v.trackDream && !v.trackShow && v.trackStar === undefined
+    if (v.page === 'fish') return true
+    if (v.page === 'myfish') return !v.selectedCard && v.group === 'All' && !v.query
+    if (v.page === 'shop') return this.t.keeper.tier < 3 && v.category === 'Fish' && !v.aisle
+    if (this.t.keeper.tier !== 0) return false
+    if (v.page === 'habitats')
+      return (
+        !v.habitat?.zone &&
+        !v.habitat?.camera &&
+        !v.habitat?.studio &&
+        !v.habitat?.watch &&
+        v.habitat?.house === undefined
+      )
+    return false
   }
   private header() {
     const page = this.page,
@@ -943,6 +984,12 @@ export class Book {
           'aria-label="View most recent family tree"'
         )
     }
+    if (this.simple())
+      return `<div class="book-head">${back}${motif(image)}
+     <div class="book-status" aria-hidden="true" ${this.notice ? '' : 'hidden'}>${safe(this.notice)}</div>
+     <h2 id="panel-title">${page === 'home' ? 'Coral Haven' : page === 'habitats' ? 'Habitats' : title}</h2>
+     <button type="button" class="book-x close-book" data-do="close" aria-label="Close panel">${icon('X', 17)}</button>
+     </div>`
     return `<div class="book-head ${shop ? 'merchant' : ''}">${back}
       ${shop ? vendor.svg('mascot') : page === 'cafe' ? dishes[0].svg('charm') : page === 'dreams' ? moonMark : motif(image)}
       <div class="book-status" aria-hidden="true" ${this.notice ? '' : 'hidden'}>${safe(this.notice)}</div>
@@ -992,12 +1039,12 @@ export class Book {
     let markup = ''
     switch (v.page) {
       case 'habitats':
-        if (!v.habitat) v.habitat = { zone: k.returned ? 3 : 0 }
+        if (!v.habitat) v.habitat = { zone: k.returned && !gentle(t) ? 3 : 0 }
         if (v.habitat.zone === 3 && k.returned) {
           k.returned = false
           k.version++
         }
-        markup = habitatBook(t, v.habitat)
+        markup = this.simple() ? earlyShore(t) : habitatBook(t, v.habitat)
         break
       case 'tanks':
         markup = tankBook(t, this.event.files, (v.tankId ??= suggestedTank(t)), !!v.gear, v.leader)
@@ -1102,6 +1149,10 @@ export class Book {
         markup = matchShow(t, v.show!, v.showMode ?? 0)
         break
       case 'home':
+        if (this.simple()) {
+          markup = lakeHome(t)
+          break
+        }
         markup = reefMenu(t, v.homeTab ?? 'Play', v.homeIdea ?? 0)
         break
       case 'find':
@@ -1169,7 +1220,7 @@ export class Book {
         markup = treasurePage(t, v.plot)
         break
       case 'shop':
-        markup = shelves(k, v.category, v.aisle)
+        markup = this.simple() ? lakeShop(t) : shelves(k, v.category, v.aisle)
         break
       case 'item': {
         const before = this.stack.at(-1)
@@ -1198,12 +1249,16 @@ export class Book {
       case 'wear':
       case 'pal':
       case 'swap':
-        markup = this.roster()
+        markup = this.simple() ? smallSchool(t) : this.roster()
         break
       case 'buddies':
         markup = friendship(t, f)
         break
       case 'fish':
+        if (this.simple()) {
+          markup = lakeProfile(t, f, this.editing)
+          break
+        }
         markup = fishProfile(t, f, this.editing)
         break
       case 'message':
@@ -1271,6 +1326,10 @@ export class Book {
         markup = k.egg
           ? waiting(t)
           : couple(t, t.roster[v.pair[0]], t.roster[v.pair[1]], v.charm, v.desired, !!v.trackDream)
+        if (k.life?.single) {
+          if (!k.egg && this.simple()) markup = naturalNests(t, true)
+          else markup += naturalNests(t)
+        }
         if (!k.egg && v.trackDream) {
           const [a, b] = v.pair.map((i) => t.roster[i])
           markup = trackingDream(v.trackDream, a, b, v.charm, v.desired) + markup
@@ -1285,6 +1344,7 @@ export class Book {
         }
         break
     }
+    this.box.classList.toggle('lake-simple', this.simple())
     this.box.innerHTML = this.header() + `<div class="book-content">${markup}</div>`
     if (this.booth) {
       this.booth.close()
@@ -1292,13 +1352,16 @@ export class Book {
     }
     this.song = v.page === 'tunes' ? this.event.createSong(f.id) : undefined
     if (v.page === 'booth') this.booth = this.event.createBooth()
-    if (v.page === 'tanks') fillTankCards(this.box, t)
+    if (v.page === 'tanks' || v.page === 'arrival' || v.page === 'nursery') fillTankCards(this.box, t)
     if (v.page === 'habitats') paintHomes(this.box, t)
     this.windowPreview = v.page === 'windows' ? new WindowPreview(this.box, t, v.room!) : undefined
     this.windowPreview?.tick(this.event.frame())
     const card = this.box.querySelector<HTMLImageElement>('#proof')
     this.pageTree = v.page === 'lineage' ? mountTree(this.box, t, f.id, v.map!) : undefined
-    if (v.page === 'home') refreshPier(this.box, t)
+    if (v.page === 'home') {
+      if (this.simple()) fillTankCards(this.box, t)
+      else refreshPier(this.box, t)
+    }
     if (v.page === 'sky') refreshSky(this.box, t, v.plot)
     if (v.page === 'atlas') refreshMap(this.box, t, v.port)
     const travel = this.box.querySelector<HTMLImageElement>('.island-post')
@@ -1379,12 +1442,18 @@ export class Book {
                         ? 'Choose who will rest in the lagoon in place of ' + nameOf(this.fish) + '.'
                         : v.page === 'wear'
                           ? 'Who should wear the ' + trinkets[v.offer.art].toLowerCase() + '?'
-                          : t.fish.length +
-                            ' / ' +
-                            t.keeper.capacity +
-                            ' in reef · ' +
-                            (t.roster.length - t.fish.length) +
-                            ' in lagoon'
+                          : t.keeper.life?.single
+                            ? t.roster.length +
+                              ' fish · ' +
+                              (t.keeper.tier + 1) +
+                              ' ' +
+                              (t.keeper.tier ? 'tanks' : 'tank')
+                            : t.fish.length +
+                              ' / ' +
+                              t.keeper.capacity +
+                              ' in reef · ' +
+                              (t.roster.length - t.fish.length) +
+                              ' in lagoon'
     const filter =
       v.page === 'traveler' ||
       v.page === 'hosts' ||
@@ -1448,7 +1517,9 @@ export class Book {
                   : v.group === 'Favorites'
                     ? 'Tap the heart by a fish’s name to favorite it.'
                     : v.group === 'Lagoon'
-                      ? 'The lagoon is empty. It’s a resting place for fish outside your reef.'
+                      ? k.life?.single
+                        ? 'All your fish are swimming here.'
+                        : 'The lagoon is empty. It’s a resting place for fish outside your reef.'
                       : v.group === 'Babies'
                         ? 'Your whole school has grown up.'
                         : 'A star charm can give your next hatchling a glow.'
@@ -1637,7 +1708,7 @@ export class Book {
         return
       case 'offshore':
       case 'pond':
-        this.go('shop', { category: 'Fish', aisle: id })
+        this.go('shop', { category: 'Fish', aisle: id, details: true })
         return
       case 'decor':
         this.go('shop', { category: 'Decor' })
@@ -1795,6 +1866,31 @@ export class Book {
     this.keyMode = key
     v.focus = info(button)
     switch (action) {
+      case 'lake-once': {
+        if (v.page !== 'nursery' || !k.life?.single || k.egg) return
+        const pair = courtReport(t, k.journey!.current).pair
+        if (pair?.join('-') === id && k.start(t.roster[pair[0]], t.roster[pair[1]])) {
+          v.scroll = 0
+          this.event.reward()
+        }
+        break
+      }
+      case 'lake-auto': {
+        const court = k.life?.places[+id]?.court
+        if (court && k.journey?.current === +id) setNatural(t, +id, !court.on)
+        break
+      }
+      case 'lake-more':
+        this.go(v.page, { ...v, scroll: 0, details: true, focus: '' })
+        return
+      case 'lake-buy': {
+        const offer = listing(id)
+        if (!offer?.fish || v.page !== 'shop') return
+        v.offer = offer
+        v.orderCard = undefined
+        this.buy(button)
+        return
+      }
       case 'back':
         if (!this.back()) this.event.close()
         return
@@ -2751,7 +2847,7 @@ export class Book {
           this.tell(
             '+' +
               (type === 'bites' ? '3 berry bites' : type === 'cocoa' ? '1 cozy cocoa' : '1 star charm') +
-              ' · +20 shells · +15 XP',
+              (k.life?.single ? ' · +5 shells · +4 XP' : ' · +20 shells · +15 XP'),
             true
           )
         }
@@ -3263,7 +3359,12 @@ export class Book {
         const before = k.shells
         if (k.pat(f)) {
           k.settle()
-          this.tell(f.profile.name + ' loved that! · +' + (k.shells - before) + ' shells', true)
+          this.tell(
+            f.profile.name +
+              ' loved that!' +
+              (k.shells > before ? ' · +' + (k.shells - before) + ' shells' : ''),
+            true
+          )
         }
         break
       }
@@ -3424,7 +3525,7 @@ export class Book {
       }
       case 'breed-with':
         if (!k.egg) k.newborn = null
-        this.go('nursery', { pair: pairDefaults(t, f), charm: false, desired: 0 })
+        this.go('nursery', { pair: pairDefaults(t, f), charm: false, desired: 0, details: true })
         return
       case 'again':
         this.acknowledge()
@@ -3450,7 +3551,16 @@ export class Book {
         this.tell('Choose any two ready adults without a charm or a breeding plan.')
         break
       case 'nest-stop':
-        if (k.stopNest()) this.tell(k.egg ? 'Nesting stopped. Your egg will still hatch.' : 'Nesting stopped.')
+        if (k.stopNest())
+          this.tell(
+            k.life?.single
+              ? k.egg
+                ? 'Plan stopped. Your egg will still hatch.'
+                : 'Plan stopped. Each tank keeps its natural nesting setting.'
+              : k.egg
+                ? 'Nesting stopped. Your egg will still hatch.'
+                : 'Nesting stopped.'
+          )
         break
       case 'breed': {
         const [a, b] = v.pair.map((id) => t.roster[id])
@@ -3488,7 +3598,7 @@ export class Book {
       paintHomes(this.box, t)
       if (this.view.habitat?.watch || this.view.habitat?.camera) return
     }
-    if (this.page === 'home') refreshPier(this.box, t)
+    if (this.page === 'home' && !this.simple()) refreshPier(this.box, t)
     if (this.page === 'sky') refreshSky(this.box, t, this.view.plot)
     if (this.page === 'atlas') refreshMap(this.box, t, this.view.port)
     if (this.page === 'party') {
@@ -3527,7 +3637,7 @@ export class Book {
       // Keep a focused search field mounted while candidates finish resting.
       const redraw = !focused && (changed || this.ageSnapshot !== this.ageState())
       if (redraw) {
-        const birth = this.page === 'nursery' && this.ageSnapshot === 'egg' && !k.egg
+        const birth = this.page === 'nursery' && this.ageSnapshot.startsWith('egg') && !k.egg
         if (birth) this.view.scroll = 0
         this.render(!birth)
       }
@@ -3559,10 +3669,10 @@ export class Book {
       const cooldown = secondsLeft(f.profile.petAt + 15, k.time)
       const button = this.box.querySelector<HTMLButtonElement>('[data-act="pat"]')
       if (button && button.disabled !== !!cooldown) button.disabled = !!cooldown
-      this.changeText('#pat-label', cooldown ? 'Pat · ' + cooldown + 's' : 'Pat')
+      this.changeText('#pat-label', cooldown ? (this.simple() ? 'Happy' : 'Pat · ' + cooldown + 's') : 'Pat')
       this.changeText('#fullness', Math.round(f.energy * 100) + '%')
       this.changeText('#behavior', f.swimming ? f.behaviour : 'Resting')
-      this.changeText('#grow-time', 'Baby · ' + clock(secondsLeft(growingTime, f.age)))
+      this.changeText('#grow-time', 'Baby · ' + clock(Math.ceil(youthLeft(f.age, !!k.life?.single))))
     }
     if (this.page === 'nursery' && k.egg) {
       const left = secondsLeft(k.egg.due, k.time)
@@ -3575,7 +3685,14 @@ export class Book {
       if (bar)
         bar.style.width =
           (100 * (1 - (k.egg.due - k.time) / (k.egg.duration ?? nurserySeconds))).toFixed(1) + '%'
-      if (!this.showingCrack && left < 12) {
+      if (k.egg.nestStory) {
+        const figure = this.box.querySelector<HTMLElement>('#hatching')
+        const stage = eggStage(left, k.egg.duration)
+        if (figure && Number(figure.dataset.stage) !== stage) {
+          figure.dataset.stage = String(stage)
+          figure.innerHTML = nestArt[stage].svg('charm roe')
+        }
+      } else if (!this.showingCrack && left < 12) {
         this.box.querySelector('#hatching')!.innerHTML = motif('crack')
         this.showingCrack = true
       }

@@ -1,3 +1,5 @@
+import { affinities, weatherWord } from './courtship.ts'
+import { weatherIcon } from './chrome.ts'
 import { homeName, findSpace } from './estates.ts'
 import { naturalFish } from './naturalist.ts'
 import { favoriteToy, toys } from './toybox.ts'
@@ -29,7 +31,7 @@ import {
   shopHats,
   outcomes,
   nameLimit,
-  growingTime
+  youthLeft
 } from './genetics.ts'
 import type { Genome, Gene } from './genetics.ts'
 import { species, form, aisleOf, type Aisle } from './species.ts'
@@ -195,6 +197,18 @@ export function shelves(k: Keeper, category: Category, aisle: Aisle = 'home') {
     )
   )
 }
+function nestingGuide(kind: number) {
+  const pref = affinities[kind]
+  return (
+    'Natural nests need ' + weatherWord[pref.weather] + ' and a tank with at least ' + pref.spaces + ' places.'
+  )
+}
+export function story(t: Tank, f: Fish) {
+  const record = f.profile.nestStory
+  if (!record || !f.profile.parents) return ''
+  const parents = f.profile.parents.map((id) => nameOf(t.roster[id])).join(' and ')
+  return `<p class="birth-story">${icon(weatherIcon[record.sky], 16)} ${parents} ${record.natural ? 'nested on their own' : 'nested with your help'} at ${homeName(record.home)} in ${weatherWord[record.sky]}.</p>`
+}
 export function itemDetail(t: Tank, p: Product, done = false, order?: Target) {
   const k = t.keeper
   const reason = k.unavailable(p, order)
@@ -266,7 +280,7 @@ export function itemDetail(t: Tank, p: Product, done = false, order?: Target) {
     <div class="item-copy">
       ${bonus && bonus.n >= bonus.target && p.level > k.level && !owned ? `<div class="positive">${motif('spark')} Unlocked early!</div>` : ''}
       ${done ? `<div class="positive">${motif('tick')} Added to your collection</div>` : ''}
-      <h3>${p.name}${p.quantity! > 1 ? ' ×' + p.quantity : ''}</h3><p>${info}</p>
+      <h3>${p.name}${p.quantity! > 1 ? ' ×' + p.quantity : ''}</h3><p>${info}</p>${k.life?.single && p.fish ? `<p>${nestingGuide(p.fish.kind)}</p>` : ''}
       ${sample && 'habit' in sample ? `<p class="offshore-note">${sample.habit}</p>` : ''}
       ${p.stock ? `<p class="stock-line">${motif('bag')} In your bag · ${k.stock[p.stock]}</p>` : ''}
       ${p.fish ? `<div class="tag-row">${geneName('color', p.fish.color, p.fish.kind)}<span>${options.tail[p.fish.tail]} tail</span></div>` : ''}
@@ -389,13 +403,14 @@ export function fishProfile(t: Tank, f: Fish, edit = false) {
     </div>
     <div class="profile-side">
       ${name}
-      <div class="spec-heading">${s.name} · ${grown ? 'Adult' : `<span id="grow-time">Baby · ${clock(secondsLeft(growingTime, f.age))}</span>`}</div>
+      <div class="spec-heading">${s.name} · ${grown ? 'Adult' : `<span id="grow-time">Baby · ${clock(Math.ceil(youthLeft(f.age, !!k.life?.single)))}</span>`}</div>
       ${hearts(p.bond)}
       <div class="btn-row care">${care}</div>
       <div class="nature-name">${options.nature[p.genes.nature[0]]} ${p.genes.glow[0] ? geneName('glow', p.genes.glow[0], f.kind) : ''} ${p.mutation ? '<span class="mutant">Mutation</span>' : ''}</div>
-      <p>${likes[p.genes.nature[0]]}</p>
+      <p>${likes[p.genes.nature[0]]}${k.life?.single ? ' ' + nestingGuide(f.kind) : ''}</p>
     </div>
   </div>
+  ${story(t, f)}
   <div class="btn-row social">${social}</div>
   <div class="life-data">
     ${btn('go', motif('album') + 'Scrapbook', 'scrapbook', 'game-btn scrap-jump')}<span>${p.origin} · Day ${p.born}</span><span id="behavior">${f.swimming ? f.behaviour : 'Resting'}</span>

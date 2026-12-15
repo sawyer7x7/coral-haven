@@ -1,6 +1,6 @@
 {
   "name": "coral-haven",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "private": true,
   "description": "A quiet pixel-art aquarium game with six living habitats, family genetics and a second display.",
   "type": "module",
@@ -35,6 +35,7 @@
     "test:storage": "node --experimental-strip-types tests/storage.mjs",
     "test:portable": "node --experimental-strip-types tests/portable.mjs",
     "test:browser": "node tests/browser.mjs",
+    "test:family-soak": "node --experimental-strip-types tests/family-soak.mjs",
     "test:lake-soak": "node --experimental-strip-types tests/lake-soak.mjs",
     "test:soak": "node --experimental-strip-types tests/soak.mjs",
     "test:recovery": "node tests/recovery.mjs",
@@ -69,7 +70,7 @@
     "test:layout": "node tests/layout.mjs",
     "test:touch": "node tests/touch.mjs",
     "test:navigation": "node tests/navigation.mjs",
-    "test:all": "npm run typecheck && npm test && npm run build && npm run test:empire && npm run test:gamefile && npm run test:visitor && npm run test:shore-layout && npm run test:lakeside && npm run test:gallery && npm run test:curator && npm run test:progression && npm run test:campaign && npm run test:tanks && npm run test:offline && npm run test:portable && npm run test:storage && npm run test:app && npm run test:aquariums && npm run test:booth && npm run test:browser && npm run test:game && npm run test:webgl && npm run test:screen && npm run test:eco && npm run test:field && npm run test:pond && npm run test:dreams && npm run test:tides && npm run test:seasons && npm run test:scrapbook && npm run test:party && npm run test:passport && npm run test:stars && npm run test:toys && npm run test:hub && npm run test:parade && npm run test:partners && npm run test:currents && npm run test:sunroom && npm run test:recovery && npm run test:floating && npm run test:layout && npm run test:touch && npm run test:navigation && npm run test:finder && npm run test:fair && npm run test:audio && npm run test:songs && npm run test:garden && npm run test:family && npm run test:landmarks && npm run test:display && npm run test:lake-soak && npm run test:soak"
+    "test:all": "npm run typecheck && npm test && npm run build && npm run test:empire && npm run test:gamefile && npm run test:visitor && npm run test:shore-layout && npm run test:lakeside && npm run test:gallery && npm run test:curator && npm run test:progression && npm run test:campaign && npm run test:tanks && npm run test:offline && npm run test:portable && npm run test:storage && npm run test:app && npm run test:aquariums && npm run test:booth && npm run test:browser && npm run test:game && npm run test:webgl && npm run test:screen && npm run test:eco && npm run test:field && npm run test:pond && npm run test:dreams && npm run test:tides && npm run test:seasons && npm run test:scrapbook && npm run test:party && npm run test:passport && npm run test:stars && npm run test:toys && npm run test:hub && npm run test:parade && npm run test:partners && npm run test:currents && npm run test:sunroom && npm run test:recovery && npm run test:floating && npm run test:layout && npm run test:touch && npm run test:navigation && npm run test:finder && npm run test:fair && npm run test:audio && npm run test:songs && npm run test:garden && npm run test:family && npm run test:landmarks && npm run test:display && npm run test:family-soak && npm run test:lake-soak && npm run test:soak"
   },
   "dependencies": {
     "@fontsource/jersey-10": "^5.3.1",

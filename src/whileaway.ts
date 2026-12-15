@@ -1,6 +1,6 @@
 import { allFinds, type Log } from './shallows.ts'
 import { grown, pearlLimit, yieldRate } from './garden.ts'
-import { growingTime } from './genetics.ts'
+import { growingTime, ageAfter } from './genetics.ts'
 import { canopy } from './meadow.ts'
 import { damp, clamp } from './math.ts'
 import type { Tank } from './tank.ts'
@@ -50,13 +50,15 @@ export function growWhileAway(t: Tank, seconds: number) {
     // Most camera breaks cost only a few coarse ecology steps. For multi-day
     // gaps, integrate the quiet middle analytically once eggs and fry settle,
     // then resolve the last weather changes before the player returns.
-    const skip = left > 2400 && e.elapsed - start >= 2400 && !k.egg && !Number.isFinite(k.nextBrood())
+    const next = l.single && e.elapsed - start > 7 * 86400 ? Infinity : k.nextBrood()
+    const skip = left > 2400 && e.elapsed - start >= 2400 && !k.egg && !Number.isFinite(next)
     const step = Math.max(
       0.00001,
-      Math.min(left, skip ? left - 1200 : 20, k.egg ? k.egg.due - e.elapsed : Infinity, k.nextBrood())
+      Math.min(left, skip ? left - 1200 : 20, k.egg ? k.egg.due - e.elapsed : Infinity, next)
     )
     if (skip) {
       e.elapsed += step
+      e.syncSky()
       if (e.prefs.clock === 'Cycle') {
         const hour = e.hour + (step * 24) / (e.prefs.minutesPerDay * 60)
         e.day += Math.floor(hour / 24)
@@ -70,7 +72,7 @@ export function growWhileAway(t: Tank, seconds: number) {
     } else e.step(step, t.fish.length / 24, grazers, leaves)
     for (const f of t.roster) {
       const young = f.age < growingTime
-      f.age = Math.min(1e12 - 1, f.age + step)
+      f.age = Math.min(1e12 - 1, ageAfter(f.age, step, l.single))
       if (young && f.age + 1e-7 >= growingTime) {
         f.age = Math.max(f.age, growingTime)
         k.grow(f)

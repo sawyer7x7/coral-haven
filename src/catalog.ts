@@ -369,13 +369,19 @@ export const goals = [
 // early bonus modest so that taking a guest photo, building a pier or
 // saving for a partner remain real choices. Legacy reefs retain their rates.
 const firstAwards: Record<string, readonly [number, number]> = {
-  snack: [5, 5],
-  garden: [6, 6],
-  adopt: [8, 10],
-  hatch: [15, 15],
-  lilypads: [12, 12]
+  snack: [1, 2],
+  garden: [2, 2],
+  pat: [2, 2],
+  friend: [1, 2],
+  moments: [3, 4],
+  stars: [3, 4],
+  pearl: [3, 4],
+  tour: [1, 2],
+  adopt: [4, 4],
+  hatch: [5, 8],
+  lilypads: [3, 4]
 }
 export const lakesideGoals = goals.map((g) => {
   const award = firstAwards[g.id]
-  return award ? { ...g, pay: award[0], xp: award[1] } : g
+  return { ...g, pay: award?.[0] ?? Math.ceil(g.pay / 3), xp: award?.[1] ?? Math.ceil(g.xp / 2) }
 })
