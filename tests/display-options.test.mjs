@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import { strict as assert } from 'node:assert'
 import { View } from '../src/camera.ts'
 import { Tank } from '../src/tank.ts'
-import { notes, scores, beat, glassKey, selectTune } from '../src/music.ts'
+import { notes, scores, beat, meter, glassKey, selectTune } from '../src/music.ts'
 import { listing } from '../src/catalog.ts'
 import { hats } from '../src/keepsakes.ts'
 import { trinkets, shopHats } from '../src/genetics.ts'
@@ -72,24 +72,25 @@ test('a tour visits the favorites in turn and respects manual camera input', () 
   }
   assert.equal(all.size, 24)
 })
-test('three original tunes are bounded, have space between notes and change voicing', () => {
-  for (const tune of ['Day', 'Night', 'Rain']) {
-    const sixes = scores[tune].length
-    assert(sixes >= 32)
-    const time = sixes * 6 * beat[tune]
+test('five original tunes are bounded, have space between notes and change voicing', () => {
+  assert.equal(Object.keys(scores).length, 5)
+  for (const tune of Object.keys(scores)) {
+    const bars = scores[tune].length
+    assert(bars >= 32)
+    const time = bars * meter[tune] * beat[tune]
     assert(time > 60 && time < 150)
     const melody = []
-    for (let i = 0; i < 12 * sixes; i++) {
+    for (let i = 0; i < 2 * meter[tune] * bars; i++) {
       const events = notes(tune, i)
       assert(events.length <= 4)
       for (const note of events) {
         assert(Number.isInteger(note.pitch) && note.pitch > 32 && note.pitch < 90)
         assert(note.volume > 0 && note.volume <= 0.08 && note.duration > 0 && note.duration < 3)
         assert(Math.abs(note.pan) < 0.6)
-        if (note.voice === 'bell') melody.push(note.pitch)
+        if (note.part === 'lead') melody.push(note.pitch)
       }
     }
-    assert(new Set(melody).size > 9 && melody.length < 9 * sixes)
+    assert(new Set(melody).size > 9 && melody.length < 9 * bars)
     assert.notDeepEqual(notes(tune, 17), undefined)
   }
 })

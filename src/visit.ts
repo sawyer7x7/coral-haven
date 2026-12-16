@@ -42,6 +42,7 @@ export function watchExample(done: () => void) {
   const label = root.querySelector<HTMLElement>('.pond-select span')!
   const p = t.eco.prefs
   p.sound = false
+  p.music = 'Adaptive'
   p.reducedFlash = matchMedia('(prefers-reduced-motion: reduce)').matches
   let spot = 0,
     lastSpot = 0,
@@ -198,7 +199,7 @@ export function watchExample(done: () => void) {
     if (size() !== t.aspect) t.resize(size())
     if (automatic && t.time >= change) choose((lastSpot + 1) % 6, true)
     if (now > until && !hiding && !root.matches(':focus-within:has(:focus-visible:not(dialog))')) toggle(true)
-    if (p.sound) audio.update(t)
+    if (p.sound) audio.update(t, false, 1, undefined, spot >= 0 ? spot : undefined)
     paint()
   }
   document.addEventListener('visibilitychange', visibility)

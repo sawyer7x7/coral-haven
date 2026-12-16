@@ -156,7 +156,7 @@ const places: Place[] = [
     'Tour & music',
     'notes',
     'Camera, sound and glass harp',
-    'audio play volume water silence songs soundtrack night day adaptive camera captions stories favorites winners'
+    'audio play volume water silence songs soundtrack night day adaptive auto cloudy rain storm weather tide pool waltz cedar lily pad shelter reeds lantern lullaby camera captions stories favorites winners'
   ],
   [
     '!settings',

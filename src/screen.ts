@@ -45,6 +45,11 @@ export class ReefScreen {
   get watching() {
     return !!this.collection
   }
+  get featuredHome() {
+    return this.watching && this.visible && this.spotlight >= 0 && this.spotlight < this.count
+      ? this.spotlight
+      : undefined
+  }
   get roomFrame() {
     return this.inRoom || this.watching ? this.sink?.canvas : undefined
   }

@@ -529,6 +529,119 @@ body[data-storage='session'] .save-alert {
   }
 }
 
+.score-save {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.score-save button {
+  font: 400 18px/1 var(--display);
+  color: var(--milk);
+  padding: 4px 10px;
+  box-shadow: inset 0 0 0 2px #a6e6ca75;
+  min-height: 30px;
+}
+.score-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: #172449;
+  border: 2px solid #141d3c;
+  box-shadow:
+    inset 0 2px #33446b,
+    0 2px #607896;
+  margin-bottom: 12px;
+}
+.score-art {
+  height: 74px;
+  width: 74px;
+  flex: none;
+  background: #31496c;
+  display: grid;
+  place-items: center;
+  outline: 2px solid #121532;
+}
+.score-cover {
+  width: 100%;
+}
+.score-art .charm {
+  width: 44px;
+}
+.score-info {
+  flex: 1;
+  min-width: 0;
+  color: #cbdde5;
+  font: 400 18px/1.1 var(--display);
+  overflow-wrap: anywhere;
+}
+.score-info strong {
+  display: block;
+  color: var(--milk);
+  margin: 4px 0 3px;
+  font: 400 25px/1 var(--display);
+}
+.score-heading {
+  color: #a6e6ca;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 600 13px/1.1 var(--body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.score-pulse {
+  display: flex;
+  height: 15px;
+  align-items: end;
+  gap: 2px;
+}
+.score-pulse i {
+  display: block;
+  background: currentColor;
+  width: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .score-pulse {
+    display: none;
+  }
+}
+.score-mode button:first-child {
+  flex: 2.7;
+}
+.score-tiles {
+  margin-top: 8px;
+  gap: 4px;
+}
+.score-tiles button {
+  padding: 8px 0;
+  gap: 4px;
+  font-size: 19px;
+}
+.score-tiles .icon {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 390px) {
+  .score-card {
+    gap: 9px;
+    padding: 8px;
+  }
+  .score-art {
+    height: 56px;
+    width: 56px;
+  }
+  .score-info strong {
+    font-size: 21px;
+  }
+  .score-info {
+    font-size: 17px;
+  }
+  .score-heading {
+    letter-spacing: 0;
+    font-size: 12px;
+  }
+}
 .music-level .note-icon {
   width: 20px;
   height: 20px;

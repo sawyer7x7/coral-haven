@@ -19,7 +19,7 @@ const names = [
 ]
 for (const [folder, pattern] of [
   ['src', /\.(?:ts|html|css)$/],
-  ['assets', /\.(?:json|png|svg)$/],
+  ['assets', /\.(?:json|png|svg|mp3)$/],
   ['scripts', /\.(?:mjs|js|html)$/],
   ['tests', /\.mjs$/]
 ]) {

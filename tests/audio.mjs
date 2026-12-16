@@ -88,14 +88,14 @@ try {
         p.ambience = water
         p.melody = melody
         e.night = track === 'Night' ? 1 : 0
-        e.rain = track === 'Rain' ? 1 : 0
+        e.rain = track === 'Rain' || track === 'Storm' ? 1 : 0
         e.lightning = e.rain
         const score = { line: '8'.repeat(32), tempo: 84, voice: 2 }
         if (track === 'Fish') tank.roster[0].profile.song = score
         sound.update(tank)
         sound.music.update(track, e.night, e.rain, time, melody, score)
         if (harp !== null) sound.pluck(harp, 0)
-        if (track === 'Rain' && water) {
+        if ((track === 'Rain' || track === 'Storm') && water) {
           sound.menu()
           sound.pluck(0.85, 0)
           sound.chirp()
@@ -125,7 +125,7 @@ try {
     }
     return report
   }
-  for (const song of ['Day', 'Night', 'Rain', 'Fish']) {
+  for (const song of ['Day', 'Cloudy', 'Rain', 'Storm', 'Night', 'Fish']) {
     const stats = await trial(song, 1)
     const peak = Math.max(...stats.map((c) => c.peak))
     assert(peak > 0.05 && peak < 0.95)

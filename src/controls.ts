@@ -15,13 +15,16 @@ import { markup, clockText, weatherIcon } from './chrome.ts'
 import { icon } from './icons.ts'
 import { art } from './art.ts'
 import { panelContent } from './panels.ts'
+import { cover, player } from './music-panel.ts'
+import { renderTheme } from './tunefile.ts'
+import { ScoreListener } from './score-events.ts'
 import type { Panel as Classic } from './panels.ts'
 import type { ReefScreen } from './screen.ts'
-import { takePhoto, saveGameFile } from './files.ts'
+import { takePhoto, saveGameFile, download } from './files.ts'
 import type { ReefFiles } from './files.ts'
 import { Book, gamePage } from './book.ts'
 import type { BookRoot } from './book.ts'
-import { decorSprites } from './keepsakes.ts'
+import { decorSprites, motif } from './keepsakes.ts'
 import { mill, seasons } from './seasons.ts'
 import { places } from './scenery.ts'
 import { diameter } from './layout.ts'
@@ -786,7 +789,7 @@ export class Controls {
           p.music = value as Music
           if (p.music !== 'Off') {
             if (!p.melody) p.melody = 0.7
-            if (!p.sound) void this.sound(true)
+            if (!p.sound || !this.audio.active) void this.sound(true)
           }
           break
         case 'quality':
@@ -831,6 +834,9 @@ export class Controls {
         break
       case 'tour':
         this.startTour()
+        break
+      case 'save-score':
+        void this.saveScore()
         break
       case 'save-game':
         if (!saveGameFile()) this.notify('Download unavailable. Try opening the game in a browser.')
@@ -1018,6 +1024,26 @@ export class Controls {
         1500
       )
     } else this.notify('Food is still in the water', 1500)
+  }
+  private renderingScore = false
+  private async saveScore() {
+    if (this.renderingScore) return
+    const { art: tune, title } = player(this.tank, this.audio)
+    if (tune === 'Off') return
+    this.renderingScore = true
+    try {
+      const room = new ScoreListener().read(this.tank, this.screen.featuredHome)
+      const playing = this.audio.soundtrack
+      if (playing?.tune === tune) room.cue = playing.event
+      const take = await renderTheme(tune, room, playing?.tune === tune ? playing.pass : 0)
+      download(take, 'Coral-Haven-' + title.replaceAll(' ', '-') + '.wav')
+      this.notify('Stereo WAV ready · ' + title)
+    } catch {
+      this.notify('This browser couldn’t save the music. Try a recent desktop browser.')
+    } finally {
+      this.renderingScore = false
+      this.refresh()
+    }
   }
   private async sound(on: boolean) {
     const e = this.tank.eco
@@ -2121,20 +2147,6 @@ export class Controls {
                 ? 'Visit only your favorite swimmers.'
                 : 'Heart a fish on its profile to include it. For now the whole school will take turns.'
               : 'Visit every swimmer in turn. Press H to hide the controls or turn on auto-hide in Settings.',
-      musicNote:
-        p.music === 'Off' && p.tourSongs
-          ? 'Only play a song during a camera tour.'
-          : p.music === 'Fish'
-            ? 'Playing the song of ' + this.tank.roster[p.singer].profile.name + ' on a loop.'
-            : p.music === 'Off'
-              ? 'No tune. Listen to the water, bubbles and weather.'
-              : p.music === 'Adaptive'
-                ? 'The music follows daylight, night and rain.'
-                : p.music === 'Day'
-                  ? 'Play “Tide Pool Waltz” on a loop.'
-                  : p.music === 'Rain'
-                    ? 'Play “Under the Lily Pad” on a loop.'
-                    : 'Play “Lantern Lullaby” on a loop.',
       melody: p.music === 'Off' && !p.tourSongs ? 'Off' : percent(p.melody) + '%',
       ambience: percent(p.ambience) + '%',
       volume: audio ? percent(p.volume) + '%' : 'Off',
@@ -2166,6 +2178,22 @@ export class Controls {
               : e.night > 0.6
                 ? 'At night, fish slow down and coral feeds on plankton.'
                 : 'Light and plankton help coral grow. Fish graze on algae between meals.'
+    }
+    if (this.panel === 'studio') {
+      const score = player(tank, this.audio)
+      const save = $<HTMLButtonElement>('[data-do=save-score]')
+      save.hidden = score.art === 'Off'
+      save.disabled = this.renderingScore
+      content(save, this.renderingScore ? 'Saving…' : 'Save WAV')
+      attribute(save, 'aria-label', 'Save a stereo WAV of ' + score.title)
+      live.musicState = score.status
+      live.musicTitle = score.title
+      live.musicNote = score.note
+      picture($('.score-art'), score.art, score.art === 'Off' ? motif('notes') : cover(score.art))
+      all('.score-pulse i').forEach((el, i) => {
+        const height = score.phase < 0 ? 1 : 2 + Math.round(2 * Math.sin(i * 1.2 + score.phase * 2.8))
+        el.style.height = 2 + height * 3 + 'px'
+      })
     }
     for (const el of all('[data-live]')) content(el, live[el.dataset.live!])
     if (this.panel === 'guide')
@@ -2258,7 +2286,8 @@ export class Controls {
       this.tank,
       this.screen.visible,
       this.bedtime.gain(),
-      this.book.song ? undefined : this.view.tour?.fish
+      this.book.song ? undefined : this.view.tour?.fish,
+      this.screen.featuredHome
     )
     const toy = this.tank.toy
     if (this.bell !== toy) {

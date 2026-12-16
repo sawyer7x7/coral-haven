@@ -1,6 +1,7 @@
 import { bankCall, playBankCall } from './lakesound.ts'
 import { songFor, pitches } from './lullaby.ts'
 import { MusicBox, glassKey } from './music.ts'
+import { ScoreListener, type ScoreScene } from './score-events.ts'
 import type { Fish, Tank } from './tank.ts'
 import { clamp } from './math.ts'
 
@@ -10,6 +11,8 @@ export class ReefAudio {
   private ctx?: AudioContext
   private master?: GainNode
   private music?: MusicBox
+  private listener = new ScoreListener()
+  private performance?: ScoreScene
   private water?: GainNode
   private surf?: GainNode
   private rain?: GainNode
@@ -84,6 +87,17 @@ export class ReefAudio {
   }
   get cursor() {
     return this.active ? (this.music?.cursor ?? -1) : -1
+  }
+  get soundtrack() {
+    if (!this.active || !this.music?.playing) return
+    return {
+      tune: this.music.playing,
+      phase: this.music.phase,
+      event: this.music.event,
+      pass: this.music.pass,
+      duet: !!this.performance?.duet,
+      egg: !!this.performance?.egg
+    }
   }
   pluck(u: number, night: number, pitch?: number) {
     const ctx = this.ctx
@@ -173,18 +187,21 @@ export class ReefAudio {
     if (this.ctx && this.ctx.state !== 'closed') void this.ctx.close()
   }
   quiet() {
+    this.listener.reset()
+    this.music?.stop()
     if (this.ctx && this.master) this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.038)
   }
   suspend() {
     this.quiet()
     if (this.active) void this.ctx?.suspend()
   }
-  update(tank: Tank, activeElsewhere = false, fade = 1, subject?: Fish) {
+  update(tank: Tank, activeElsewhere = false, fade = 1, subject?: Fish, home?: number) {
     const { eco } = tank,
       ctx = this.ctx
     if (!ctx || !this.active) return
     const now = ctx.currentTime
     if (!eco.prefs.sound || (document.hidden && !activeElsewhere)) {
+      this.listener.reset()
       if (this.master!.gain.value < 0.0001) void ctx.suspend()
       return
     }
@@ -193,6 +210,12 @@ export class ReefAudio {
     const music = visiting ? 'Fish' : eco.prefs.music,
       singer = visiting ? visiting.id : eco.prefs.singer
     const f = tank.roster[singer]
+    if (music !== 'Off' && music !== 'Fish' && melody > 0 && fade > 0) {
+      this.performance = this.listener.read(tank, home)
+    } else {
+      this.performance = undefined
+      this.listener.reset()
+    }
     this.music?.update(
       music,
       eco.night,
@@ -200,7 +223,8 @@ export class ReefAudio {
       0.57,
       melody,
       music === 'Fish' && f ? songFor(f) : undefined,
-      singer
+      singer,
+      this.performance ?? { sky: eco.sky }
     )
     this.master!.gain.setTargetAtTime(eco.prefs.volume * fade, now, 0.1)
     this.surf!.gain.setTargetAtTime(0.49 + 0.18 * eco.wind + 0.065 * Math.sin(now * 0.77), now, 0.32)
@@ -212,7 +236,7 @@ export class ReefAudio {
     this.water!.gain.setTargetAtTime(eco.prefs.ambience, now, 0.17)
     this.rain!.gain.setTargetAtTime(0.138 * eco.rain, now, 0.33)
     if (tank.keeper.natural && now > this.nextCall && eco.prefs.ambience > 0) {
-      const phrase = bankCall(eco.hour, eco.rain, tank.keeper.journey!.current)
+      const phrase = bankCall(eco.hour, eco.rain, home ?? tank.keeper.journey!.current)
       this.nextCall = now + phrase.gap
       playBankCall(ctx, this.water!, phrase)
     }

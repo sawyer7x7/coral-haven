@@ -131,10 +131,24 @@ they swim. Your fish's song also plays a few notes on the otter music
 box when you tap it with sound effects on. Earn eight treasures through
 play or buy three with shells. You can put each item away and reuse it.
 
-In Settings, try the local clock, sleep timer, scanlines and music box.
-Camera tour & music has optional names, stories and a switch to play
-each fish's own song. During a tour, Space holds the current shot and
-the right arrow moves along. Tap to bring the main controls back.
+Press M for sound. New lakes and Just watch start muted. Open Settings
+> Camera tour & music and choose Auto to let the sky pick the tune.
+Older saves keep their previous music setting.
+
+Clear days bring Tide Pool Waltz. Cloud cover brings Clouds over Cedar.
+Rain brings Under the Lily Pad and storms bring Shelter in the Reeds.
+Lantern Lullaby plays on dry nights. Pick any icon to keep that theme
+playing. Each piece changes from one phrase to the next.
+
+Feed your fish to hear a harp run. Listen for a courtship duet, then
+the soft double pulse of a warming egg. At hatching, the new fish's
+inherited song takes the lead. Save WAV makes a 32-bar stereo take of
+the current theme, even with sound muted. Water has its own slider.
+
+For a camera tour, turn on optional names, stories or each fish's own
+song. Space holds the current shot and the right arrow moves along.
+Tap to bring the main controls back.
+In Settings, try the local clock, sleep timer and scanlines.
 For longer sessions, Eco uses fewer frames. The sleep timer fades the sound
 and darkens the aquarium. Your computer's power settings stay the same.
 
@@ -390,5 +404,5 @@ Wallpapers has 24 pictures, each in landscape and portrait sizes.
 The last six feature the lakeside collection.
 Look for the four seasons at Clover mill, three Sunroom views and
 an illustrated fish guide. Two extra desktop pictures show Blossom's
-Moon bunny and all 15 constellation recipes. The three original tracks
-are in Soundtrack.
+Moon bunny and all 15 constellation recipes. The Soundtrack folder
+has five stereo recordings from Changing Skies and a listening guide.

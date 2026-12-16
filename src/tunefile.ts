@@ -1,4 +1,5 @@
-import { MusicBox } from './music.ts'
+import { MusicBox, beat, meter, scores, type Tune } from './music.ts'
+import type { ScoreScene } from './score-events.ts'
 import { duration } from './lullaby.ts'
 import type { Lullaby } from './lullaby.ts'
 
@@ -41,5 +42,16 @@ export async function renderLullaby(song: Lullaby) {
     rate = 32000
   const context = new OfflineAudioContext(2, Math.ceil((length + 2.7) * rate), rate)
   new MusicBox(context, context.destination).update('Fish', 0, 0, length, 0.7, song)
+  return wave(await context.startRendering())
+}
+
+// A complete 32-bar take with the aquarium's current orchestration.
+// Render into a separate clock so saving never interrupts the live music.
+export async function renderTheme(tune: Tune, room: ScoreScene, pass = 0) {
+  const length = beat[tune] * meter[tune] * scores[tune].length
+  const rate = 44100
+  const context = new OfflineAudioContext(2, Math.ceil((length + 2.85) * rate), rate)
+  const box = new MusicBox(context, context.destination, { tune, pass })
+  box.update(tune, room.night ?? 0, room.rain ?? 0, length, 0.7, undefined, 0, room)
   return wave(await context.startRendering())
 }

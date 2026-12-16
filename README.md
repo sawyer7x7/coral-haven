@@ -93,6 +93,26 @@ Choose **E → Habitat → Plan exhibit** in a restored tank. In Pebble Pool, se
 
 ![Captain Coral's menu and the illustrated activities](Coral-Haven-Menu.png)
 
+## Listen to Changing Skies
+
+[Hear all five themes in 71 seconds](assets/Changing-Skies.mp3). The weather moves faster in this performance so you can hear a whole day at the lake. Listen for the hatchling at 0:51.
+
+Press **M** for sound. New lakes and **Just watch** start muted with **Auto** selected. Existing saves keep their music choice. Go to **Settings → Camera tour & music → Auto** to follow the sky, or pick one of the five icons to stay with that theme. **Off** leaves water and menu sounds under their own controls.
+
+| In the preview | Theme | What to listen for |
+| --- | --- | --- |
+| 0:00 | Tide Pool Waltz | Bells over a three-beat harp pattern on clear days |
+| 0:10 | Clouds over Cedar | A softly syncopated electric piano under cloud cover |
+| 0:24 | Under the Lily Pad | Pairs of falling notes against the rain |
+| 0:34 | Shelter in the Reeds | Low reeds and bass in a gentle three-plus-two rhythm during storms |
+| 0:46 | Lantern Lullaby | Flute and bells rocking in six-eight on dry nights |
+
+The game plays its own instruments offline. At a change of weather, the next theme enters on a bar line. Each home has its own variations. A growing school, a thriving garden and new tanks add quiet answering parts. A pinned theme still responds to twilight, rain, moon blooms and events.
+
+Feed the fish for a little harp run. Listen for a pair trading notes across the stereo field, then a soft double pulse as their egg warms. When the fry hatches, the lead gives it room to play the two halves of its inherited song in the current key. Guests, celebrations and new discoveries have short musical replies too.
+
+**Save WAV** renders a full 32-bar take of the selected theme with the current tank’s arrangement. It also works while muted. In **Fish songs**, you can hear, edit and save an individual fish’s melody. **Play each fish’s song** lets a tour follow the swimmer in the frame.
+
 ## Make a desktop companion
 
 1. To see every inhabited tank at once, choose **E → Tank room → Second screen**. In that window, click a tank or press **1–6** to watch it. **T** tours the homes every 45 seconds. **Space** holds or resumes the tour, the arrow keys step between homes and **E** switches to the mirror. To mirror your active tank from the start, choose **Settings → Open display window**. Keep the controls on your main monitor. Move the new window to the second one and double-click inside for full screen. Press **Z** in the display window to change the fit. The two views share one simulation.
@@ -218,12 +238,17 @@ npm run test:offline
 npm run test:lakeside
 npm run test:curator
 npm run test:visitor
+npm run test:audio
+npm run test:score
+npm run test:songs
 npm run test:family-soak
 npm run test:lake-soak
 npm run test:progression
 npm run test:tanks
 npm run test:all
 ```
+
+The audio checks render the stereo mix in Chromium. They cover bar-aligned weather changes, an inherited song crossing into another key, independent volume controls and WAV export.
 
 The unit tests run in Node. They exercise all 19 species, a seven-generation natural family across the six tanks, automatic weather and migration from older saves. The empire check uses all 90 display spaces and another 910 residents in the Reserve. The family soak follows three hours of live courtship with all six tanks, then checks the same interval offline for matching family trees, nesting weather and inherited traits. The lake soak moves residents, sends out guides and keeps the collection running through six simulated hours. Browser tests use Playwright Core with Chromium at `/usr/bin/chromium` or the executable set by `CHROMIUM_PATH`. The full suite rebuilds the game and exercises both graphics modes, pointer and touch controls, keyboard and gamepad navigation, multiple windows, offline installation, backups, genetics, artwork and progression. `test:display` samples two accelerated hours of WebGL resources. `test:soak` runs 24 simulated hours with the fixed-step physics loop. The complete run takes longer than the quick checks.
 
@@ -238,7 +263,8 @@ The unit tests run in Node. They exercise all 19 species, a seven-generation nat
 | Exhibits and prints | `exhibits.ts`, `curator.ts`, `monuments.ts` |
 | Simulation and rendering | `main.ts`, `tank.ts`, `water.ts`, `eddy.ts`, `ecology.ts`, `scene.ts`, `software.ts` |
 | Fish, behavior and toys | `anatomy.ts`, `fish.ts`, `fishwatch.ts`, `buddies.ts`, `toywater.ts` |
-| Art and ambience | `pixels.ts`, `scales.ts`, `glass.ts`, `aquascape.ts`, `landscape.ts`, `scenery.ts`, `sunroom.ts`, `kitten.ts`, `audio.ts`, `music.ts` |
+| Art and ambience | `pixels.ts`, `scales.ts`, `glass.ts`, `aquascape.ts`, `landscape.ts`, `scenery.ts`, `sunroom.ts`, `kitten.ts`, `audio.ts` |
+| Adaptive music | `scores.ts`, `orchestration.ts`, `score-events.ts`, `music.ts`, `music-panel.ts`, `lullaby.ts` |
 | Controls and windows | `controls.ts`, `navigation.ts`, `book.ts`, `hub.ts`, `finder.ts`, `screen.ts`, `roomview.ts`, `windowbook.ts` |
 | Shop, plants and progression | `journey.ts`, `tankbook.ts`, `catalog.ts`, `keeper.ts`, `garden.ts`, `meadow.ts`, `patchwork.ts`, `passport.ts` |
 | Breeding and family history | `genetics.ts`, `planner.ts`, `dreams.ts`, `constellations.ts`, `pedigree.ts`, `lineage.ts` |

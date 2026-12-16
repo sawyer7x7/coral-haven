@@ -12,7 +12,8 @@ const files = new Map([
   ['Coral-Haven.html', 'Coral-Haven.html'],
   ['Coral-Haven-source.zip', 'Coral-Haven-source.zip'],
   ['Quick-start.txt', 'Quick start.txt'],
-  ['Coral-Haven-soundtrack.zip', 'Coral-Haven-soundtrack.zip']
+  ['Coral-Haven-soundtrack.zip', 'Coral-Haven-soundtrack.zip'],
+  ['Changing-Skies.mp3', 'assets/Changing-Skies.mp3']
 ])
 const small = await readFile(new URL('Coral-Haven-Play.zip', root))
 const desktop = await readFile(new URL('Coral-Haven-Desktop.zip', root))
@@ -24,9 +25,19 @@ const textBytes = (await stat(new URL('Quick start.txt', root))).size
 const chunkSize = 768 * 1024
 const hash = createHash('sha256').update(desktop).digest('hex')
 const logo = await readFile(new URL('assets/emblem.svg', root), 'utf8')
+const album = await stat(new URL('Coral-Haven-soundtrack.zip', root)).catch(() => null)
+const demo = await stat(new URL('assets/Changing-Skies.mp3', root)).catch(() => null)
+const soundtrack =
+  (album
+    ? `<a class="row" href="/download/Coral-Haven-soundtrack.zip" download>Changing Skies soundtrack <span>ZIP · ${units(album.size)}</span></a>`
+    : '') +
+  (demo
+    ? '<audio preload="none" controls aria-label="Listen to all five themes in 71 seconds" src="/Changing-Skies.mp3"></audio>'
+    : '')
 const page = Buffer.from(
   (await readFile(new URL('downloads.html', import.meta.url), 'utf8'))
     .replace('<!--EMBLEM-->', () => logo)
+    .replace('<!--SOUNDTRACK-->', () => soundtrack)
     .replace('SMALL_LABEL', units(small.length))
     .replace('FULL_LABEL', units(desktop.length))
     .replace('PROJECT_LABEL', units(project.length))
@@ -75,11 +86,13 @@ export async function deliver(path, req, res) {
   const file = new URL(files.get(key), root)
   const size = (await stat(file).catch(() => null))?.size
   if (!size) return false
-  const type = key.endsWith('.zip')
-    ? 'application/zip'
-    : key.endsWith('.txt')
-      ? 'text/plain; charset=utf-8'
-      : 'application/octet-stream'
+  const type = key.endsWith('.mp3')
+    ? 'audio/mpeg'
+    : key.endsWith('.zip')
+      ? 'application/zip'
+      : key.endsWith('.txt')
+        ? 'text/plain; charset=utf-8'
+        : 'application/octet-stream'
   const range = req.headers.range
   const span = range?.match(/^bytes=(\d+)-(\d*)$/)
   const start = span ? Number(span[1]) : 0
@@ -94,7 +107,7 @@ export async function deliver(path, req, res) {
     'Content-Length': end - start + 1,
     'Accept-Ranges': 'bytes',
     'Content-Type': type,
-    'Content-Disposition': 'attachment; filename="' + key + '"'
+    'Content-Disposition': (type === 'audio/mpeg' ? 'inline' : 'attachment') + '; filename="' + key + '"'
   })
   if (req.method === 'HEAD') res.end()
   else await pipeline(createReadStream(file, { start, end }), res).catch(() => res.destroy())

@@ -9,7 +9,8 @@ import { icon } from './icons.ts'
 import type { IconName } from './icons.ts'
 import { art } from './art.ts'
 import { clockText, weatherIcon } from './chrome.ts'
-import { skies, initialGrowth } from './ecology.ts'
+import { skies, initialGrowth, tracks, type Tune } from './ecology.ts'
+import { titles } from './scores.ts'
 import type { Ecology } from './ecology.ts'
 import { species } from './species.ts'
 import { anatomy } from './anatomy.ts'
@@ -263,9 +264,43 @@ function desk() {
   )
 }
 function studio() {
+  const symbols: Record<Tune, IconName> = {
+    Day: 'Sun',
+    Cloudy: 'Cloudy',
+    Rain: 'CloudRain',
+    Storm: 'CloudLightning',
+    Night: 'Moon'
+  }
+  const playlist = tracks
+    .map(
+      (t) =>
+        `<button type="button" data-choice="music" data-value="${t}" aria-pressed="false" title="${titles[t]}" aria-label="${t} · ${titles[t]}">${icon(symbols[t], 21)}<span>${t}</span></button>`
+    )
+    .join('')
   return (
     header('Tour & music', '', 'settings') +
     `<div class="panel-body">
+    <div class="score-card">
+      <div class="score-art" aria-hidden="true"></div>
+      <div class="score-info">
+        <div class="score-heading"><span data-live="musicState"></span><div class="score-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <strong data-live="musicTitle"></strong>
+        <span data-live="musicNote"></span>
+      </div>
+    </div>
+    <div class="segments score-mode">${tab('music', 'Adaptive', 'Auto · Follow weather')}${tab('music', 'Off', 'Off')}</div>
+    <div class="tiles score-tiles" role="group" aria-label="Stay on one track">${playlist}</div>
+    <p class="note">Pick a track to stay with it. Listen for little changes when fish feed, pair up or hatch.</p>
+    <div class="section-title score-save">Music volume<button type="button" data-do="save-score" title="Save a full arrangement of this theme as a stereo WAV">Save WAV</button></div>
+    <div class="volume-row music-level"><span aria-hidden="true" class="note-icon">${motif('notes')}</span>${range('melody', 'Music volume', 100, 0)}<b data-live="melody"></b></div>
+    <div class="section-title">Water sounds</div>
+    <div class="volume-row">${icon('CloudRain', 20)}${range('ambience', 'Water volume', 100, 0)}<b data-live="ambience"></b></div>
+    <div class="section-title">Master volume</div>
+    <div class="volume-row">${tiny('sound', 'VolumeX', 'Sound')}${range('volume', 'Master volume', 100, 0)}<b data-live="volume"></b></div>
+    ${navigation('tunes', 'Fish songs', 'Fish')}
+    ${option('harp', 'Glass harp', 'Tap open water or use keys 1–8 to play along.')}
+    ${option('effects', 'Menu & reward sounds')}
+    <div class="rule"></div>
     <div class="section-title">Camera when controls hide</div>
     ${segment('tour', [['Still'], ['School'], ['Favorites'], ['Winners']])}
     <p class="note" data-live="tourNote"></p>
@@ -276,18 +311,6 @@ function studio() {
     ${navigation('route', 'Scene rotation', 'Waves')}
     ${navigation('parade', 'School parade', 'Fish')}
     <p class="note">Space holds the camera. Right arrow moves on. Tap the water or press T again to return.</p>
-    <div class="rule"></div>
-    <div class="section-title">Music box</div>
-    ${segment('music', [['Off'], ['Day'], ['Night'], ['Rain'], ['Adaptive', 'Auto']])}
-    <p class="note" data-live="musicNote"></p>
-    ${navigation('tunes', 'Fish songs', 'Fish')}
-    <div class="volume-row music-level"><span aria-hidden="true" class="note-icon">${motif('notes')}</span>${range('melody', 'Music volume', 100, 0)}<b data-live="melody"></b></div>
-    <div class="section-title">Water sounds</div>
-    <div class="volume-row">${icon('CloudRain', 20)}${range('ambience', 'Water volume', 100, 0)}<b data-live="ambience"></b></div>
-    ${option('effects', 'Menu & reward sounds')}
-    ${option('harp', 'Glass harp', 'Tap open water or use keys 1–8 to play along.')}
-    <div class="section-title">Master volume</div>
-    <div class="volume-row">${tiny('sound', 'VolumeX', 'Sound')}${range('volume', 'Master volume', 100, 0)}<b data-live="volume"></b></div>
   </div>`
   )
 }

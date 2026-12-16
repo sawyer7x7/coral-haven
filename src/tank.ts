@@ -437,6 +437,7 @@ export class Tank {
     k.followLake()
     k.nextVisit = 900
     this.eco.prefs.hide = true
+    this.eco.prefs.music = 'Adaptive'
     k.life.places[0].focus = focus
     k.shells = 0
     k.stock = { bites: 0, charm: 0, cocoa: 0 }
