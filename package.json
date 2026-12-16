@@ -1,6 +1,6 @@
 {
   "name": "coral-haven",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "private": true,
   "description": "A quiet pixel-art aquarium game with six living habitats, family genetics and a second display.",
   "type": "module",
@@ -50,7 +50,7 @@
     "test:finder": "node tests/finder.mjs",
     "test:currents": "node tests/currents.mjs",
     "test:audio": "node tests/audio.mjs",
-    "test:score": "node tests/score.mjs",
+    "test:score": "node tests/score.mjs && node tests/tank-score.mjs",
     "test:floating": "node tests/floating.mjs",
     "test:sunroom": "node tests/sunroom.mjs",
     "test:partners": "node tests/partners.mjs",

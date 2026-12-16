@@ -1,9 +1,18 @@
 import type { Tune } from './ecology.ts'
+import { homeBar, themes } from './home-themes.ts'
 import { clamp, random } from './math.ts'
 import { beat, meter, scales, scores, type Chord } from './scores.ts'
-import type { Cue, ScoreScene } from './score-events.ts'
+import type { Cue, Ensemble, ScoreScene } from './score-events.ts'
 
-export type Voice = 'flute' | 'bass' | 'harp' | 'bell' | 'keys' | 'reed' | 'pad'
+export type Voice =
+  | 'flute'
+  | 'bass'
+  | 'harp'
+  | 'bell'
+  | 'keys'
+  | 'reed'
+  | 'pad'
+  | (typeof themes)[number]['voice']
 export type Note = {
   pitch: number
   voice: Voice
@@ -11,7 +20,7 @@ export type Note = {
   pan: number
   duration: number
   delay?: number
-  part?: 'lead' | 'cue' | 'duet' | 'egg'
+  part?: 'lead' | 'cue' | 'duet' | 'egg' | 'fish' | 'plants' | 'upgrades'
 }
 export type Accent = { cue: Cue; step: number }
 
@@ -80,7 +89,7 @@ function climb(pitch: number, steps: number, scale: number[]) {
 // Random access by phrase keeps the same performance at any frame rate.
 // Preserve the opening hook and cadences. Other bars can answer the
 // written melody, echo it over a new chord, or leave a little silence.
-function sketch(tune: Tune, bar: number, seed: number) {
+function sketch(tune: Tune, bar: number, seed: number, home?: number) {
   const pass = Math.floor(bar / 32)
   const section = Math.floor(bar / 8) % 4
   const swap = pass > 0 && random(seed ^ Math.imul(pass, 8191))() < 0.5
@@ -90,6 +99,9 @@ function sketch(tune: Tune, bar: number, seed: number) {
   const figure = shape[Math.floor(pick() * shape.length)]
   const rhythm = Math.floor(pick() * 4)
   const pattern = Math.floor(pick() * 4)
+  const theme = home === undefined ? undefined : themes[home]
+  const solo = theme && homeBar(theme, tune, bar)
+  if (solo) return { ...solo, pattern, improvised: false }
   const [chord, ...line] = scores[tune][index]
   const vary = bar % 4 >= 2 || (pass > 0 && bar % 8 !== 0 && pick() < 0.53)
   if (bar < 2 || bar % 8 === 7 || !vary || !line.length || pick() < 0.24)
@@ -156,14 +168,14 @@ function connect(tune: Tune, bars: ReturnType<typeof sketch>[]) {
 }
 
 // Cache at most one pass per theme, regardless of how long the lake runs.
-const cache = new Map<Tune, { seed: number; pass: number; bars: ReturnType<typeof sketch>[] }>()
-function arrange(tune: Tune, bar: number, seed: number) {
+const cache = new Map<Tune, { home?: number; seed: number; pass: number; bars: ReturnType<typeof sketch>[] }>()
+function arrange(tune: Tune, bar: number, seed: number, home?: number) {
   const pass = Math.floor(bar / 32)
   let score = cache.get(tune)
-  if (!score || score.seed !== seed || score.pass !== pass) {
-    const bars = Array.from({ length: 32 }, (_, n) => sketch(tune, pass * 32 + n, seed))
+  if (!score || score.home !== home || score.seed !== seed || score.pass !== pass) {
+    const bars = Array.from({ length: 32 }, (_, n) => sketch(tune, pass * 32 + n, seed, home))
     connect(tune, bars)
-    score = { seed, pass, bars }
+    score = { home, seed, pass, bars }
     cache.set(tune, score)
   }
   return score.bars[bar % 32]
@@ -242,17 +254,26 @@ export function notes(tune: Tune, step: number, room: ScoreScene = {}, accent?: 
     bar = Math.floor(step / size),
     i = step % size
   const seed = room.seed ?? 0
-  const { chord, line, pattern } = arrange(tune, bar, seed)
+  const band = room.ensemble
+  const measure = arrange(tune, bar, seed, band?.home)
+  const { chord, line, pattern } = measure
+  const solo = 'voice' in measure ? measure : undefined
   const [root, low, mid, top] = chord,
     pitch = line[i]
-  const layers = room.layers ?? 0
+  const layers = band ? 0 : (room.layers ?? 0)
+  // Reserve some space for the new parts. The lead keeps its presence,
+  // even above a fully grown garden or a large school.
+  const fullness = band ? (band.fish + band.plants + band.upgrades) / 3 : 0
   const dark = room.night ?? Number(tune === 'Night')
   const wet = room.rain ?? (tune === 'Rain' ? 0.58 : Number(tune === 'Storm'))
   const cloud = room.cloud ?? 0
   const noise = random(seed ^ Math.imul(step + 1, 104729))
   const swing = (i % 2 && tune === 'Cloudy' ? 0.06 : 0) + noise() * 0.012
   const reply = accent && accentNote(tune, chord, accent)
-  const under = accent && accent.cue.kind !== 'thunder'
+  // The first visit to a new home should open with its own theme.
+  // Let the welcome bells sit softly underneath the opening melody.
+  const welcome = band && accent?.cue.kind === 'home'
+  const under = accent && accent.cue.kind !== 'thunder' && !welcome
   const expression = (0.9 + 0.1 * Math.sin((((bar % 4) + i / size) * Math.PI) / 4)) * (0.94 + 0.09 * noise())
   const output: Note[] = []
   function play(voice: Voice, pitch: number, gain: number, pan: number, seconds: number, part?: Note['part']) {
@@ -260,7 +281,7 @@ export function notes(tune: Tune, step: number, room: ScoreScene = {}, accent?: 
     output.push({
       voice,
       pitch,
-      volume: gain * expression * (under ? 0.78 : 1),
+      volume: gain * expression * (under ? 0.78 : 1) * (part ? 1 : 1 - 0.22 * fullness),
       pan,
       duration: seconds,
       delay: swing + noise() * 0.009,
@@ -277,18 +298,18 @@ export function notes(tune: Tune, step: number, room: ScoreScene = {}, accent?: 
       if (i === 2 || i === 4) {
         const left = i === 2
         play('harp', left ? low : mid, left ? 0.03 : 0.025, left ? -0.34 : 0.26, 1.12)
-        if ((pattern + bar) % 3 !== 1)
+        if (!band && (pattern + bar) % 3 !== 1)
           play('keys', top - (pattern === 2 ? 12 : 0), 0.02, left ? 0.31 : -0.31, 1.05)
       }
-      if (i === 5 && pattern === 1 && !pitch) play('harp', low + 12, 0.018, 0.36, 0.91)
+      if (!band && i === 5 && pattern === 1 && !pitch) play('harp', low + 12, 0.018, 0.36, 0.91)
       break
     case 'Cloudy':
       if (i === 0 || i === 5) {
-        play('pad', i ? mid : low, 0.018, i ? -0.33 : 0.33, i ? 1.91 : 2.8)
+        if (!band) play('pad', i ? mid : low, 0.018, i ? -0.33 : 0.33, i ? 1.91 : 2.8)
         play('keys', i ? low : mid, i ? 0.019 : 0.025, i ? 0.24 : -0.25, 1.65)
       }
       if (i === (pattern % 2 ? 2 : 3)) play('harp', top, 0.027, 0.29, 1.59)
-      if (i === 7 && pattern < 2 && !pitch) play('keys', low, 0.016, -0.38, 1.18)
+      if (!band && i === 7 && pattern < 2 && !pitch) play('keys', low, 0.016, -0.38, 1.18)
       break
     case 'Rain':
       if (i === 0 || i === 2 || (i === 5 && !pitch)) {
@@ -296,7 +317,7 @@ export function notes(tune: Tune, step: number, room: ScoreScene = {}, accent?: 
         const key = i === 0 ? 1 : (i === 2) === high ? 3 : 2
         play('harp', chord[key], i === 5 ? 0.016 : 0.025, (key - 2) * 0.33, 1.78)
       }
-      if (i === 3 && pattern >= 2) play('keys', low, 0.019, -0.29, 1.44)
+      if (!band && i === 3 && pattern >= 2) play('keys', low, 0.019, -0.29, 1.44)
       break
     case 'Storm':
       if (i === 0 || i === 6) {
@@ -307,38 +328,40 @@ export function notes(tune: Tune, step: number, room: ScoreScene = {}, accent?: 
         play('keys', i === 2 ? low : i === 5 ? top : mid, 0.024, i === 5 ? -0.31 : 0.28, 1.93)
       break
     case 'Night':
-      if (i === 1 || i === 3 || (i === 4 && (bar + pattern) % 3))
+      if (i === 1 || i === 3 || (!band && i === 4 && (bar + pattern) % 3))
         play('harp', i === 3 ? top : i === 4 ? mid : low, i === 3 ? 0.025 : 0.021, (i - 2) * 0.21, 1.92)
-      if (pattern === 2 && i === 0) play('pad', low, 0.011, -0.27, 2.62)
+      if (!band && pattern === 2 && i === 0) play('pad', low, 0.011, -0.27, 2.62)
       break
   }
 
   if (pitch && !under) {
     const alternate = (Math.floor(bar / 4) + Math.floor(bar / 32)) % 2
     const voice =
-      tune === 'Night' && !alternate
+      solo?.voice ??
+      (tune === 'Night' && !alternate
         ? 'bell'
         : tune === 'Day' && alternate && (dark > 0.5 || pattern === 1)
           ? 'flute'
           : tune === 'Rain' && alternate && pattern === 3
             ? 'keys'
-            : lead[tune]
+            : lead[tune])
     const next = line.slice(i + 1).findIndex(Boolean)
     const gap = next === -1 ? size - i : next + 1
-    const long = voice === 'reed' || voice === 'flute'
+    const long = voice === 'reed' || voice === 'flute' || voice === 'strings'
     const length = long
       ? Math.min(2.94, gap * beat[tune] + 0.56)
       : (tune === 'Day' ? 1.02 : 1.37) + 0.21 * Math.min(gap, 4)
     play(
       voice,
       pitch,
-      strength[tune] * (i % 2 ? 0.94 : 1) * (1 - dark * 0.05),
+      (solo?.level ?? strength[tune]) * (i % 2 ? 0.94 : 1) * (1 - dark * 0.05),
       0.14 * Math.sin(bar * 0.77),
       length,
       'lead'
     )
   }
-  if (reply) output.push({ ...reply, delay: swing })
+  if (reply && output.length < 4)
+    output.push({ ...reply, volume: welcome ? 0.014 : reply.volume, delay: swing })
   // One quiet detail can fill a gap. A nest or courting pair takes
   // precedence over rain drops, twilight pads and the growing school.
   if (output.length < 4 && !under) {
@@ -362,5 +385,75 @@ export function notes(tune: Tune, step: number, room: ScoreScene = {}, accent?: 
       play('flute', low + 12, 0.02, -0.33, 1.75)
     }
   }
+  if (band && !under && output.length < 4 && !output.some((n) => n.part === 'egg' || n.part === 'duet'))
+    accompany(band, tune, bar, i, chord, pitch, output, play)
   return output
+}
+
+// Add parts in a fixed order across the phrase. A new player first
+// enters softly on a single beat, then fills in the rest of the figure.
+// Earlier notes stay in place as the tank grows.
+function accompany(
+  band: Ensemble,
+  tune: Tune,
+  bar: number,
+  i: number,
+  chord: Chord,
+  lead: number,
+  output: Note[],
+  play: (voice: Voice, pitch: number, gain: number, pan: number, seconds: number, part: Note['part']) => void
+) {
+  const [, low, mid, high] = chord
+  const size = meter[tune],
+    back = tune === 'Storm' ? 6 : Math.floor(size / 2)
+  const odd = bar % 2,
+    turn = bar % 4
+  // Let the weather's cadence breathe, especially at the end of a pass.
+  if (bar % 8 === 7 && (i > 1 || bar % 32 === 31)) return
+  function add(
+    part: 'fish' | 'plants' | 'upgrades',
+    entry: number,
+    voice: Voice,
+    pitch: number,
+    pan: number,
+    level: number,
+    length: number
+  ) {
+    const progress = band[part] - entry
+    if (progress <= 0.001 || output.length >= 4) return
+    // Keep space around the melody, including at the ends of phrases.
+    if (lead && Math.abs(pitch - lead) < 2) pitch += pitch > 66 ? -12 : 12
+    if (output.some((n) => n.pitch === pitch)) return
+    const fade = Math.min(1, progress / (part === 'fish' ? 0.24 : 0.11))
+    const blend = tune === 'Storm' ? 1 : tune === 'Night' ? 0.82 : 0.88
+    play(voice, pitch, level * fade * (0.74 + 0.26 * band[part]) * blend, pan, length, part)
+  }
+
+  // A plucked reply passes from side to side. It grows backwards from
+  // the end of the phrase, leaving the first note to the soloist.
+  if (i === size - 1)
+    add('fish', odd ? 0.35 : 0, 'harp', odd ? low + 12 : high, odd ? -0.39 : 0.39, 0.036, 1.39)
+  if (i === (tune === 'Storm' ? 4 : back - 1))
+    add('fish', odd ? 0.16 : 0.6, 'keys', odd ? high : mid, odd ? 0.29 : -0.29, 0.03, 1.56)
+  if (i === 1 && turn === 3) add('fish', 0.82, 'harp', mid + 12, -0.44, 0.023, 1.62)
+
+  // Broad, sustained harmonies. A second line leans in on the back
+  // half of the bar, then an upper harmony appears in a mature bed.
+  if (i === 1)
+    add(
+      'plants',
+      [0, 0.15, 0.06, 0.24][turn],
+      'pad',
+      tune === 'Night' ? mid : low,
+      -0.34,
+      0.026,
+      Math.min(2.96, size * beat[tune] + 0.45)
+    )
+  if (i === back) add('plants', odd ? 0.32 : 0.56, 'pad', tune === 'Night' ? low : mid, 0.35, 0.021, 2.4)
+  if (!i && (turn === 2 || turn === 3)) add('plants', 0.78, 'strings', high, 0.21, 0.014, 2.74)
+
+  // A little descending music box, initially just its first chime.
+  if (i === size - 2) add('upgrades', [0, 0.29, 0.14, 0.48][turn], 'bell', low + 12, -0.45, 0.022, 1.95)
+  if (i === back - 1 && !odd) add('upgrades', turn === 0 ? 0.39 : 0.62, 'bell', mid + 12, 0.37, 0.019, 1.74)
+  if (i === 1 && turn === 0) add('upgrades', 0.8, 'celesta', high + 12, 0.52, 0.016, 1.72)
 }

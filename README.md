@@ -4,7 +4,7 @@ Start with one fish in a quiet lake. Give it a name, grow a little shelter and s
 
 **Play from GitHub.** Open [index.html](index.html), choose **Download raw file**, then open the downloaded file in a desktop browser. For the full project, choose **Code → Download ZIP**, extract it and open `index.html`. Everything you need to play is already bundled.
 
-Choose **Just watch** to tour all six aquariums without using a save slot. To start your own collection, pick a fish and give it a name. The [quick start guide](Quick%20start.txt) covers your first few minutes and the second-screen controls.
+Choose **Just watch** to tour all six aquariums without using a save slot. Press **M** for sound, then **1–6** to hear the [six tank themes](assets/Tank-Themes.mp3). To start your own collection, pick a fish and give it a name. The [quick start guide](Quick%20start.txt) covers your first few minutes and the second-screen controls.
 
 ![Pebble Pool in daylight](Coral-Haven.png)
 
@@ -93,9 +93,32 @@ Choose **E → Habitat → Plan exhibit** in a restored tank. In Pebble Pool, se
 
 ![Captain Coral's menu and the illustrated activities](Coral-Haven-Menu.png)
 
-## Listen to Changing Skies
+## Six Homes
 
-[Hear all five themes in 71 seconds](assets/Changing-Skies.mp3). The weather moves faster in this performance so you can hear a whole day at the lake. Listen for the hatchling at 0:51.
+[Listen to A Morning Tour](assets/Tank-Themes.mp3). The whole 81-second recording takes place under one clear sky. Pebble Pool starts with one fish. Listen for plucked replies at 0:12, sustained chords at 0:13 and chimes at 0:16. At 0:20 the opening melody returns with the whole group. The tour speeds up the growth you’ll hear as you play.
+
+| In the tour | Tank | Theme | Lead |
+| --- | --- | --- | --- |
+| 0:00 | Pebble Pool | Skipping Stones | Marimba |
+| 0:29 | Fern Hollow | Fernsong | Flute |
+| 0:39 | Pearl Garden | Mother of Pearl | Celesta |
+| 0:49 | Lantern Lake | Bridge Lights | Lute |
+| 0:58 | Sky Terrace | Paper Kites | Reed |
+| 1:08 | Moon Palace | Silver Tide | Bowed strings |
+
+Every four bars, the tank and the weather take turns playing the melody. A storm puts the tank’s tune in E minor and five beats to the bar. A clear morning turns it into a waltz. Choose another tank and its theme enters on the next bar. If you spotlight a home on your second monitor, the music follows that home while you manage your lake.
+
+**Settings → Camera tour & music** shows the tank, the weather track and three small meters. The parts ease in or out over several bars.
+
+- **Plucks** follow the resident school as it grows relative to the space in that tank. Moving fish changes the sound at both ends of the move. Visiting schools and fish in the Reserve leave it alone.
+- **Chords** grow with local seagrass and the glow garden. Coral you plant and cuttings growing in the shared sea garden add warmth across all six homes.
+- **Chimes** come from shared equipment and that home’s restored building and exhibit.
+
+Music follows what’s already in your save. There’s nothing extra to buy or manage.
+
+## Changing Skies
+
+[Hear all five weather themes in 71 seconds](assets/Changing-Skies.mp3). The weather moves faster in this performance so you can hear a whole day at the lake. Listen for the hatchling at 0:51.
 
 Press **M** for sound. New lakes and **Just watch** start muted with **Auto** selected. Existing saves keep their music choice. Go to **Settings → Camera tour & music → Auto** to follow the sky, or pick one of the five icons to stay with that theme. **Off** leaves water and menu sounds under their own controls.
 
@@ -107,11 +130,11 @@ Press **M** for sound. New lakes and **Just watch** start muted with **Auto** se
 | 0:34 | Shelter in the Reeds | Low reeds and bass in a gentle three-plus-two rhythm during storms |
 | 0:46 | Lantern Lullaby | Flute and bells rocking in six-eight on dry nights |
 
-The game plays its own instruments offline. At a change of weather, the next theme enters on a bar line. Each home has its own variations. A growing school, a thriving garden and new tanks add quiet answering parts. A pinned theme still responds to twilight, rain, moon blooms and events.
+The game plays its own instruments offline. Weather changes enter on a bar line. Pinning a track keeps its key and rhythm as you visit different homes. Twilight, rain, moon blooms and events still color the arrangement.
 
 Feed the fish for a little harp run. Listen for a pair trading notes across the stereo field, then a soft double pulse as their egg warms. When the fry hatches, the lead gives it room to play the two halves of its inherited song in the current key. Guests, celebrations and new discoveries have short musical replies too.
 
-**Save WAV** renders a full 32-bar take of the selected theme with the current tank’s arrangement. It also works while muted. In **Fish songs**, you can hear, edit and save an individual fish’s melody. **Play each fish’s song** lets a tour follow the swimmer in the frame.
+**Save WAV** renders a full 32-bar take of the selected theme with the current tank’s arrangement. The filename includes the tank, theme and weather track. It also works while muted. In **Fish songs**, you can hear, edit and save an individual fish’s melody. **Play each fish’s song** lets a tour follow the swimmer in the frame.
 
 ## Make a desktop companion
 
@@ -248,7 +271,7 @@ npm run test:tanks
 npm run test:all
 ```
 
-The audio checks render the stereo mix in Chromium. They cover bar-aligned weather changes, an inherited song crossing into another key, independent volume controls and WAV export.
+The audio checks render the stereo mix in Chromium. They cover all 30 combinations of homes and skies in sparse and mature arrangements, bar-aligned transitions, an inherited song crossing into another key, independent volume controls, second-monitor audio and WAV export.
 
 The unit tests run in Node. They exercise all 19 species, a seven-generation natural family across the six tanks, automatic weather and migration from older saves. The empire check uses all 90 display spaces and another 910 residents in the Reserve. The family soak follows three hours of live courtship with all six tanks, then checks the same interval offline for matching family trees, nesting weather and inherited traits. The lake soak moves residents, sends out guides and keeps the collection running through six simulated hours. Browser tests use Playwright Core with Chromium at `/usr/bin/chromium` or the executable set by `CHROMIUM_PATH`. The full suite rebuilds the game and exercises both graphics modes, pointer and touch controls, keyboard and gamepad navigation, multiple windows, offline installation, backups, genetics, artwork and progression. `test:display` samples two accelerated hours of WebGL resources. `test:soak` runs 24 simulated hours with the fixed-step physics loop. The complete run takes longer than the quick checks.
 
@@ -264,7 +287,7 @@ The unit tests run in Node. They exercise all 19 species, a seven-generation nat
 | Simulation and rendering | `main.ts`, `tank.ts`, `water.ts`, `eddy.ts`, `ecology.ts`, `scene.ts`, `software.ts` |
 | Fish, behavior and toys | `anatomy.ts`, `fish.ts`, `fishwatch.ts`, `buddies.ts`, `toywater.ts` |
 | Art and ambience | `pixels.ts`, `scales.ts`, `glass.ts`, `aquascape.ts`, `landscape.ts`, `scenery.ts`, `sunroom.ts`, `kitten.ts`, `audio.ts` |
-| Adaptive music | `scores.ts`, `orchestration.ts`, `score-events.ts`, `music.ts`, `music-panel.ts`, `lullaby.ts` |
+| Adaptive music | `home-themes.ts`, `scores.ts`, `orchestration.ts`, `score-events.ts`, `music.ts`, `music-panel.ts`, `lullaby.ts` |
 | Controls and windows | `controls.ts`, `navigation.ts`, `book.ts`, `hub.ts`, `finder.ts`, `screen.ts`, `roomview.ts`, `windowbook.ts` |
 | Shop, plants and progression | `journey.ts`, `tankbook.ts`, `catalog.ts`, `keeper.ts`, `garden.ts`, `meadow.ts`, `patchwork.ts`, `passport.ts` |
 | Breeding and family history | `genetics.ts`, `planner.ts`, `dreams.ts`, `constellations.ts`, `pedigree.ts`, `lineage.ts` |

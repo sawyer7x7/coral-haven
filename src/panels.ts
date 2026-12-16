@@ -281,16 +281,26 @@ function studio() {
     header('Tour & music', '', 'settings') +
     `<div class="panel-body">
     <div class="score-card">
+      <div class="score-disc">
       <div class="score-art" aria-hidden="true"></div>
       <div class="score-info">
         <div class="score-heading"><span data-live="musicState"></span><div class="score-pulse" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
         <strong data-live="musicTitle"></strong>
         <span data-live="musicNote"></span>
       </div>
+      </div>
+      <div class="score-home" hidden>
+        <div class="score-place"><span data-live="musicHome"></span><b data-live="musicTheme"></b></div>
+        <div class="score-ensemble" role="group" aria-label="Parts in this tank’s music">
+          <div role="meter" aria-valuemin="0" aria-valuemax="100" data-part="fish" title="Resident fish add plucked replies">${icon('Fish', 16)}Plucks<i></i></div>
+          <div role="meter" aria-valuemin="0" aria-valuemax="100" data-part="plants" title="Plants and coral sustain warm chords">${icon('Sprout', 16)}Chords<i></i></div>
+          <div role="meter" aria-valuemin="0" aria-valuemax="100" data-part="upgrades" title="Gear, projects and exhibits add chimes">${icon('Settings', 16)}Chimes<i></i></div>
+        </div>
+      </div>
     </div>
     <div class="segments score-mode">${tab('music', 'Adaptive', 'Auto · Follow weather')}${tab('music', 'Off', 'Off')}</div>
     <div class="tiles score-tiles" role="group" aria-label="Stay on one track">${playlist}</div>
-    <p class="note">Pick a track to stay with it. Listen for little changes when fish feed, pair up or hatch.</p>
+    <p class="note"><span data-live="musicHelp"></span></p>
     <div class="section-title score-save">Music volume<button type="button" data-do="save-score" title="Save a full arrangement of this theme as a stereo WAV">Save WAV</button></div>
     <div class="volume-row music-level"><span aria-hidden="true" class="note-icon">${motif('notes')}</span>${range('melody', 'Music volume', 100, 0)}<b data-live="melody"></b></div>
     <div class="section-title">Water sounds</div>

@@ -4,6 +4,7 @@ import { TankWall, arrangement } from './gallery.ts'
 import { ReefAudio } from './audio.ts'
 import { prepareViews } from './scenery-cache.ts'
 import { vessels } from './journey.ts'
+import { themes } from './home-themes.ts'
 import { icon } from './icons.ts'
 
 // The tour owns a disposable simulation and no file writer. The keeper's
@@ -21,7 +22,7 @@ export function watchExample(done: () => void) {
   root.innerHTML = `<canvas aria-label="Aquarium. Choose a tank with 1 through 6 or press E to see all six."></canvas>
     <div class="visitor-head">
       <button type="button" data-visit="back">${icon('ArrowLeft', 16)} Start your aquarium</button>
-      <span>Sample tour · ${t.roster.length} fish</span>
+      <span></span>
     </div>
     <div class="visitor-tools">
       <div class="pond-select">
@@ -64,7 +65,16 @@ export function watchExample(done: () => void) {
   const paint = () => {
     wall.show(c, t, innerWidth, innerHeight, spot === -1 && !hiding, spot)
   }
+  const heading = root.querySelector<HTMLElement>('.visitor-head span')!
+  const nowPlaying = () => {
+    const music = p.sound ? audio.soundtrack : undefined
+    const title = music?.ensemble
+      ? '♪ ' + themes[music.ensemble.home].title + ' · ' + music.tune
+      : 'Sample tour · ' + t.roster.length + ' fish'
+    if (heading.textContent !== title) heading.textContent = title
+  }
   const sync = () => {
+    nowPlaying()
     label.textContent = spot < 0 ? 'Tank room' : vessels[spot].name
     button('all').textContent = spot < 0 ? 'Single tank' : 'All tanks'
     button('auto').textContent = automatic ? 'Pause tour' : 'Start tour'
@@ -199,7 +209,10 @@ export function watchExample(done: () => void) {
     if (size() !== t.aspect) t.resize(size())
     if (automatic && t.time >= change) choose((lastSpot + 1) % 6, true)
     if (now > until && !hiding && !root.matches(':focus-within:has(:focus-visible:not(dialog))')) toggle(true)
-    if (p.sound) audio.update(t, false, 1, undefined, spot >= 0 ? spot : undefined)
+    if (p.sound) {
+      audio.update(t, false, 1, undefined, lastSpot)
+      nowPlaying()
+    }
     paint()
   }
   document.addEventListener('visibilitychange', visibility)

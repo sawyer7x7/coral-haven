@@ -135,6 +135,17 @@ Press M for sound. New lakes and Just watch start muted. Open Settings
 > Camera tour & music and choose Auto to let the sky pick the tune.
 Older saves keep their previous music setting.
 
+Try Just watch, press M and use 1 through 6 to hear each tank's theme.
+Pebble Pool has a marimba. Fern Hollow has a flute. Pearl Garden has
+a celesta. Listen for a lute at Lantern Lake, a reed at Sky Terrace
+and bowed strings in Moon Palace. The melody changes on the next bar.
+
+The meters under the music player show what your lake adds to the tune.
+More fish in a tank bring plucked replies. Plants and coral add chords.
+Upgrades add chimes. Shared gear and gardens reach all six homes.
+Moving fish changes the music gradually. The Reserve stays quiet.
+Spotlight a home in the second window to hear its theme.
+
 Clear days bring Tide Pool Waltz. Cloud cover brings Clouds over Cedar.
 Rain brings Under the Lily Pad and storms bring Shelter in the Reeds.
 Lantern Lullaby plays on dry nights. Pick any icon to keep that theme
@@ -143,7 +154,8 @@ playing. Each piece changes from one phrase to the next.
 Feed your fish to hear a harp run. Listen for a courtship duet, then
 the soft double pulse of a warming egg. At hatching, the new fish's
 inherited song takes the lead. Save WAV makes a 32-bar stereo take of
-the current theme, even with sound muted. Water has its own slider.
+the current theme, even with sound muted. The recording's name includes
+the tank, tune and weather track. Water has its own slider.
 
 For a camera tour, turn on optional names, stories or each fish's own
 song. Space holds the current shot and the right arrow moves along.
@@ -405,4 +417,5 @@ The last six feature the lakeside collection.
 Look for the four seasons at Clover mill, three Sunroom views and
 an illustrated fish guide. Two extra desktop pictures show Blossom's
 Moon bunny and all 15 constellation recipes. The Soundtrack folder
-has five stereo recordings from Changing Skies and a listening guide.
+has six tank themes from Six Homes, five weather pieces from Changing
+Skies and a listening guide for each album.

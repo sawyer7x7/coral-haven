@@ -39,6 +39,9 @@ try {
   })
   assert.equal(await p.locator('[data-choice=music][aria-pressed=true]').getAttribute('data-value'), 'Adaptive')
   assert.equal(await p.locator('.score-cover').count(), 1)
+  assert.equal(await p.locator('[data-live=musicTheme]').innerText(), 'Skipping Stones')
+  assert.equal(await p.locator('[data-live=musicHome]').innerText(), 'Pebble Pool')
+  assert.equal(await p.locator('[data-part=fish]').getAttribute('aria-valuenow'), '0')
   const choose = async (value) => {
     await p.locator('[data-choice=music][data-value="' + value + '"]').click()
     return p.evaluate(() => {
@@ -85,7 +88,7 @@ try {
   await p.keyboard.press('m')
   await wait(() => !tank.eco.prefs.sound)
   const [file] = await Promise.all([p.waitForEvent('download'), p.locator('[data-do=save-score]').click()])
-  assert.equal(file.suggestedFilename(), 'Coral-Haven-Shelter-in-the-Reeds.wav')
+  assert.equal(file.suggestedFilename(), 'Coral-Haven-Pebble-Pool-Skipping-Stones-Storm.wav')
   const wav = await readFile(await file.path())
   assert.equal(wav.toString('ascii', 0, 4), 'RIFF')
   assert.equal(wav.readUInt32LE(4), wav.length - 8)

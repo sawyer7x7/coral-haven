@@ -13,7 +13,9 @@ const files = new Map([
   ['Coral-Haven-source.zip', 'Coral-Haven-source.zip'],
   ['Quick-start.txt', 'Quick start.txt'],
   ['Coral-Haven-soundtrack.zip', 'Coral-Haven-soundtrack.zip'],
-  ['Changing-Skies.mp3', 'assets/Changing-Skies.mp3']
+  ['Changing-Skies.mp3', 'assets/Changing-Skies.mp3'],
+  ['Tank-Themes.mp3', 'assets/Tank-Themes.mp3'],
+  ['Coral-Haven-Six-Homes.zip', 'Coral-Haven-Six-Homes.zip']
 ])
 const small = await readFile(new URL('Coral-Haven-Play.zip', root))
 const desktop = await readFile(new URL('Coral-Haven-Desktop.zip', root))
@@ -25,15 +27,24 @@ const textBytes = (await stat(new URL('Quick start.txt', root))).size
 const chunkSize = 768 * 1024
 const hash = createHash('sha256').update(desktop).digest('hex')
 const logo = await readFile(new URL('assets/emblem.svg', root), 'utf8')
-const album = await stat(new URL('Coral-Haven-soundtrack.zip', root)).catch(() => null)
-const demo = await stat(new URL('assets/Changing-Skies.mp3', root)).catch(() => null)
-const soundtrack =
-  (album
-    ? `<a class="row" href="/download/Coral-Haven-soundtrack.zip" download>Changing Skies soundtrack <span>ZIP · ${units(album.size)}</span></a>`
-    : '') +
-  (demo
-    ? '<audio preload="none" controls aria-label="Listen to all five themes in 71 seconds" src="/Changing-Skies.mp3"></audio>'
-    : '')
+async function album(name, label) {
+  const file = await stat(new URL(name, root)).catch(() => null)
+  return file
+    ? `<a class="row" href="/download/${name}" download>${label}<span>ZIP · ${units(file.size)}</span></a>`
+    : ''
+}
+async function listen(name, label) {
+  const file = await stat(new URL('assets/' + name, root)).catch(() => null)
+  return file
+    ? `<figure><figcaption>${label}</figcaption><audio preload="none" controls aria-label="${label}" src="/${name}"></audio></figure>`
+    : ''
+}
+const soundtrack = [
+  await album('Coral-Haven-soundtrack.zip', 'Both albums · 11 tracks'),
+  await album('Coral-Haven-Six-Homes.zip', 'Six Homes · 6 tracks'),
+  await listen('Tank-Themes.mp3', 'A Morning Tour · Six tanks in 1:21'),
+  await listen('Changing-Skies.mp3', 'Changing Skies · Five weather themes in 1:11')
+].join('')
 const page = Buffer.from(
   (await readFile(new URL('downloads.html', import.meta.url), 'utf8'))
     .replace('<!--EMBLEM-->', () => logo)

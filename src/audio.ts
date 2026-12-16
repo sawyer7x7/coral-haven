@@ -92,6 +92,7 @@ export class ReefAudio {
     if (!this.active || !this.music?.playing) return
     return {
       tune: this.music.playing,
+      ensemble: this.music.ensemble,
       phase: this.music.phase,
       event: this.music.event,
       pass: this.music.pass,
@@ -210,8 +211,13 @@ export class ReefAudio {
     const music = visiting ? 'Fish' : eco.prefs.music,
       singer = visiting ? visiting.id : eco.prefs.singer
     const f = tank.roster[singer]
-    if (music !== 'Off' && music !== 'Fish' && melody > 0 && fade > 0) {
+    if (music !== 'Off' && music !== 'Fish') {
       this.performance = this.listener.read(tank, home)
+      // A zero slider keeps the home and beat but never queues missed events.
+      if (!melody || !fade) {
+        this.performance.cue = undefined
+        this.listener.reset()
+      }
     } else {
       this.performance = undefined
       this.listener.reset()

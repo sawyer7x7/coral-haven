@@ -69,7 +69,23 @@ try {
     await spot(-1)
     await key('m')
     await p.locator('[data-visit=music][aria-pressed=true]').waitFor()
+    const heading = p.locator('#visiting .visitor-head span')
+    // The overview holds the last selected home (the first tile clicked above).
+    await heading.filter({ hasText: 'Skipping Stones' }).waitFor()
+    for (const [digit, title] of [
+      ['2', 'Fernsong'],
+      ['3', 'Mother of Pearl'],
+      ['4', 'Bridge Lights'],
+      ['5', 'Paper Kites'],
+      ['6', 'Silver Tide']
+    ]) {
+      await key(digit)
+      await heading.filter({ hasText: title }).waitFor()
+    }
+    await key('e')
+    a.match(await heading.innerText(), /Silver Tide/)
     await key('m')
+    await heading.filter({ hasText: 'Sample tour' }).waitFor()
     await p.locator('[data-visit=music][aria-pressed=false]').waitFor()
     for (const [width, height] of [
       [1536, 864],

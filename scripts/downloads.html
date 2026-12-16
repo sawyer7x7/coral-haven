@@ -22,6 +22,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #994431;outline-offset:3p
 .explain{color:#465950;font-size:14px;margin:12px 0 18px}
 .row{display:flex;justify-content:space-between;align-items:center;text-decoration:none;border-top:1px solid #dcc495;padding:10px 1px;gap:10px}
 .row:hover{text-decoration:underline}
+figure{margin:8px 0 14px}figcaption{font-size:14px;font-weight:600;margin:0 0 5px}
 audio{width:100%;height:38px;display:block;margin:0 0 12px}
 .row span{font-size:13px;white-space:nowrap;font-weight:550;color:#465950}
 details{font-size:14px;margin:9px 0 0}
@@ -42,7 +43,7 @@ footer{margin-top:12px;padding-top:12px;border-top:2px solid #dbc18c;font-size:1
 <a class="row" href="/download/Coral-Haven-source.zip" download="Coral-Haven-source.zip">Editable project <span>ZIP · PROJECT_LABEL</span></a>
 <p class="explain" style="margin-top:-3px">Unzip, open the Coral Haven folder in Codex and launch <strong>index.html</strong>. The complete project runs offline.</p>
 <a class="row" href="/download/Coral-Haven-Desktop.zip" download="Coral-Haven-Desktop.zip">Desktop pack <span>ZIP · FULL_LABEL</span></a>
-<p class="explain" style="margin-top:-3px">The same game with 50 wallpapers and five stereo tracks.</p>
+<p class="explain" style="margin-top:-3px">The same game with 50 wallpapers and both stereo albums, Six Homes and Changing Skies.</p>
 <!--SOUNDTRACK-->
 <a class="row" href="/download/Coral-Haven.html" download="Coral-Haven.html">Single HTML file <span>HTML_LABEL</span></a>
 
@@ -59,6 +60,10 @@ footer{margin-top:12px;padding-top:12px;border-top:2px solid #dbc18c;font-size:1
 </section>
 </main>
 <script>
+const previews=document.querySelectorAll('audio')
+for(const current of previews)current.addEventListener('play',()=>{
+  for(const other of previews)if(other!==current)other.pause()
+})
 const buttons=document.querySelectorAll('details button')
 const note=document.getElementById('status')
 const block=BLOCK_SIZE

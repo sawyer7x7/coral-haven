@@ -1028,16 +1028,18 @@ export class Controls {
   private renderingScore = false
   private async saveScore() {
     if (this.renderingScore) return
-    const { art: tune, title } = player(this.tank, this.audio)
+    const { art: tune, title, band, theme } = player(this.tank, this.audio, this.screen.featuredHome)
     if (tune === 'Off') return
     this.renderingScore = true
     try {
-      const room = new ScoreListener().read(this.tank, this.screen.featuredHome)
+      const room = new ScoreListener().read(this.tank, band?.home ?? this.screen.featuredHome)
+      if (band) room.ensemble = band
       const playing = this.audio.soundtrack
       if (playing?.tune === tune) room.cue = playing.event
       const take = await renderTheme(tune, room, playing?.tune === tune ? playing.pass : 0)
-      download(take, 'Coral-Haven-' + title.replaceAll(' ', '-') + '.wav')
-      this.notify('Stereo WAV ready · ' + title)
+      const recording = band && theme ? [vessels[band.home].name, theme.title, tune].join('-') : title
+      download(take, 'Coral-Haven-' + recording.replaceAll(' ', '-') + '.wav')
+      this.notify('Stereo WAV ready · ' + (theme?.title ?? title))
     } catch {
       this.notify('This browser couldn’t save the music. Try a recent desktop browser.')
     } finally {
@@ -2180,16 +2182,36 @@ export class Controls {
                 : 'Light and plankton help coral grow. Fish graze on algae between meals.'
     }
     if (this.panel === 'studio') {
-      const score = player(tank, this.audio)
+      const score = player(tank, this.audio, this.screen.featuredHome)
       const save = $<HTMLButtonElement>('[data-do=save-score]')
       save.hidden = score.art === 'Off'
       save.disabled = this.renderingScore
       content(save, this.renderingScore ? 'Saving…' : 'Save WAV')
-      attribute(save, 'aria-label', 'Save a stereo WAV of ' + score.title)
+      const { band, theme } = score
+      attribute(save, 'aria-label', 'Save a stereo WAV of ' + (theme ? theme.title + ' · ' : '') + score.title)
       live.musicState = score.status
       live.musicTitle = score.title
       live.musicNote = score.note
-      picture($('.score-art'), score.art, score.art === 'Off' ? motif('notes') : cover(score.art))
+      $('.score-home').hidden = !band
+      live.musicHome = band ? vessels[band.home].name : ''
+      live.musicTheme = theme?.title ?? ''
+      live.musicHelp = band
+        ? 'Fish add plucks, plants hold chords and upgrades ring chimes. Pick a track to keep it playing.'
+        : 'Pick a track to stay with it. Listen for little changes when fish feed, pair up or hatch.'
+      if (band) {
+        for (const part of ['fish', 'plants', 'upgrades'] as const) {
+          const strip = $('.score-ensemble [data-part=' + part + ']')
+          const value = percent(band[part])
+          strip.style.setProperty('--level', value + '%')
+          attribute(strip, 'aria-label', strip.title)
+          attribute(strip, 'aria-valuenow', value)
+        }
+      }
+      picture(
+        $('.score-art'),
+        score.art + '/' + band?.home,
+        score.art === 'Off' ? motif('notes') : cover(score.art, band?.home)
+      )
       all('.score-pulse i').forEach((el, i) => {
         const height = score.phase < 0 ? 1 : 2 + Math.round(2 * Math.sin(i * 1.2 + score.phase * 2.8))
         el.style.height = 2 + height * 3 + 'px'

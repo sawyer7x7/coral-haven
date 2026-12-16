@@ -93,7 +93,9 @@ try {
         const score = { line: '8'.repeat(32), tempo: 84, voice: 2 }
         if (track === 'Fish') tank.roster[0].profile.song = score
         sound.update(tank)
-        sound.music.update(track, e.night, e.rain, time, melody, score)
+        if (track !== 'Off' && track !== 'Fish' && sound.soundtrack?.ensemble?.home !== 0)
+          throw new Error('The music slider lost the current home')
+        sound.music.update(track, e.night, e.rain, time, melody, score, 0, sound.performance)
         if (harp !== null) sound.pluck(harp, 0)
         if ((track === 'Rain' || track === 'Storm') && water) {
           sound.menu()

@@ -96,6 +96,22 @@ for (const gl of [false, true]) {
     await view.mouse.click(670, 180)
     a.deepEqual(await check(), [true, 1, false])
     a.equal(await host.evaluate(() => ui.screen.featuredHome), 1)
+    // Leave the keeper working in Moon Palace. The same audio context
+    // must follow the featured tank and return to Moon Palace on the grid.
+    await host.evaluate(async () => {
+      tank.eco.prefs.music = 'Day'
+      await ui.sound(true)
+    })
+    const hear = (home) =>
+      host.waitForFunction(
+        (home) => {
+          ui.update(performance.now())
+          return tank.keeper.journey.current === 5 && ui.audio.soundtrack?.ensemble?.home === home
+        },
+        home,
+        { polling: 80, timeout: 8000 }
+      )
+    await hear(1)
     await key('3')
     a.deepEqual(await check(), [true, 2, false])
     await key('t')
@@ -103,6 +119,7 @@ for (const gl of [false, true]) {
     await tick(45.5)
     a.deepEqual(await check(), [true, 3, true])
     a.equal(await host.evaluate(() => ui.screen.featuredHome), 3)
+    await hear(3)
     await key('Space')
     a.deepEqual(await check(), [true, 3, false])
     await key('ArrowRight')
@@ -110,6 +127,8 @@ for (const gl of [false, true]) {
     await key('5')
     a.deepEqual(await check(), [true, -1, false])
     a.equal(await host.evaluate(() => ui.screen.featuredHome), undefined)
+    await hear(5)
+    await host.evaluate(() => ui.sound(false))
     await view.setViewportSize({ width: 620, height: 970 })
     await tick()
     a.deepEqual((await ink()).slice(0, 2), [620, 970])
@@ -134,7 +153,7 @@ for (const gl of [false, true]) {
     console.log(
       'PASS',
       gl ? 'WebGL' : 'Software',
-      'collection, independent spotlight, tour, portrait, single time and income, close'
+      'collection, independent spotlight and music, tour, portrait, single time and income, close'
     )
   } finally {
     await b.close()

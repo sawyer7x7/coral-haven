@@ -3,7 +3,8 @@ import type { Tune } from './ecology.ts'
 import { random } from './math.ts'
 import { selectTune, titles } from './music.ts'
 import { Tile, tint } from './pixels.ts'
-import type { Cue } from './score-events.ts'
+import { themes } from './home-themes.ts'
+import { ensembleFor, type Cue } from './score-events.ts'
 import type { Tank } from './tank.ts'
 
 const palette = {
@@ -13,11 +14,92 @@ const palette = {
   Storm: [0x303554, 0xc9a3a0, 0x4b4d67, 0x444c6c, 0x192b44],
   Night: [0x223058, 0x9b91bb, 0x3c4675, 0x3f537f, 0x1c2449]
 }
-const covers = new Map<Tune, string>()
+const covers = new Map<string, string>()
 
-// Five views of one lake on little square record sleeves.
-export function cover(tune: Tune) {
-  const existing = covers.get(tune)
+// Six silhouettes on the same shoreline. Leave the upper sky and the
+// reflections clear so time and weather are legible on a 56px sleeve.
+function shore(p: Tile, home: number, ink: number, roof: number) {
+  const gold = 0xffda8c
+  if (home === 0) {
+    p.rect(12, 17, 10, 7, ink)
+    p.rect(19, 12, 2, 6, ink)
+    p.poly([10, 17, 17, 11, 24, 17], ink)
+    p.path([10, 17, 17, 11, 24, 17], roof)
+    p.rect(14, 19, 2, 3, 0xffad60)
+    p.rect(18, 19, 2, 3, gold)
+  } else if (home === 1) {
+    p.path([12, 22, 15, 13, 12, 6], ink, 1)
+    p.path([14, 16, 22, 10, 25, 12], ink)
+    for (const [x, y] of [
+      [9, 10],
+      [17, 8],
+      [12, 5],
+      [22, 10]
+    ]) {
+      p.oval(x, y, 6, 3, ink)
+      p.oval(x, y - 1, 5, 2, roof)
+      for (let f = 0; f < 4; f++) p.line(x + f * 2 - 4, y + 2, x + f * 2 - 4, y + 3 + ((x + f) % 5), ink)
+    }
+    for (const [x, y] of [
+      [19, 18],
+      [22, 21],
+      [26, 15]
+    ])
+      p.pixel(x, y, gold)
+  } else if (home === 2) {
+    for (let j = -2; j <= 2; j++) {
+      const x = 21 + j * 3,
+        y = 13 + j * j
+      p.oval(x, y, 3, 4, ink)
+      p.line(x, y, 21, 22, 0xb07483, 2)
+      p.line(x, y - 1, 21, 22, 0xe9ada0)
+    }
+    p.oval(21, 21, 5, 3, ink)
+    p.oval(21, 19, 3, 3, 0xeec8b6)
+    p.oval(20, 18, 2, 2, 0xfff7db)
+  } else if (home === 3) {
+    for (let x = 11; x <= 34; x++) {
+      const y = 16 + Math.round((x - 22) ** 2 / 24)
+      p.rect(x, y, 1, 3, ink)
+      p.pixel(x, y, roof)
+      if (x % 5 === 2) {
+        p.rect(x, y - 6, 1, 8, ink)
+        p.rect(x - 1, y - 7, 3, 3, 0xe69051)
+        p.rect(x, y - 7, 1, 2, gold)
+      }
+    }
+  } else if (home === 4) {
+    p.poly([14, 23, 17, 10, 21, 10, 24, 23], ink)
+    p.rect(18, 18, 2, 3, gold)
+    for (const [x, y] of [
+      [16, 2],
+      [28, 8],
+      [22, 20],
+      [10, 14]
+    ]) {
+      p.line(19, 11, x, y, ink, 1)
+      p.line(19, 11, x, y, roof)
+    }
+    p.pixel(19, 11, gold)
+  } else {
+    for (const [x, y] of [
+      [13, 15],
+      [21, 9],
+      [29, 15]
+    ]) {
+      p.rect(x - 3, y + 2, 7, 22 - y, ink)
+      p.poly([x - 4, y + 3, x, y - 3, x + 4, y + 3], ink)
+      p.path([x - 4, y + 3, x, y - 3, x + 4, y + 3], roof)
+      p.rect(x, y - 5, 1, 2, gold)
+      p.rect(x - 1, y + 5, 2, 3, gold)
+    }
+    p.oval(21, 22, 2, 3, 0xd59578)
+  }
+}
+
+export function cover(tune: Tune, home?: number) {
+  const key = tune + '/' + (home ?? 'lake')
+  const existing = covers.get(key)
   if (existing) return existing
   const [sky, sun, distant, water, ink] = palette[tune]
   const night = tune === 'Night',
@@ -63,7 +145,8 @@ export function cover(tune: Tune) {
   cedar(9, tune === 'Cloudy' ? 16 : 10)
   cedar(38, 13)
   p.oval(4, 23, 10, 1, ink)
-  if (tune === 'Storm' || night) {
+  if (home !== undefined) shore(p, home, ink, tint(distant, sun, 0.54))
+  else if (tune === 'Storm' || night) {
     p.rect(10, 18, 8, 6, ink)
     p.poly([8, 18, 14, 13, 19, 18], ink)
     p.rect(12, 19, 2, 3, 0xffad60)
@@ -99,7 +182,7 @@ export function cover(tune: Tune) {
   }
   for (let x = 0; x < 40; x++) if (x < 7 || x > 29) p.line(x, 39, x - 2, 38 - rng() * (x > 29 ? 9 : 4), ink)
   const art = p.svg('score-cover')
-  covers.set(tune, art)
+  covers.set(key, art)
   return art
 }
 
@@ -118,15 +201,15 @@ function describe(cue: Cue) {
   }[cue.kind]
 }
 
-const details: Record<Tune, string> = {
-  Day: 'Bells & harp · 3/4',
-  Cloudy: 'Electric piano · 4/4',
-  Rain: 'Plucked strings · 6/8',
-  Storm: 'Reeds & bass · 5/4',
-  Night: 'Flute & bells · 6/8'
+const details: Record<Tune, [instruments: string, signature: string]> = {
+  Day: ['Bells & harp', '3/4'],
+  Cloudy: ['Electric piano', '4/4'],
+  Rain: ['Plucked strings', '6/8'],
+  Storm: ['Reeds & bass', '5/4'],
+  Night: ['Flute & bells', '6/8']
 }
 
-export function player(t: Tank, audio: ReefAudio) {
+export function player(t: Tank, audio: ReefAudio, home?: number) {
   const e = t.eco,
     p = e.prefs
   const live = p.sound && audio.active && p.melody > 0
@@ -144,6 +227,10 @@ export function player(t: Tank, audio: ReefAudio) {
       phase: -1
     }
   }
+  const band = sound ? sound.ensemble : ensembleFor(t, home)
+  const theme = band && themes[band.home]
+  const [instruments, signature] = details[tune]
+  const instrument = theme ? theme.voice[0].toUpperCase() + theme.voice.slice(1) : instruments
   const note = !live
     ? p.melody
       ? 'Press M to listen'
@@ -156,9 +243,11 @@ export function player(t: Tank, audio: ReefAudio) {
           ? 'A quiet pulse for the egg'
           : sound?.duet
             ? 'A pair plays a duet'
-            : details[tune]
+            : instrument + ' · ' + signature
   return {
     art: tune,
+    band,
+    theme,
     status: (live ? (auto ? 'Auto' : 'Playing') : 'Muted') + ' · ' + tune,
     title: titles[tune],
     note,

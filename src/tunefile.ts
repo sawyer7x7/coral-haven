@@ -51,7 +51,7 @@ export async function renderTheme(tune: Tune, room: ScoreScene, pass = 0) {
   const length = beat[tune] * meter[tune] * scores[tune].length
   const rate = 44100
   const context = new OfflineAudioContext(2, Math.ceil((length + 2.85) * rate), rate)
-  const box = new MusicBox(context, context.destination, { tune, pass })
+  const box = new MusicBox(context, context.destination, { tune, pass, home: room.ensemble?.home })
   box.update(tune, room.night ?? 0, room.rain ?? 0, length, 0.7, undefined, 0, room)
   return wave(await context.startRendering())
 }
